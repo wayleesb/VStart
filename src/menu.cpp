@@ -43,7 +43,7 @@ std::vector<MenuEntry> original_main_menu(const MainMenuState& state) {
   std::vector<MenuEntry> entries;
   for (int i = 0; i < 16; ++i) {
     MenuEntry entry{MainOnTop + static_cast<UINT>(i), captions[i]};
-    entry.checked = i < 5 && checks[i];
+    entry.checked = i < 5 ? checks[i] : i == 5 && state.locked;
     entry.resource_icon = icons[i];
     entry.separator_after = i == 2 || i == 5 || i == 8 || i == 10 || i == 12 || i == 14;
     entry.enabled = !state.locked || i == 5 || i == 9 || i == 10 || i == 11 || i == 13 || i == 14 ||
@@ -378,11 +378,12 @@ void SkinMenu::append(std::unique_ptr<MenuEntry> entry) {
     throw std::runtime_error("Cannot create skin menu item");
   entries_.push_back(std::move(entry));
 }
-void SkinMenu::add(UINT id, const wchar_t* caption, COLORREF color) {
+void SkinMenu::add(UINT id, const wchar_t* caption, COLORREF color, bool enabled) {
   auto entry = std::make_unique<MenuEntry>();
   entry->id = id;
   entry->caption = caption;
   entry->color = color;
+  entry->enabled = enabled;
   append(std::move(entry));
 }
 void SkinMenu::separator() {

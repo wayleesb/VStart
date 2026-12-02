@@ -18,6 +18,8 @@ add_library(vstart_core STATIC
   src/effects.cpp
   src/menu.cpp
   src/skin_catalog.cpp
+  src/startup_lock.cpp
+  src/tasks.cpp
 )
 target_include_directories(vstart_core PUBLIC src)
 target_link_libraries(vstart_core PUBLIC
@@ -32,7 +34,9 @@ add_library(vstart_ui STATIC
   src/ui_dialogs.cpp
   src/ui_weather.cpp
   src/ui_effects.cpp
+  src/ui_tasks.cpp
   src/editor.cpp
+  src/startup_lock_ui.cpp
   src/plugins.cpp
   src/browser.cpp
   src/helpers.cpp
@@ -58,6 +62,12 @@ add_test(NAME core_compatibility COMMAND vstart_tests "${CMAKE_SOURCE_DIR}/asset
 add_executable(vstart_ui_tests tests/ui_tests.cpp)
 target_link_libraries(vstart_ui_tests PRIVATE vstart_ui)
 add_test(NAME browser_com_contract COMMAND vstart_ui_tests)
+add_executable(vstart_lock_tests tests/startup_lock_tests.cpp)
+target_link_libraries(vstart_lock_tests PRIVATE vstart_core)
+add_test(NAME startup_lock_compatibility COMMAND vstart_lock_tests)
+add_executable(vstart_task_tests tests/task_tests.cpp)
+target_link_libraries(vstart_task_tests PRIVATE vstart_core)
+add_test(NAME scheduled_task_compatibility COMMAND vstart_task_tests)
 set_target_properties(VStart PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 add_executable(webappone WIN32 src/webapp_main.cpp src/app.rc)
 target_link_libraries(webappone PRIVATE vstart_core)

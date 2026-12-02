@@ -8,6 +8,8 @@ namespace vs {
 using namespace ui_detail;
 
 void Application::recent_settings() {
+  if (model.config.flag(L"Config", L"AllLock"))
+    return;
   if (weather_card_)
     weather_card_->hide();
   auto setup = load_recent_setup(model.config);

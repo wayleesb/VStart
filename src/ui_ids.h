@@ -56,7 +56,9 @@ enum CommandId {
   CMail,
   CSystem,
   CUpdate,
-  CRepair
+  CRepair,
+  CTasks,
+  CSchedule
 };
 // Keep numeric values stable: timers and single-instance/DDE messages use these IDs.
 namespace timer_id {
@@ -71,5 +73,6 @@ inline constexpr UINT Tray = WM_APP + 1;
 inline constexpr UINT Activate = WM_APP + 2;
 inline constexpr UINT Exit = WM_APP + 60;
 inline constexpr UINT CheckUpdates = WM_APP + 61;
+inline constexpr UINT StartTasks = WM_APP + 62;
 } // namespace app_message
 } // namespace vs::ui_detail

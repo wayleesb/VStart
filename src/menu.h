@@ -59,7 +59,7 @@ public:
   ~SkinMenu();
   SkinMenu(const SkinMenu&) = delete;
   SkinMenu& operator=(const SkinMenu&) = delete;
-  void add(UINT id, const wchar_t* caption, COLORREF color = RGB(0, 0, 0));
+  void add(UINT id, const wchar_t* caption, COLORREF color = RGB(0, 0, 0), bool enabled = true);
   void separator();
   UINT track(HWND owner, POINT position);
   bool measure(MEASUREITEMSTRUCT& item) const;

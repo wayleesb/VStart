@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03",
+  "configuration": "Release/Win32",
+  "compatibility_checks": {
+    "existing_core": 42,
+    "existing_native": 3,
+    "startup_lock": 8
+  },
+  "manual_checks": {
+    "first_use_cancel_preserved_file_bytes": true,
+    "password_mask_and_empty_submit_disabled": true,
+    "mismatched_confirmation_reprompts": true,
+    "locked_menu_check_and_disabled_actions": true,
+    "f2_blocked_while_locked": true,
+    "drag_reorder_blocked_with_category_bytes_unchanged": true,
+    "lock_no_exit_blocks_alt_f4": true,
+    "wrong_password_cancel_stays_locked": true,
+    "wrong_password_retry_then_correct_unlocks": true,
+    "f2_restored_after_unlock": true,
+    "lock_no_exit_checkbox_save": true,
+    "existing_password_relocks_without_prompt": true,
+    "lock_state_survives_process_restart": true,
+    "locked_shortcut_launch_created_probe_marker": true,
+    "same_password_unlocks_after_restart": true
+  },
+  "shell_file_drop_runtime_test": false,
+  "original_full_window_pixel_comparison": false,
+  "other_dpi_tested": false,
+  "mutable_files_preserved": {
+    "publish": 17,
+    "dist/VStart": 17
+  }
+}

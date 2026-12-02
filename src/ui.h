@@ -5,6 +5,7 @@
 #include "menu.h"
 #include "skin.h"
 #include "system.h"
+#include "tasks.h"
 #include "weather_ui.h"
 #include <commctrl.h>
 #include <future>
@@ -35,6 +36,14 @@ private:
   bool isolated_ = false;
   std::wstring window_class_;
   std::wstring browser_url_;
+  // Scheduled tasks keep the original Time.vsh data and per-session timer state.
+  std::vector<ScheduledTask> tasks_;
+  TaskMinute tasks_started_;
+  TaskSecond last_task_sample_{};
+  HWND tasks_dialog_ = nullptr;
+  bool task_network_online_ = false;
+  bool task_file_readable_ = true;
+  bool editing_tasks_ = false, dispatching_tasks_ = false, closing_ = false;
   // Weather requests and the floating weather card.
   Bitmap weather_image_;
   WeatherData weather_;
@@ -114,6 +123,8 @@ private:
   void context(POINT screen);
   void main_menu(POINT screen);
   void command(int command_id);
+  bool command_available(int command_id) const;
+  void toggle_lock();
 
   // Application dialogs (ui_dialogs.cpp).
   void add_shortcut(const fs::path& path = {});
@@ -124,6 +135,12 @@ private:
   void skin_menu();
   void transparency_dialog();
   void backup(bool restore);
+  void task_manager();
+  void schedule_shortcut(const Shortcut& shortcut);
+  void reload_tasks();
+  void tick_tasks();
+  void dispatch_tasks(TaskEvent event, TaskMinute now);
+  void close_application();
 
   // Recent shortcut and weather updates (ui_weather.cpp).
   void recent_settings();

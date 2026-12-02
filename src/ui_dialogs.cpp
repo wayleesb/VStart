@@ -47,17 +47,29 @@ void Application::edit_shortcut() {
 
 void Application::settings() {
   std::vector<std::pair<std::wstring, std::wstring>> options = {
-      {L"AutoHide", L"自动贴边隐藏"},    {L"RunOnDbClick", L"双击运行快捷方式"},
-      {L"LargeIcon", L"使用大图标"},     {L"HideTitle", L"隐藏快捷方式标题"},
-      {L"AskForDel", L"删除前询问"},     {L"NoClose", L"关闭按钮隐藏主窗口"},
-      {L"TrayInMin", L"最小化到托盘"},   {L"HideAfterRun", L"运行后隐藏"},
-      {L"MinAfterRun", L"运行后最小化"}, {L"AllowSound", L"允许提示音"},
-      {L"AutoBackUp", L"自动备份"},      {L"AutoUpData", L"启动时检查更新"},
-      {L"UpdateQuiet", L"静默自动升级"}, {L"dhHide", L"靠边隐藏和展开动画"},
-      {L"dhMin", L"最小化轮廓动画"},     {L"AutoGetFocus", L"靠边展开时获取焦点"}};
+      {L"AutoHide", L"自动贴边隐藏"},
+      {L"RunOnDbClick", L"双击运行快捷方式"},
+      {L"LargeIcon", L"使用大图标"},
+      {L"HideTitle", L"隐藏快捷方式标题"},
+      {L"AskForDel", L"删除前询问"},
+      {L"NoClose", L"关闭按钮隐藏主窗口"},
+      {L"TrayInMin", L"最小化到托盘"},
+      {L"HideAfterRun", L"运行后隐藏"},
+      {L"MinAfterRun", L"运行后最小化"},
+      {L"AllowSound", L"允许提示音"},
+      {L"LockNoExit", L"启用锁定时禁止退出音速启动"},
+      {L"AutoBackUp", L"自动备份"},
+      {L"AutoUpData", L"启动时检查更新"},
+      {L"UpdateQuiet", L"静默自动升级"},
+      {L"dhHide", L"靠边隐藏和展开动画"},
+      {L"dhMin", L"最小化轮廓动画"},
+      {L"AutoGetFocus", L"靠边展开时获取焦点"}};
   std::vector<Field> fields;
-  for (auto& [key, title] : options)
-    fields.push_back({title, model.config.flag(L"Config", key) ? L"1" : L"0", Field::Check});
+  for (auto& [key, title] : options) {
+    bool enabled = key == L"LockNoExit" ? model.config.integer(L"Config", key, 0) == 1
+                                        : model.config.flag(L"Config", key);
+    fields.push_back({title, enabled ? L"1" : L"0", Field::Check});
+  }
   fields.push_back({L"透明度 (30-255)", model.config.get(L"Config", L"AlphaMe", L"255")});
   fields.push_back({L"音量调节幅度", model.config.get(L"Config", L"lngVolChange", L"5")});
   fields.push_back({L"靠边展开延迟 (ms)", model.config.get(L"Config", L"DelayTime", L"0")});
@@ -171,6 +183,7 @@ void Application::backup(bool restore) {
       return;
     model.backup(model.root / L"BackUp/before-restore.vbak");
     model.restore(*p);
+    reload_tasks();
     category_ = bar_ = 0;
     selected_ = -1;
     load_skin(model.config.get(L"XList", L"Skin", L"默认"));

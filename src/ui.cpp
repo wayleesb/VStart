@@ -159,6 +159,9 @@ void Application::initialize_window() {
   wcscpy_s(tray_.szTip, L"音速启动");
   Shell_NotifyIconW(NIM_ADD, &tray_);
   register_keys();
+  tasks_started_ = local_task_minute();
+  reload_tasks();
+  PostMessageW(window, app_message::StartTasks, 0, 0);
   dde_ = std::make_unique<DdeServer>(dde_service(L"音速启动", model.root, isolated_), L"FormDDE",
                                      [this](const std::wstring& command) {
                                        if (command == L"Close")
@@ -287,6 +290,7 @@ void Application::save_position() {
 
 void Application::on_timer(UINT_PTR timer) {
   if (timer == timer_id::Clock) {
+    tick_tasks();
     RECT top{0, 25, width_, 85};
     InvalidateRect(window, &top, FALSE);
     if (model.config.flag(L"XList", L"ShowWeather") && weather_.state == WeatherState::Ready &&
@@ -472,6 +476,10 @@ LRESULT Application::handle(UINT message, WPARAM wparam, LPARAM lparam) {
     return 0;
   case WM_DROPFILES: {
     auto drop = reinterpret_cast<HDROP>(wparam);
+    if (model.config.flag(L"Config", L"AllLock")) {
+      DragFinish(drop);
+      return 0;
+    }
     UINT count = DragQueryFileW(drop, 0xFFFFFFFF, nullptr, 0);
     for (UINT i = 0; i < count; ++i) {
       wchar_t p[32768];
@@ -502,6 +510,9 @@ LRESULT Application::handle(UINT message, WPARAM wparam, LPARAM lparam) {
   case app_message::Exit:
     command(CExit);
     return 0;
+  case app_message::StartTasks:
+    dispatch_tasks(TaskEvent::Startup, tasks_started_);
+    return 0;
   case app_message::CheckUpdates: {
     auto arguments = std::wstring(model.config.flag(L"Config", L"UpdateQuiet") ? L"YY" : L"YN") +
                      std::to_wstring(OriginalUpdateVersion);
@@ -513,8 +524,9 @@ LRESULT Application::handle(UINT message, WPARAM wparam, LPARAM lparam) {
   }
   case WM_CLOSE:
     if (exit_ || !model.config.flag(L"Config", L"NoClose", true)) {
-      save_position();
-      DestroyWindow(window);
+      if (!command_available(CExit))
+        return 0;
+      close_application();
     } else
       hide();
     return 0;

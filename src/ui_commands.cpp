@@ -1,5 +1,7 @@
 #include "about_ui.h"
 #include "folder.h"
+#include "startup_lock.h"
+#include "startup_lock_ui.h"
 #include "ui.h"
 #include "ui_helpers.h"
 #include "ui_ids.h"
@@ -37,12 +39,13 @@ void Application::context(POINT p) {
       color = RGB(255, 0, 0);
     else if (id == CAdd || id == CExit)
       color = RGB(0, 0, 255);
-    menu.add(id, title, color);
+    menu.add(id, title, color, command_available(id));
   };
   if (selected_item()) {
     add(CRun, L"打开(&O)");
     add(COpenFolder, L"打开所在文件夹");
     add(CEdit, L"属性(&P)");
+    add(CSchedule, L"设置计划任务...");
     menu.separator();
     add(CCopy, L"复制(&C)\tCtrl+C");
     add(CCut, L"剪切(&X)\tCtrl+X");
@@ -91,11 +94,13 @@ void Application::main_menu(POINT p) {
     return;
   if (p.x == -1 && p.y == -1)
     GetCursorPos(&p);
-  MainMenuState state{
-      model.config.flag(L"XList", L"OnTop"),      model.config.flag(L"XList", L"InDeskTop"),
-      model.config.flag(L"XList", L"NoMove"),     model.config.flag(L"XList", L"Show", true),
-      model.config.flag(L"HotKey", L"App", true), model.config.flag(L"Config", L"AllLock"),
-      model.config.flag(L"Config", L"LockNoExit")};
+  MainMenuState state{model.config.flag(L"XList", L"OnTop"),
+                      model.config.flag(L"XList", L"InDeskTop"),
+                      model.config.flag(L"XList", L"NoMove"),
+                      model.config.flag(L"XList", L"Show", true),
+                      model.config.flag(L"HotKey", L"App", true),
+                      model.config.flag(L"Config", L"AllLock"),
+                      model.config.integer(L"Config", L"LockNoExit", 0) == 1};
   auto entries = original_main_menu(state);
   for (auto& entry : entries)
     if (entry.resource_icon >= 0)
@@ -138,9 +143,7 @@ void Application::main_menu(POINT p) {
     register_keys();
     break;
   case MainLock:
-    // The legacy password workflow still requires its original dialog and
-    // hashing implementation. Do not save a replacement password format.
-    MessageBoxW(window, L"启动锁定暂不可用。", L"音速启动", MB_OK);
+    toggle_lock();
     break;
   case MainSettings:
     command(CSettings);
@@ -149,7 +152,7 @@ void Application::main_menu(POINT p) {
     command(CHotkeys);
     break;
   case MainTasks:
-    MessageBoxW(window, L"计划任务管理暂不可用。", L"音速启动", MB_OK);
+    command(CTasks);
     break;
   case MainMail:
     command(CMail);
@@ -177,7 +180,50 @@ void Application::main_menu(POINT p) {
   InvalidateRect(window, nullptr, FALSE);
 }
 
+bool Application::command_available(int command_id) const {
+  if (!model.config.flag(L"Config", L"AllLock"))
+    return true;
+  switch (command_id) {
+  case CRun:
+  case CRunAll:
+  case COpenFolder:
+  case CShow:
+  case CFind:
+  case CLock:
+  case CWeather:
+  case CVolume:
+  case CClock:
+  case CMail:
+  case CFolder:
+  case CUpdate:
+  case CAbout:
+    return true;
+  case CExit:
+    return startup_lock_can_exit(model.config);
+  default:
+    return false;
+  }
+}
+
+void Application::toggle_lock() {
+  bool previous_menu = menu_open_;
+  menu_open_ = true;
+  KillTimer(window, timer_id::HoverSwitch);
+  if (weather_card_)
+    weather_card_->hide();
+  try {
+    show_startup_lock(window, model.root, model.config);
+  } catch (...) {
+    menu_open_ = previous_menu;
+    throw;
+  }
+  menu_open_ = previous_menu;
+  InvalidateRect(window, nullptr, FALSE);
+}
+
 void Application::command(int command_id) {
+  if (!command_available(command_id))
+    return;
   if (command_id == CAdd)
     add_shortcut();
   else if (command_id == CEdit)
@@ -282,7 +328,12 @@ void Application::command(int command_id) {
     skin_dialog();
   else if (command_id == CHotkeys)
     hotkeys();
-  else if (command_id == CBackup || command_id == CRestore)
+  else if (command_id == CTasks)
+    task_manager();
+  else if (command_id == CSchedule) {
+    if (auto shortcut = selected_item())
+      schedule_shortcut(*shortcut);
+  } else if (command_id == CBackup || command_id == CRestore)
     backup(command_id == CRestore);
   else if (command_id == CLarge || command_id == CSmall) {
     model.config.set(L"Config", L"LargeIcon", command_id == CLarge ? 1 : 0);
@@ -328,6 +379,7 @@ void Application::command(int command_id) {
     }
   } else if (command_id == CRefresh) {
     model.reload();
+    reload_tasks();
     category_ =
         std::clamp(category_, 0, std::max(0, static_cast<int>(model.categories.size()) - 1));
     bar_ = 0;
@@ -364,11 +416,11 @@ void Application::command(int command_id) {
       arguments += L" --data-root \"" + model.root.wstring() + L"\"";
     ShellExecuteW(window, L"open", executable.c_str(), arguments.c_str(), model.root.c_str(),
                   SW_SHOWNORMAL);
-  } else if (command_id == CExit) {
+  } else if (command_id == CLock)
+    toggle_lock();
+  else if (command_id == CExit) {
     exit_ = true;
-    dde_execute(dde_service(L"vsEnFolder", model.root, isolated_), L"vsEnFolderDDE", L"ex");
-    save_position();
-    DestroyWindow(window);
+    close_application();
     return;
   } else if (command_id == CShow)
     activate();

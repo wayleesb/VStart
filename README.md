@@ -41,6 +41,8 @@ cd H:\VStart
 | `src/ui_weather.cpp` | 最近使用按钮、天气请求、缓存和浮窗联动 |
 | `src/ui_effects.cpp` | 贴边隐藏/展开、窗口显示和最小化 |
 | `src/editor.h/.cpp` | 公共字段编辑窗口，供主程序及插件使用 |
+| `src/startup_lock.cpp`、`src/startup_lock_ui.cpp` | 启动锁定、口令确认/解锁和原生输入窗口 |
+| `src/tasks.cpp`、`src/ui_tasks.cpp` | 原版计划任务文件、触发规则和任务管理 |
 | `src/ui_ids.h`、`src/ui_helpers.h` | 界面内部编号及小型 Win32 绘制/文本工具 |
 
 定时器编号集中在 `ui_detail::timer_id`，程序内部消息集中在 `ui_detail::app_message`；值保留原编号。查找某个交互时，可以从 `ui.cpp` 的消息分发进入对应处理函数，或从 `ui.h` 中按职责分组的声明定位实现。
@@ -57,6 +59,8 @@ cd H:\VStart
 - 8 套原始皮肤配置加载、位图与图标绘制、内嵌图标提取、兼容原图标缓存键及四平面记录读写。
 - 原按钮状态贴图、类别/分栏悬停延迟切换、三侧靠边隐藏与展开轨迹、最小化轮廓动画，以及按原图标记色裁切皮肤四角。动态 1:1 验收边界见 [动画与皮肤](docs/reverse/effects.md)。
 - 恢复原版独立 16 项主菜单及原图标、勾选框，默认普通状态与用户截图逐像素比较差异 0，见 [菜单配色依据](docs/reverse/menu-colors.md)。
+- 启动锁定：右键主面板选择“启动锁定”，首次设置并确认口令；后续可直接锁定、输入原口令解锁，重启保留锁定状态。设置中的“启用锁定时禁止退出音速启动”控制退出限制，兼容细节见 [启动锁定](docs/reverse/startup-lock.md)。
+- 计划任务可从主菜单管理，也可从快捷方式右键菜单创建。每月、每年和指定日期可选择“按农历”。原版任务文件及网络触发规则见 [计划任务](docs/reverse/scheduled-tasks.md)。
 - Windows WebBrowser COM 网页栏容器，以及随附插件的独立构建目标。
 - 原天气 HTML 页面与字段映射、原液晶时钟位图绘制；插件的完整差异仍见实施状态。
 - `UpDate.exe`、`vsRepair.exe`、`vsEnFolder.exe` 的独立源码构建与主程序入口；原更新清单协议、3 个组件注册、文件夹口令与目录锁已有实现。

@@ -159,10 +159,10 @@ void Application::click(int index, bool double_click) {
       main_menu({-1, -1});
       break;
     case 8:
-      settings();
+      command(CSettings);
       break;
     case 9:
-      hotkeys();
+      command(CHotkeys);
       break;
     case 10:
       command(CAbout);
@@ -222,7 +222,7 @@ void Application::on_mouse_move(POINT position, WPARAM key_state) {
       SetTimer(window, timer_id::HoverSwitch, static_cast<UINT>(delay), nullptr);
     }
   }
-  if (drag_index_ >= 0 && (key_state & MK_LBUTTON) &&
+  if (!model.config.flag(L"Config", L"AllLock") && drag_index_ >= 0 && (key_state & MK_LBUTTON) &&
       (abs(position.x - drag_start_.x) > 5 || abs(position.y - drag_start_.y) > 5)) {
     dragging_ = true;
     SetCursor(LoadCursorW(nullptr, IDC_SIZEALL));
@@ -233,7 +233,8 @@ void Application::on_mouse_release(POINT position) {
 
   auto target = hit(position);
   bool was_dragging = dragging_;
-  if (was_dragging && target >= 0 && hits_[target].kind == Item && hits_[target].index >= 0) {
+  if (was_dragging && !model.config.flag(L"Config", L"AllLock") && target >= 0 &&
+      hits_[target].kind == Item && hits_[target].index >= 0) {
     auto [target_bar, target_item_index] = visible_items_[hits_[target].index];
     if (auto source = active_bar();
         source && drag_index_ >= 0 && drag_index_ < static_cast<int>(source->items.size())) {
