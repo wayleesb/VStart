@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-03",
+  "ida_addresses": {
+    "allow_sound": "0x514BBE",
+    "bar_switch": "0x60C500",
+    "sound_call": "0x60E75D",
+    "dll_stub": "0x44007C",
+    "category_switch": "0x608A90"
+  },
+  "wave_sha256": "2d97666fdaf78fca005fb5171fdfd446e577c7f88be8ed64c7553a87d5ea1b1c",
+  "original_wave_identical": true,
+  "native_play_results": {
+    "0": false,
+    "-1": false,
+    "2": false,
+    "1": true
+  },
+  "meter": {
+    "enabled": {
+      "seconds": 50,
+      "maximum_peak": 0.121731,
+      "nonzero_seconds": 7
+    },
+    "disabled": {
+      "seconds": 35,
+      "maximum_peak": 0.0,
+      "nonzero_seconds": 0
+    },
+    "reenabled": {
+      "seconds": 40,
+      "maximum_peak": 0.121731,
+      "nonzero_seconds": 2
+    }
+  },
+  "core_checks": 42,
+  "native_checks": 3,
+  "publish_mutable_files_preserved": 17,
+  "hover_original_dynamic_comparison": false,
+  "waveform_start_timing_comparison": false
+}

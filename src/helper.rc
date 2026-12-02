@@ -1,0 +1,9 @@
+#include <windows.h>
+#pragma code_page(65001)
+#ifdef VSTART_REPAIR_RESOURCE
+1 ICON "../assets/Helpers/vsRepair.ico"
+#elif defined(VSTART_FOLDER_RESOURCE)
+1 ICON "../assets/Helpers/vsEnFolder.ico"
+#else
+1 ICON "../assets/Helpers/UpDate.ico"
+#endif

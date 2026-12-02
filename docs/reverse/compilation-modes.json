@@ -1,0 +1,74 @@
+[
+  {
+    "file": "VStart.exe",
+    "vb_header": "0x412c3c",
+    "project_info": "0x413d84",
+    "native_code_start": "0x4d4210",
+    "native_code_end": "0x665e90",
+    "project_info_bytes": "f4 01 00 00 d8 bc 43 00 00 00 00 00 10 42 4d 00 90 5e 66 00 d0 27 02 00 08 80 66 00 96 13 41 00 00 80 66 00 00 00 00 00"
+  },
+  {
+    "file": "UpDate.exe",
+    "vb_header": "0x401a08",
+    "project_info": "0x401dfc",
+    "native_code_start": "0x403620",
+    "native_code_end": "0x406620",
+    "project_info_bytes": "f4 01 00 00 f0 27 40 00 00 00 00 00 20 36 40 00 20 66 40 00 70 12 00 00 08 70 40 00 36 14 40 00 00 70 40 00 00 00 00 00"
+  },
+  {
+    "file": "vsEnFolder.exe",
+    "vb_header": "0x402618",
+    "project_info": "0x402b74",
+    "native_code_start": "0x408890",
+    "native_code_end": "0x414780",
+    "project_info_bytes": "f4 01 00 00 60 46 40 00 00 00 00 00 90 88 40 00 80 47 41 00 d4 21 00 00 08 60 41 00 66 1d 40 00 00 60 41 00 00 00 00 00"
+  },
+  {
+    "file": "vsRepair.exe",
+    "vb_header": "0x403c00",
+    "project_info": "0x403d44",
+    "native_code_start": "0x405540",
+    "native_code_end": "0x407250",
+    "project_info_bytes": "f4 01 00 00 9c 44 40 00 00 00 00 00 40 55 40 00 50 72 40 00 64 0b 00 00 08 80 40 00 26 13 40 00 00 80 40 00 00 00 00 00"
+  },
+  {
+    "file": "MyWeather.exe",
+    "vb_header": "0x405e4c",
+    "project_info": "0x406248",
+    "native_code_start": "0x40b740",
+    "native_code_end": "0x420c50",
+    "project_info_bytes": "f4 01 00 00 5c 83 40 00 00 00 00 00 40 b7 40 00 50 0c 42 00 c4 2d 00 00 08 20 42 00 26 21 40 00 00 20 42 00 00 00 00 00"
+  },
+  {
+    "file": "EasyPanel.exe",
+    "vb_header": "0x4033ec",
+    "project_info": "0x40356c",
+    "native_code_start": "0x417510",
+    "native_code_end": "0x43e350",
+    "project_info_bytes": "f4 01 00 00 2c 8a 40 00 00 00 00 00 10 75 41 00 50 e3 43 00 34 51 00 00 08 f0 43 00 16 2c 40 00 00 f0 43 00 00 00 00 00"
+  },
+  {
+    "file": "LCDClock.exe",
+    "vb_header": "0x401a60",
+    "project_info": "0x401e60",
+    "native_code_start": "0x4191d0",
+    "native_code_end": "0x422cd0",
+    "project_info_bytes": "f4 01 00 00 80 29 40 00 00 00 00 00 d0 91 41 00 d0 2c 42 00 b8 1a 00 00 08 40 42 00 96 16 40 00 00 40 42 00 00 00 00 00"
+  },
+  {
+    "file": "SlideShow.exe",
+    "vb_header": "0x404ae4",
+    "project_info": "0x404f50",
+    "native_code_start": "0x406f80",
+    "native_code_end": "0x4098d0",
+    "project_info_bytes": "f4 01 00 00 c8 5a 40 00 00 00 00 00 80 6f 40 00 d0 98 40 00 6c 14 00 00 08 a0 40 00 b6 14 40 00 00 a0 40 00 00 00 00 00"
+  },
+  {
+    "file": "万年历.exe",
+    "vb_header": "0x40286c",
+    "project_info": "0x402c44",
+    "native_code_start": "0x40d390",
+    "native_code_end": "0x42d250",
+    "project_info_bytes": "f4 01 00 00 84 4e 40 00 00 00 00 00 90 d3 40 00 50 d2 42 00 44 25 00 00 08 e0 42 00 06 24 40 00 00 e0 42 00 00 00 00 00"
+  }
+]

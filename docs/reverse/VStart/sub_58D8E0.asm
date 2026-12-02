@@ -1,0 +1,43 @@
+push    ebp
+mov     ebp, esp
+sub     esp, 18h
+push    offset __vbaExceptHandler
+mov     eax, large fs:0
+push    eax
+mov     large fs:0, esp
+mov     eax, 14h
+call    __vbaChkstk
+push    ebx
+push    esi
+push    edi
+mov     [ebp-18h], esp
+mov     dword ptr [ebp-14h], offset dword_408880
+mov     dword ptr [ebp-10h], 0
+mov     dword ptr [ebp-0Ch], 0
+mov     eax, [ebp+8]
+mov     ecx, [eax]
+mov     edx, [ebp+8]
+push    edx
+call    dword ptr [ecx+4]
+mov     dword ptr [ebp-4], 1
+mov     dword ptr [ebp-4], 2
+push    0FFFFFFFFh
+call    ds:__imp___vbaOnError; MSVBVM60
+mov     dword ptr [ebp-4], 3
+mov     eax, [ebp+8]
+mov     cx, [ebp+0Ch]
+mov     [eax+210h], cx
+mov     edx, [ebp+8]
+mov     eax, [edx]
+mov     ecx, [ebp+8]
+push    ecx
+call    dword ptr [eax+8]
+mov     eax, [ebp-10h]
+mov     ecx, [ebp-20h]
+mov     large fs:0, ecx
+pop     edi
+pop     esi
+pop     ebx
+mov     esp, ebp
+pop     ebp
+retn    8

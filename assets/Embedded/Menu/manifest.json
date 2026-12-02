@@ -1,0 +1,166 @@
+{
+  "source": "Files/Icons.dll",
+  "sha256": "dc32fb6275499eaf066ca883c7f158f9d1c72b690ff94d72adfabc4646d94b18",
+  "icons": [
+    {
+      "index": 0,
+      "resource_id": 101,
+      "file": "Icons-101.ico"
+    },
+    {
+      "index": 1,
+      "resource_id": 102,
+      "file": "Icons-102.ico"
+    },
+    {
+      "index": 2,
+      "resource_id": 103,
+      "file": "Icons-103.ico"
+    },
+    {
+      "index": 3,
+      "resource_id": 104,
+      "file": "Icons-104.ico"
+    },
+    {
+      "index": 4,
+      "resource_id": 105,
+      "file": "Icons-105.ico"
+    },
+    {
+      "index": 5,
+      "resource_id": 106,
+      "file": "Icons-106.ico"
+    },
+    {
+      "index": 6,
+      "resource_id": 107,
+      "file": "Icons-107.ico"
+    },
+    {
+      "index": 7,
+      "resource_id": 108,
+      "file": "Icons-108.ico"
+    },
+    {
+      "index": 8,
+      "resource_id": 109,
+      "file": "Icons-109.ico"
+    },
+    {
+      "index": 9,
+      "resource_id": 110,
+      "file": "Icons-110.ico"
+    },
+    {
+      "index": 10,
+      "resource_id": 111,
+      "file": "Icons-111.ico"
+    },
+    {
+      "index": 11,
+      "resource_id": 112,
+      "file": "Icons-112.ico"
+    },
+    {
+      "index": 12,
+      "resource_id": 113,
+      "file": "Icons-113.ico"
+    },
+    {
+      "index": 13,
+      "resource_id": 114,
+      "file": "Icons-114.ico"
+    },
+    {
+      "index": 14,
+      "resource_id": 115,
+      "file": "Icons-115.ico"
+    },
+    {
+      "index": 15,
+      "resource_id": 116,
+      "file": "Icons-116.ico"
+    },
+    {
+      "index": 16,
+      "resource_id": 117,
+      "file": "Icons-117.ico"
+    },
+    {
+      "index": 17,
+      "resource_id": 118,
+      "file": "Icons-118.ico"
+    },
+    {
+      "index": 18,
+      "resource_id": 119,
+      "file": "Icons-119.ico"
+    },
+    {
+      "index": 19,
+      "resource_id": 120,
+      "file": "Icons-120.ico"
+    },
+    {
+      "index": 20,
+      "resource_id": 121,
+      "file": "Icons-121.ico"
+    },
+    {
+      "index": 21,
+      "resource_id": 122,
+      "file": "Icons-122.ico"
+    },
+    {
+      "index": 22,
+      "resource_id": 123,
+      "file": "Icons-123.ico"
+    },
+    {
+      "index": 23,
+      "resource_id": 124,
+      "file": "Icons-124.ico"
+    },
+    {
+      "index": 24,
+      "resource_id": 125,
+      "file": "Icons-125.ico"
+    },
+    {
+      "index": 25,
+      "resource_id": 126,
+      "file": "Icons-126.ico"
+    },
+    {
+      "index": 26,
+      "resource_id": 127,
+      "file": "Icons-127.ico"
+    },
+    {
+      "index": 27,
+      "resource_id": 128,
+      "file": "Icons-128.ico"
+    },
+    {
+      "index": 28,
+      "resource_id": 129,
+      "file": "Icons-129.ico"
+    },
+    {
+      "index": 29,
+      "resource_id": 130,
+      "file": "Icons-130.ico"
+    },
+    {
+      "index": 30,
+      "resource_id": 131,
+      "file": "Icons-131.ico"
+    },
+    {
+      "index": 31,
+      "resource_id": 132,
+      "file": "Icons-132.ico"
+    }
+  ]
+}

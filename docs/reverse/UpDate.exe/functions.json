@@ -1,0 +1,164 @@
+[
+  {
+    "address": "0x402aa0",
+    "name": "sub_402AA0",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x402af8",
+    "name": "sub_402AF8",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x402b48",
+    "name": "sub_402B48",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x403630",
+    "name": "sub_403630",
+    "size": 189,
+    "error": "Failed to decompile function at 0x403630: "
+  },
+  {
+    "address": "0x4036ed",
+    "name": "sub_4036ED",
+    "size": 21,
+    "pseudocode": true
+  },
+  {
+    "address": "0x403710",
+    "name": "sub_403710",
+    "size": 581,
+    "pseudocode": true
+  },
+  {
+    "address": "0x403960",
+    "name": "sub_403960",
+    "size": 206,
+    "pseudocode": true
+  },
+  {
+    "address": "0x403a30",
+    "name": "sub_403A30",
+    "size": 331,
+    "pseudocode": true
+  },
+  {
+    "address": "0x403b80",
+    "name": "sub_403B80",
+    "size": 593,
+    "error": "Failed to decompile function at 0x403b80: "
+  },
+  {
+    "address": "0x403e10",
+    "name": "sub_403E10",
+    "size": 417,
+    "pseudocode": true
+  },
+  {
+    "address": "0x403fc0",
+    "name": "sub_403FC0",
+    "size": 439,
+    "pseudocode": true
+  },
+  {
+    "address": "0x404180",
+    "name": "sub_404180",
+    "size": 2236,
+    "error": "Failed to decompile function at 0x404180: "
+  },
+  {
+    "address": "0x404a3c",
+    "name": "sub_404A3C",
+    "size": 31,
+    "pseudocode": true
+  },
+  {
+    "address": "0x404a70",
+    "name": "sub_404A70",
+    "size": 417,
+    "pseudocode": true
+  },
+  {
+    "address": "0x404c20",
+    "name": "sub_404C20",
+    "size": 2081,
+    "pseudocode": true
+  },
+  {
+    "address": "0x405450",
+    "name": "sub_405450",
+    "size": 153,
+    "pseudocode": true
+  },
+  {
+    "address": "0x4054e9",
+    "name": "sub_4054E9",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x405510",
+    "name": "sub_405510",
+    "size": 1029,
+    "error": "Failed to decompile function at 0x405510: "
+  },
+  {
+    "address": "0x405915",
+    "name": "sub_405915",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x405940",
+    "name": "sub_405940",
+    "size": 1029,
+    "error": "Failed to decompile function at 0x405940: "
+  },
+  {
+    "address": "0x405d45",
+    "name": "sub_405D45",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x405d70",
+    "name": "sub_405D70",
+    "size": 942,
+    "error": "Failed to decompile function at 0x405d70: "
+  },
+  {
+    "address": "0x40611e",
+    "name": "sub_40611E",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x406140",
+    "name": "sub_406140",
+    "size": 343,
+    "error": "Failed to decompile function at 0x406140: "
+  },
+  {
+    "address": "0x406297",
+    "name": "sub_406297",
+    "size": 366,
+    "error": "Failed to decompile function at 0x406297: "
+  },
+  {
+    "address": "0x406410",
+    "name": "sub_406410",
+    "size": 256,
+    "pseudocode": true
+  },
+  {
+    "address": "0x406510",
+    "name": "sub_406510",
+    "size": 259,
+    "pseudocode": true
+  }
+]

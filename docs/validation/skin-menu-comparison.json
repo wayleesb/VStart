@@ -1,0 +1,13 @@
+{
+  "scope": "Default skin; LiveMessenger hovered; current skin Default; current Windows host; SimSun 12px",
+  "width": 168,
+  "height": 241,
+  "rgb_pixels": 40488,
+  "different_rgb_pixels": 0,
+  "reference": "tests/fixtures/original-skin-menu.png",
+  "reference_sha256": "30dbad830069526ac3b663a53f2d507bbe297de412e14c3eaac4caf5e9f00ad5",
+  "render": "docs/validation/skin-menu-rebuilt.png",
+  "render_sha256": "0819b4075c347f81ca381885d7cb87cc3af88a747086b7f359243940b7d0b5a5",
+  "publish_existing_files_preserved": 17,
+  "online_skin_catalogue_migrated": false
+}

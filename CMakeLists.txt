@@ -1,0 +1,73 @@
+cmake_minimum_required(VERSION 3.24)
+project(VStart VERSION 5.8.1225 LANGUAGES CXX RC)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+add_compile_definitions(UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX _WIN32_WINNT=0x0A00)
+add_compile_options(/W4 /utf-8 /permissive- /EHsc)
+add_library(vstart_core STATIC
+  src/core.cpp
+  src/skin.cpp
+  src/system.cpp
+  src/icon_store.cpp
+  src/weather.cpp
+  src/update.cpp
+  src/dde.cpp
+  src/folder.cpp
+  src/clock_settings.cpp
+  src/effects.cpp
+  src/menu.cpp
+  src/skin_catalog.cpp
+)
+target_include_directories(vstart_core PUBLIC src)
+target_link_libraries(vstart_core PUBLIC
+  gdiplus msimg32 shell32 shlwapi ole32 oleaut32 uuid comctl32 comdlg32
+  winmm powrprof wininet advapi32 ws2_32 uxtheme imm32
+)
+add_library(vstart_ui STATIC
+  src/ui.cpp
+  src/ui_paint.cpp
+  src/ui_input.cpp
+  src/ui_commands.cpp
+  src/ui_dialogs.cpp
+  src/ui_weather.cpp
+  src/ui_effects.cpp
+  src/editor.cpp
+  src/plugins.cpp
+  src/browser.cpp
+  src/helpers.cpp
+  src/folder_ui.cpp
+  src/skin_ui.cpp
+  src/weather_ui.cpp
+  src/about_ui.cpp
+)
+target_link_libraries(vstart_ui PUBLIC vstart_core dwmapi)
+set_source_files_properties(assets/Application/VStart.res PROPERTIES EXTERNAL_OBJECT TRUE)
+add_executable(VStart WIN32 src/main.cpp src/app.rc assets/Application/VStart.res)
+target_link_libraries(VStart PRIVATE vstart_ui)
+target_compile_definitions(VStart PRIVATE VSTART_PLUGIN=0)
+foreach(plugin IN ITEMS EasyPanel LCDClock MyWeather SlideShow Calendar)
+  add_executable(${plugin} WIN32 src/plugin_main.cpp src/app.rc)
+  target_link_libraries(${plugin} PRIVATE vstart_ui)
+  target_compile_definitions(${plugin} PRIVATE VSTART_PLUGIN_NAME=L"${plugin}")
+endforeach()
+add_executable(vstart_tests tests/core_tests.cpp)
+target_link_libraries(vstart_tests PRIVATE vstart_core)
+enable_testing()
+add_test(NAME core_compatibility COMMAND vstart_tests "${CMAKE_SOURCE_DIR}/assets")
+add_executable(vstart_ui_tests tests/ui_tests.cpp)
+target_link_libraries(vstart_ui_tests PRIVATE vstart_ui)
+add_test(NAME browser_com_contract COMMAND vstart_ui_tests)
+set_target_properties(VStart PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+add_executable(webappone WIN32 src/webapp_main.cpp src/app.rc)
+target_link_libraries(webappone PRIVATE vstart_core)
+foreach(helper IN ITEMS UpDate vsRepair vsEnFolder)
+  add_executable(${helper} WIN32 src/helper_main.cpp src/helper.rc)
+  target_link_libraries(${helper} PRIVATE vstart_ui)
+  target_compile_definitions(${helper} PRIVATE VSTART_HELPER_NAME=L"${helper}")
+  if(helper STREQUAL "vsRepair")
+    target_compile_definitions(${helper} PRIVATE VSTART_REPAIR_RESOURCE=1)
+  elseif(helper STREQUAL "vsEnFolder")
+    target_compile_definitions(${helper} PRIVATE VSTART_FOLDER_RESOURCE=1)
+  endif()
+endforeach()

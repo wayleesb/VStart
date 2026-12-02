@@ -1,0 +1,954 @@
+[
+  {
+    "index": 0,
+    "name": "frmMain",
+    "info": "0x42143c",
+    "methods": 27,
+    "method_names": "0x43d37c",
+    "flags": "0x18083"
+  },
+  {
+    "index": 1,
+    "name": "XList",
+    "info": "0x434dac",
+    "methods": 146,
+    "method_names": "0x43d3e8",
+    "flags": "0x1da003"
+  },
+  {
+    "index": 2,
+    "name": "XButton",
+    "info": "0x41d32c",
+    "methods": 54,
+    "method_names": "0x43d630",
+    "flags": "0x1da003"
+  },
+  {
+    "index": 3,
+    "name": "clsData",
+    "info": "0x41a980",
+    "methods": 47,
+    "method_names": "0x43d708",
+    "flags": "0x118003"
+  },
+  {
+    "index": 4,
+    "name": "modMain",
+    "info": "0x412bb8",
+    "methods": 61,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 5,
+    "name": "modData",
+    "info": "0x411fc4",
+    "methods": 0,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 6,
+    "name": "ModINI",
+    "info": "0x412294",
+    "methods": 5,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 7,
+    "name": "modSysTray",
+    "info": "0x412354",
+    "methods": 7,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 8,
+    "name": "ModMenu",
+    "info": "0x412580",
+    "methods": 4,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 9,
+    "name": "FrmMenu",
+    "info": "0x415558",
+    "methods": 9,
+    "method_names": "0x43d7c4",
+    "flags": "0x18083"
+  },
+  {
+    "index": 10,
+    "name": "Menus",
+    "info": "0x414c6c",
+    "methods": 17,
+    "method_names": "0x43d7e8",
+    "flags": "0x1da003"
+  },
+  {
+    "index": 11,
+    "name": "frmAbout",
+    "info": "0x42538c",
+    "methods": 10,
+    "method_names": "0x43d82c",
+    "flags": "0x18083"
+  },
+  {
+    "index": 12,
+    "name": "modSysDlg",
+    "info": "0x4124a8",
+    "methods": 7,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 13,
+    "name": "modBrowseDirectory",
+    "info": "0x4124f0",
+    "methods": 7,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 14,
+    "name": "modShowProperties",
+    "info": "0x412194",
+    "methods": 2,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 15,
+    "name": "frmShortInfo",
+    "info": "0x430564",
+    "methods": 31,
+    "method_names": "0x43d854",
+    "flags": "0x18083"
+  },
+  {
+    "index": 16,
+    "name": "modColor",
+    "info": "0x412114",
+    "methods": 2,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 17,
+    "name": "frmInputBox",
+    "info": "0x4182c8",
+    "methods": 7,
+    "method_names": "0x43d8d0",
+    "flags": "0x18083"
+  },
+  {
+    "index": 18,
+    "name": "modPrintIcon",
+    "info": "0x412614",
+    "methods": 18,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 19,
+    "name": "picButton",
+    "info": "0x41ba44",
+    "methods": 52,
+    "method_names": "0x43d8ec",
+    "flags": "0x1da003"
+  },
+  {
+    "index": 20,
+    "name": "modShell",
+    "info": "0x412a0c",
+    "methods": 27,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 21,
+    "name": "CreateLnkCls",
+    "info": "0x413fc0",
+    "methods": 21,
+    "method_names": "0x43d9bc",
+    "flags": "0x118003"
+  },
+  {
+    "index": 22,
+    "name": "modDisk",
+    "info": "0x412538",
+    "methods": 10,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 23,
+    "name": "frmBarSort",
+    "info": "0x418734",
+    "methods": 4,
+    "method_names": "0x43da10",
+    "flags": "0x18083"
+  },
+  {
+    "index": 24,
+    "name": "frmClass",
+    "info": "0x42698c",
+    "methods": 23,
+    "method_names": "0x43da20",
+    "flags": "0x18083"
+  },
+  {
+    "index": 25,
+    "name": "modWheel",
+    "info": "0x4121d4",
+    "methods": 13,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 26,
+    "name": "modHotKey",
+    "info": "0x412664",
+    "methods": 14,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 27,
+    "name": "HotKeyBox",
+    "info": "0x4146cc",
+    "methods": 6,
+    "method_names": "0x43da7c",
+    "flags": "0x1da003"
+  },
+  {
+    "index": 28,
+    "name": "frmSetHotKey",
+    "info": "0x427608",
+    "methods": 15,
+    "method_names": "0x43da94",
+    "flags": "0x18083"
+  },
+  {
+    "index": 29,
+    "name": "frmSysLink",
+    "info": "0x419f0c",
+    "methods": 8,
+    "method_names": "0x43dad0",
+    "flags": "0x18083"
+  },
+  {
+    "index": 30,
+    "name": "modSysPath",
+    "info": "0x412398",
+    "methods": 12,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 31,
+    "name": "frmConfig",
+    "info": "0x4389a0",
+    "methods": 44,
+    "method_names": "0x43daf0",
+    "flags": "0x18083"
+  },
+  {
+    "index": 32,
+    "name": "modReg",
+    "info": "0x4128fc",
+    "methods": 19,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 33,
+    "name": "modShutDown",
+    "info": "0x412850",
+    "methods": 13,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 34,
+    "name": "frmImport",
+    "info": "0x42dadc",
+    "methods": 33,
+    "method_names": "0x43dba0",
+    "flags": "0x18083"
+  },
+  {
+    "index": 35,
+    "name": "frmSetTime",
+    "info": "0x433568",
+    "methods": 24,
+    "method_names": "0x43dc24",
+    "flags": "0x18083"
+  },
+  {
+    "index": 36,
+    "name": "modTime",
+    "info": "0x412034",
+    "methods": 3,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 37,
+    "name": "frmTime",
+    "info": "0x41f5a4",
+    "methods": 14,
+    "method_names": "0x43dc84",
+    "flags": "0x18083"
+  },
+  {
+    "index": 38,
+    "name": "PickColor",
+    "info": "0x4224c0",
+    "methods": 22,
+    "method_names": "0x43dcbc",
+    "flags": "0x1da003"
+  },
+  {
+    "index": 39,
+    "name": "modDial",
+    "info": "0x4127a8",
+    "methods": 9,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 40,
+    "name": "frmShadow",
+    "info": "0x413958",
+    "methods": 14,
+    "method_names": "0x43dd14",
+    "flags": "0x18083"
+  },
+  {
+    "index": 41,
+    "name": "frmTimeTip",
+    "info": "0x416e7c",
+    "methods": 5,
+    "method_names": "0x43dd4c",
+    "flags": "0x18083"
+  },
+  {
+    "index": 42,
+    "name": "frmMsgBox",
+    "info": "0x416334",
+    "methods": 4,
+    "method_names": "0x43dd60",
+    "flags": "0x18083"
+  },
+  {
+    "index": 43,
+    "name": "modMD5",
+    "info": "0x411f54",
+    "methods": 24,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 44,
+    "name": "mPoint",
+    "info": "0x412254",
+    "methods": 6,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 45,
+    "name": "modRgn",
+    "info": "0x4126b4",
+    "methods": 10,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 46,
+    "name": "modOSVersion",
+    "info": "0x4122d4",
+    "methods": 2,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 47,
+    "name": "frmTip",
+    "info": "0x420478",
+    "methods": 19,
+    "method_names": "0x43dd70",
+    "flags": "0x18083"
+  },
+  {
+    "index": 48,
+    "name": "modEnCode",
+    "info": "0x411f8c",
+    "methods": 5,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 49,
+    "name": "frmShortSort",
+    "info": "0x41fd04",
+    "methods": 3,
+    "method_names": "0x43ddbc",
+    "flags": "0x18083"
+  },
+  {
+    "index": 50,
+    "name": "mySplit",
+    "info": "0x4130d4",
+    "methods": 1,
+    "method_names": "0x43ddc8",
+    "flags": "0x1da003"
+  },
+  {
+    "index": 51,
+    "name": "modZoomForm",
+    "info": "0x4125c8",
+    "methods": 6,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 52,
+    "name": "ModMixer",
+    "info": "0x412acc",
+    "methods": 18,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 53,
+    "name": "frmVol",
+    "info": "0x417a74",
+    "methods": 16,
+    "method_names": "0x43ddcc",
+    "flags": "0x18083"
+  },
+  {
+    "index": 54,
+    "name": "clsBoboMixer",
+    "info": "0x4135bc",
+    "methods": 15,
+    "method_names": "0x43de0c",
+    "flags": "0x118003"
+  },
+  {
+    "index": 55,
+    "name": "frmMail",
+    "info": "0x431d60",
+    "methods": 52,
+    "method_names": "0x43de48",
+    "flags": "0x18083"
+  },
+  {
+    "index": 56,
+    "name": "frmMailBox",
+    "info": "0x42a2cc",
+    "methods": 14,
+    "method_names": "0x43df18",
+    "flags": "0x18083"
+  },
+  {
+    "index": 57,
+    "name": "modMail",
+    "info": "0x41206c",
+    "methods": 0,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 58,
+    "name": "modBaseQp",
+    "info": "0x4120dc",
+    "methods": 11,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 59,
+    "name": "CMessage",
+    "info": "0x416aa4",
+    "methods": 46,
+    "method_names": "0x43df50",
+    "flags": "0x118003"
+  },
+  {
+    "index": 60,
+    "name": "CMessages",
+    "info": "0x412e0c",
+    "methods": 7,
+    "method_names": "0x43e008",
+    "flags": "0x118003"
+  },
+  {
+    "index": 61,
+    "name": "frmMailDel",
+    "info": "0x415254",
+    "methods": 3,
+    "method_names": "0x43e024",
+    "flags": "0x18083"
+  },
+  {
+    "index": 62,
+    "name": "frmMailMSN",
+    "info": "0x41aee4",
+    "methods": 11,
+    "method_names": "0x43e030",
+    "flags": "0x18083"
+  },
+  {
+    "index": 63,
+    "name": "Downloader",
+    "info": "0x413404",
+    "methods": 4,
+    "method_names": "0x43e05c",
+    "flags": "0x1da003"
+  },
+  {
+    "index": 64,
+    "name": "frmEFolder",
+    "info": "0x425e60",
+    "methods": 19,
+    "method_names": "0x43e06c",
+    "flags": "0x18083"
+  },
+  {
+    "index": 65,
+    "name": "modToolBar",
+    "info": "0x4120a4",
+    "methods": 3,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 66,
+    "name": "frmGetUrl",
+    "info": "0x423694",
+    "methods": 15,
+    "method_names": "0x43e0b8",
+    "flags": "0x18083"
+  },
+  {
+    "index": 67,
+    "name": "frmHotKey",
+    "info": "0x424000",
+    "methods": 14,
+    "method_names": "0x43e0f4",
+    "flags": "0x18083"
+  },
+  {
+    "index": 68,
+    "name": "clsVSFile",
+    "info": "0x414f60",
+    "methods": 29,
+    "method_names": "0x43e12c",
+    "flags": "0x118003"
+  },
+  {
+    "index": 69,
+    "name": "mySplit2",
+    "info": "0x412f4c",
+    "methods": 1,
+    "method_names": "0x43e1a0",
+    "flags": "0x1da003"
+  },
+  {
+    "index": 70,
+    "name": "frmItem",
+    "info": "0x421c60",
+    "methods": 9,
+    "method_names": "0x43e1a4",
+    "flags": "0x18083"
+  },
+  {
+    "index": 71,
+    "name": "frmLockView",
+    "info": "0x41c65c",
+    "methods": 4,
+    "method_names": "0x43e1c8",
+    "flags": "0x18083"
+  },
+  {
+    "index": 72,
+    "name": "frmSkin",
+    "info": "0x4292b8",
+    "methods": 26,
+    "method_names": "0x43e1d8",
+    "flags": "0x18083"
+  },
+  {
+    "index": 73,
+    "name": "frmDowning",
+    "info": "0x41588c",
+    "methods": 7,
+    "method_names": "0x43e240",
+    "flags": "0x18083"
+  },
+  {
+    "index": 74,
+    "name": "modVIcon",
+    "info": "0x412b40",
+    "methods": 18,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 75,
+    "name": "clsMFile",
+    "info": "0x414468",
+    "methods": 9,
+    "method_names": "0x43e25c",
+    "flags": "0x118003"
+  },
+  {
+    "index": 76,
+    "name": "frmvIconAsk",
+    "info": "0x417668",
+    "methods": 4,
+    "method_names": "0x43e280",
+    "flags": "0x18083"
+  },
+  {
+    "index": 77,
+    "name": "frmMoveBar",
+    "info": "0x418bb8",
+    "methods": 5,
+    "method_names": "0x43e290",
+    "flags": "0x18083"
+  },
+  {
+    "index": 78,
+    "name": "modEndProcess",
+    "info": "0x412954",
+    "methods": 15,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 79,
+    "name": "frmRecentSetup",
+    "info": "0x41e0a8",
+    "methods": 6,
+    "method_names": "0x43e2a4",
+    "flags": "0x18083"
+  },
+  {
+    "index": 80,
+    "name": "frmWeather",
+    "info": "0x41e78c",
+    "methods": 11,
+    "method_names": "0x43e2bc",
+    "flags": "0x18083"
+  },
+  {
+    "index": 81,
+    "name": "GetWeb",
+    "info": "0x413784",
+    "methods": 4,
+    "method_names": "0x43e2e8",
+    "flags": "0x1da003"
+  },
+  {
+    "index": 82,
+    "name": "frmSendText",
+    "info": "0x422d84",
+    "methods": 17,
+    "method_names": "0x43e2f8",
+    "flags": "0x18083"
+  },
+  {
+    "index": 83,
+    "name": "modForceFore",
+    "info": "0x412704",
+    "methods": 7,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 84,
+    "name": "modPinInDeskTop",
+    "info": "0x4123dc",
+    "methods": 4,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 85,
+    "name": "modShadePicture",
+    "info": "0x412314",
+    "methods": 4,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 86,
+    "name": "frmCDROM",
+    "info": "0x415c00",
+    "methods": 3,
+    "method_names": "0x43e33c",
+    "flags": "0x18083"
+  },
+  {
+    "index": 87,
+    "name": "frmList",
+    "info": "0x436aa0",
+    "methods": 175,
+    "method_names": "0x43e348",
+    "flags": "0x18083"
+  },
+  {
+    "index": 88,
+    "name": "frmListWindow",
+    "info": "0x419a08",
+    "methods": 11,
+    "method_names": "0x43e604",
+    "flags": "0x18083"
+  },
+  {
+    "index": 89,
+    "name": "modShowWindow",
+    "info": "0x412754",
+    "methods": 14,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 90,
+    "name": "modSysClear",
+    "info": "0x4127fc",
+    "methods": 13,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 91,
+    "name": "frmAddBat",
+    "info": "0x4283a8",
+    "methods": 21,
+    "method_names": "0x43e630",
+    "flags": "0x18083"
+  },
+  {
+    "index": 92,
+    "name": "frmExBat",
+    "info": "0x413b54",
+    "methods": 4,
+    "method_names": "0x43e684",
+    "flags": "0x18083"
+  },
+  {
+    "index": 93,
+    "name": "frmFind",
+    "info": "0x424980",
+    "methods": 16,
+    "method_names": "0x43e694",
+    "flags": "0x18083"
+  },
+  {
+    "index": 94,
+    "name": "modCDROM",
+    "info": "0x412420",
+    "methods": 3,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 95,
+    "name": "frmAddClass",
+    "info": "0x4166e0",
+    "methods": 5,
+    "method_names": "0x43e6d4",
+    "flags": "0x18083"
+  },
+  {
+    "index": 96,
+    "name": "frmAddLogin",
+    "info": "0x42b364",
+    "methods": 18,
+    "method_names": "0x43e6e8",
+    "flags": "0x18083"
+  },
+  {
+    "index": 97,
+    "name": "frmAddRemind",
+    "info": "0x41cca8",
+    "methods": 7,
+    "method_names": "0x43e730",
+    "flags": "0x18083"
+  },
+  {
+    "index": 98,
+    "name": "frmShowRemind",
+    "info": "0x419538",
+    "methods": 4,
+    "method_names": "0x43e74c",
+    "flags": "0x18083"
+  },
+  {
+    "index": 99,
+    "name": "modAlpha",
+    "info": "0x412464",
+    "methods": 5,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 100,
+    "name": "frmGetExIcon",
+    "info": "0x41c024",
+    "methods": 8,
+    "method_names": "0x43e75c",
+    "flags": "0x18083"
+  },
+  {
+    "index": 101,
+    "name": "frmMoveShort",
+    "info": "0x41906c",
+    "methods": 6,
+    "method_names": "0x43e77c",
+    "flags": "0x18083"
+  },
+  {
+    "index": 102,
+    "name": "frmGoLogin",
+    "info": "0x41726c",
+    "methods": 10,
+    "method_names": "0x43e794",
+    "flags": "0x18083"
+  },
+  {
+    "index": 103,
+    "name": "modAutoComplete",
+    "info": "0x412214",
+    "methods": 3,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 104,
+    "name": "frmFont",
+    "info": "0x41ee84",
+    "methods": 8,
+    "method_names": "0x43e7bc",
+    "flags": "0x18083"
+  },
+  {
+    "index": 105,
+    "name": "modHash",
+    "info": "0x411ffc",
+    "methods": 26,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 106,
+    "name": "frmAddSoftLogin",
+    "info": "0x420c1c",
+    "methods": 5,
+    "method_names": "0x43e7dc",
+    "flags": "0x18083"
+  },
+  {
+    "index": 107,
+    "name": "frmTray",
+    "info": "0x415f8c",
+    "methods": 27,
+    "method_names": "0x43e7f0",
+    "flags": "0x18083"
+  },
+  {
+    "index": 108,
+    "name": "clsCoreAudio",
+    "info": "0x412ccc",
+    "methods": 7,
+    "method_names": "0x43e85c",
+    "flags": "0x118003"
+  },
+  {
+    "index": 109,
+    "name": "modUrlCache",
+    "info": "0x412a6c",
+    "methods": 12,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 110,
+    "name": "clsdate",
+    "info": "0x414994",
+    "methods": 31,
+    "method_names": "0x43e878",
+    "flags": "0x118003"
+  },
+  {
+    "index": 111,
+    "name": "clsToolTip",
+    "info": "0x41325c",
+    "methods": 20,
+    "method_names": "0x43e8f4",
+    "flags": "0x118003"
+  },
+  {
+    "index": 112,
+    "name": "modUTF",
+    "info": "0x412154",
+    "methods": 6,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 113,
+    "name": "modGDIPlus",
+    "info": "0x4128a4",
+    "methods": 12,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  },
+  {
+    "index": 114,
+    "name": "frmAddBar",
+    "info": "0x41d9d8",
+    "methods": 10,
+    "method_names": "0x43e944",
+    "flags": "0x18083"
+  },
+  {
+    "index": 115,
+    "name": "frmWelcome",
+    "info": "0x41a440",
+    "methods": 6,
+    "method_names": "0x43e96c",
+    "flags": "0x18083"
+  },
+  {
+    "index": 116,
+    "name": "frmHTGO",
+    "info": "0x417e94",
+    "methods": 7,
+    "method_names": "0x43e984",
+    "flags": "0x18083"
+  },
+  {
+    "index": 117,
+    "name": "frmWeb",
+    "info": "0x41420c",
+    "methods": 2,
+    "method_names": "0x43e9a0",
+    "flags": "0x18083"
+  },
+  {
+    "index": 118,
+    "name": "modInternet",
+    "info": "0x4129b0",
+    "methods": 19,
+    "method_names": "0x0",
+    "flags": "0x18001"
+  }
+]

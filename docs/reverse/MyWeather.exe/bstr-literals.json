@@ -1,0 +1,776 @@
+[
+  {
+    "address": "0x405f5c",
+    "text": "˃",
+    "references": []
+  },
+  {
+    "address": "0x407230",
+    "text": "犄@",
+    "references": []
+  },
+  {
+    "address": "0x408794",
+    "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz",
+    "references": []
+  },
+  {
+    "address": "0x408a6c",
+    "text": "Main",
+    "references": [
+      "0x40b8bb",
+      "0x40ff0b",
+      "0x41017f",
+      "0x411233"
+    ]
+  },
+  {
+    "address": "0x408a7c",
+    "text": "City",
+    "references": [
+      "0x40b8ab",
+      "0x40c778",
+      "0x40ce73",
+      "0x410171",
+      "0x4104ad",
+      "0x4106ed"
+    ]
+  },
+  {
+    "address": "0x408bb4",
+    "text": "收藏夹为空。",
+    "references": [
+      "0x40bb1b",
+      "0x40d739"
+    ]
+  },
+  {
+    "address": "0x408bd4",
+    "text": "确定要在收藏夹中删除城市  < ",
+    "references": [
+      "0x40bbd6"
+    ]
+  },
+  {
+    "address": "0x408bfc",
+    "text": " >  吗？",
+    "references": [
+      "0x40bc03"
+    ]
+  },
+  {
+    "address": "0x408c10",
+    "text": "先打开一个城市的天气预报，再添加到收藏夹。",
+    "references": [
+      "0x40c03d"
+    ]
+  },
+  {
+    "address": "0x408c40",
+    "text": "城市  < ",
+    "references": [
+      "0x40c23b"
+    ]
+  },
+  {
+    "address": "0x408c54",
+    "text": " >  已经存在于收藏夹。",
+    "references": [
+      "0x40c259"
+    ]
+  },
+  {
+    "address": "0x408c74",
+    "text": "确定要把城市  < ",
+    "references": [
+      "0x40c2ec"
+    ]
+  },
+  {
+    "address": "0x408c90",
+    "text": " >  添加到收藏夹吗？",
+    "references": [
+      "0x40c30a"
+    ]
+  },
+  {
+    "address": "0x408cb0",
+    "text": "Fav",
+    "references": [
+      "0x40c64e",
+      "0x40c7b9",
+      "0x410403",
+      "0x4104d9"
+    ]
+  },
+  {
+    "address": "0x408cbc",
+    "text": "Count",
+    "references": [
+      "0x40c63e",
+      "0x40cd1c",
+      "0x4103f5",
+      "0x410635"
+    ]
+  },
+  {
+    "address": "0x408ccc",
+    "text": "请填写需要查询的城市名称。",
+    "references": [
+      "0x40c9ce"
+    ]
+  },
+  {
+    "address": "0x408cec",
+    "text": "Find",
+    "references": [
+      "0x40cd2c",
+      "0x40ceb4",
+      "0x410643",
+      "0x410719"
+    ]
+  },
+  {
+    "address": "0x408e04",
+    "text": "请选择城市。",
+    "references": [
+      "0x40d3b9"
+    ]
+  },
+  {
+    "address": "0x408e18",
+    "text": "<string>",
+    "references": [
+      "0x40da4b"
+    ]
+  },
+  {
+    "address": "0x408e30",
+    "text": "</string>",
+    "references": [
+      "0x40db2e"
+    ]
+  },
+  {
+    "address": "0x408e54",
+    "text": "空",
+    "references": [
+      "0x40dc6d"
+    ]
+  },
+  {
+    "address": "0x408e8c",
+    "text": "[CITY]",
+    "references": [
+      "0x40dcdd",
+      "0x40deed",
+      "0x40e2a9",
+      "0x40ee8e"
+    ]
+  },
+  {
+    "address": "0x408ea0",
+    "text": "免费",
+    "references": [
+      "0x40de56"
+    ]
+  },
+  {
+    "address": "0x408eac",
+    "text": "限制",
+    "references": [
+      "0x40de76"
+    ]
+  },
+  {
+    "address": "0x408eb8",
+    "text": " ",
+    "references": [
+      "0x40e27e",
+      "0x40e95a",
+      "0x40e987",
+      "0x40ea92",
+      "0x40eabf",
+      "0x40ecdc"
+    ]
+  },
+  {
+    "address": "0x408ec0",
+    "text": "[TIME]",
+    "references": [
+      "0x40e314"
+    ]
+  },
+  {
+    "address": "0x408ed4",
+    "text": "[JRGK]",
+    "references": [
+      "0x40e397"
+    ]
+  },
+  {
+    "address": "0x408ee8",
+    "text": "天气实况",
+    "references": [
+      "0x40e36c"
+    ]
+  },
+  {
+    "address": "0x408ef8",
+    "text": "[WD1]",
+    "references": [
+      "0x40e3fe"
+    ]
+  },
+  {
+    "address": "0x408f08",
+    "text": "[TQ1]",
+    "references": [
+      "0x40e452"
+    ]
+  },
+  {
+    "address": "0x408f18",
+    "text": "[FL1]",
+    "references": [
+      "0x40e4a6"
+    ]
+  },
+  {
+    "address": "0x408f2c",
+    "text": "[IMG11]",
+    "references": [
+      "0x40e4fa"
+    ]
+  },
+  {
+    "address": "0x408f40",
+    "text": "[IMG12]",
+    "references": [
+      "0x40e54e"
+    ]
+  },
+  {
+    "address": "0x408f54",
+    "text": "[WD2]",
+    "references": [
+      "0x40e5a2"
+    ]
+  },
+  {
+    "address": "0x408f64",
+    "text": "[TQ2]",
+    "references": [
+      "0x40e5f6"
+    ]
+  },
+  {
+    "address": "0x408f74",
+    "text": "[FL2]",
+    "references": [
+      "0x40e64a"
+    ]
+  },
+  {
+    "address": "0x408f84",
+    "text": "[IMG21]",
+    "references": [
+      "0x40e69e"
+    ]
+  },
+  {
+    "address": "0x408f98",
+    "text": "[IMG22]",
+    "references": [
+      "0x40e6f2"
+    ]
+  },
+  {
+    "address": "0x408fac",
+    "text": "[WD3]",
+    "references": [
+      "0x40e746"
+    ]
+  },
+  {
+    "address": "0x408fbc",
+    "text": "[TQ3]",
+    "references": [
+      "0x40e79a"
+    ]
+  },
+  {
+    "address": "0x408fcc",
+    "text": "[FL3]",
+    "references": [
+      "0x40e7ee"
+    ]
+  },
+  {
+    "address": "0x408fdc",
+    "text": "[IMG31]",
+    "references": [
+      "0x40e842"
+    ]
+  },
+  {
+    "address": "0x408ff0",
+    "text": "[IMG32]",
+    "references": [
+      "0x40e896"
+    ]
+  },
+  {
+    "address": "0x409004",
+    "text": "[MORE1]",
+    "references": [
+      "0x40e9ca"
+    ]
+  },
+  {
+    "address": "0x409018",
+    "text": "[MORE2]",
+    "references": [
+      "0x40eb02"
+    ]
+  },
+  {
+    "address": "0x40904c",
+    "text": "Setup.ini",
+    "references": [
+      "0x40f6f8"
+    ]
+  },
+  {
+    "address": "0x409064",
+    "text": "\\Province.txt",
+    "references": [
+      "0x40f816"
+    ]
+  },
+  {
+    "address": "0x409084",
+    "text": "\r\n",
+    "references": [
+      "0x40f878",
+      "0x40fa63",
+      "0x411523"
+    ]
+  },
+  {
+    "address": "0x409090",
+    "text": "\\City.txt",
+    "references": [
+      "0x40fa01"
+    ]
+  },
+  {
+    "address": "0x4090a8",
+    "text": "|",
+    "references": [
+      "0x40fe22",
+      "0x410e16",
+      "0x410f83",
+      "0x410ffb"
+    ]
+  },
+  {
+    "address": "0x4090b0",
+    "text": "Sheng",
+    "references": [
+      "0x40fefd",
+      "0x411223"
+    ]
+  },
+  {
+    "address": "0x4090d0",
+    "text": "http://www.webxml.com.cn/WebServices/WeatherWS.asmx/getWeather?theUserID=&theCityCode=",
+    "references": [
+      "0x4108e8"
+    ]
+  },
+  {
+    "address": "0x409184",
+    "text": "tmp.htm",
+    "references": [
+      "0x410b04",
+      "0x410b7c",
+      "0x4113a3"
+    ]
+  },
+  {
+    "address": "0x4094d8",
+    "text": "\\",
+    "references": [
+      "0x411851",
+      "0x411957"
+    ]
+  },
+  {
+    "address": "0x40988c",
+    "text": "Font",
+    "references": [
+      "0x412351",
+      "0x415b3e",
+      "0x417e1b",
+      "0x41a368",
+      "0x41af2c",
+      "0x41b507"
+    ]
+  },
+  {
+    "address": "0x40989c",
+    "text": "ForeColor",
+    "references": [
+      "0x41258a",
+      "0x415c74",
+      "0x417f7d",
+      "0x418e1f",
+      "0x419f58",
+      "0x41a9ce"
+    ]
+  },
+  {
+    "address": "0x4098b4",
+    "text": "BackColor",
+    "references": [
+      "0x4127cf",
+      "0x415f23",
+      "0x4180c2",
+      "0x4188a2",
+      "0x419eda",
+      "0x41a927"
+    ]
+  },
+  {
+    "address": "0x4098cc",
+    "text": "EnabledText",
+    "references": [
+      "0x41299e",
+      "0x416248",
+      "0x416330",
+      "0x4182ff"
+    ]
+  },
+  {
+    "address": "0x4098e8",
+    "text": "Text",
+    "references": [
+      "0x412c64",
+      "0x418220"
+    ]
+  },
+  {
+    "address": "0x4098f8",
+    "text": "List",
+    "references": [
+      "0x412e6d"
+    ]
+  },
+  {
+    "address": "0x409908",
+    "text": "ListIndex",
+    "references": [
+      "0x41310c",
+      "0x416143",
+      "0x41844c"
+    ]
+  },
+  {
+    "address": "0x409924",
+    "text": "Enabled",
+    "references": [
+      "0x4132a0",
+      "0x41a282",
+      "0x41ae23",
+      "0x41b16a"
+    ]
+  },
+  {
+    "address": "0x409958",
+    "text": "Combo1",
+    "references": [
+      "0x4181ac"
+    ]
+  },
+  {
+    "address": "0x409bc8",
+    "text": "IfDraw",
+    "references": [
+      "0x41872c",
+      "0x41a4b5",
+      "0x41afa0"
+    ]
+  },
+  {
+    "address": "0x409bdc",
+    "text": "Tag",
+    "references": [
+      "0x418a89",
+      "0x419e41",
+      "0x41a88f"
+    ]
+  },
+  {
+    "address": "0x409be8",
+    "text": "ToolTip",
+    "references": [
+      "0x418c89",
+      "0x419d91",
+      "0x41a7cc"
+    ]
+  },
+  {
+    "address": "0x409bfc",
+    "text": "MouseOnColor",
+    "references": [
+      "0x418f4a",
+      "0x41a03c",
+      "0x41aaa8"
+    ]
+  },
+  {
+    "address": "0x409c1c",
+    "text": "MouseDownColor",
+    "references": [
+      "0x41907a",
+      "0x419fdb",
+      "0x41aa3b"
+    ]
+  },
+  {
+    "address": "0x409c40",
+    "text": "Style3DColor1",
+    "references": [
+      "0x4191aa"
+    ]
+  },
+  {
+    "address": "0x409c60",
+    "text": "Style3DColor2",
+    "references": [
+      "0x4192dd"
+    ]
+  },
+  {
+    "address": "0x409c80",
+    "text": "StyleColor",
+    "references": [
+      "0x41941a",
+      "0x41a09d",
+      "0x41ab15"
+    ]
+  },
+  {
+    "address": "0x409c9c",
+    "text": "StyleColor2",
+    "references": [
+      "0x41954a",
+      "0x41a0fe",
+      "0x41ab84"
+    ]
+  },
+  {
+    "address": "0x409cb8",
+    "text": "Picture",
+    "references": [
+      "0x419766",
+      "0x41a419",
+      "0x41ad08"
+    ]
+  },
+  {
+    "address": "0x409ccc",
+    "text": "style",
+    "references": [
+      "0x4198ba",
+      "0x41a227",
+      "0x41ad84"
+    ]
+  },
+  {
+    "address": "0x409cdc",
+    "text": "Caption",
+    "references": [
+      "0x419ce9",
+      "0x41a712",
+      "0x41b32d"
+    ]
+  },
+  {
+    "address": "0x409cf0",
+    "text": "XButton",
+    "references": [
+      "0x419cf7",
+      "0x41a6db"
+    ]
+  },
+  {
+    "address": "0x409d04",
+    "text": "Style3dColor1",
+    "references": [
+      "0x41a15d",
+      "0x41abf1"
+    ]
+  },
+  {
+    "address": "0x409d24",
+    "text": "Style3dColor2",
+    "references": [
+      "0x41a1c5",
+      "0x41ac66"
+    ]
+  },
+  {
+    "address": "0x409e7c",
+    "text": "dload",
+    "references": [
+      "0x42012a",
+      "0x420411",
+      "0x420527"
+    ]
+  },
+  {
+    "address": "0x409ed8",
+    "text": "%",
+    "references": [
+      "0x420996"
+    ]
+  },
+  {
+    "address": "0x40adc0",
+    "text": "ꒌ@",
+    "references": []
+  },
+  {
+    "address": "0x40b010",
+    "text": "ꓜ@",
+    "references": []
+  },
+  {
+    "address": "0x40bcda",
+    "text": "Ⴘ",
+    "references": [
+      "0x40bcd0"
+    ]
+  },
+  {
+    "address": "0x40c442",
+    "text": "Ⴘ",
+    "references": [
+      "0x40c43b"
+    ]
+  },
+  {
+    "address": "0x40cb00",
+    "text": "Ⴘ",
+    "references": [
+      "0x40caf6"
+    ]
+  },
+  {
+    "address": "0x40cc2a",
+    "text": "Ⴘ",
+    "references": [
+      "0x40cc20"
+    ]
+  },
+  {
+    "address": "0x40e7be",
+    "text": "焫㬔ၱॲᗿი@䶋跔딄",
+    "references": [
+      "0x40e7b9"
+    ]
+  },
+  {
+    "address": "0x40fb04",
+    "text": "Ⴘ",
+    "references": [
+      "0x40fafd"
+    ]
+  },
+  {
+    "address": "0x40fb70",
+    "text": "Ⴘ",
+    "references": [
+      "0x40fb69"
+    ]
+  },
+  {
+    "address": "0x40fbdc",
+    "text": "Ⴘ",
+    "references": [
+      "0x40fbd5"
+    ]
+  },
+  {
+    "address": "0x40fc48",
+    "text": "Ⴘ",
+    "references": [
+      "0x40fc41"
+    ]
+  },
+  {
+    "address": "0x40ffea",
+    "text": "Ⴘ",
+    "references": [
+      "0x40ffe3"
+    ]
+  },
+  {
+    "address": "0x4100ae",
+    "text": "Ⴘ",
+    "references": [
+      "0x4100a7"
+    ]
+  },
+  {
+    "address": "0x41025e",
+    "text": "Ⴘ",
+    "references": [
+      "0x410257"
+    ]
+  },
+  {
+    "address": "0x410322",
+    "text": "Ⴘ",
+    "references": [
+      "0x41031b"
+    ]
+  },
+  {
+    "address": "0x4105c4",
+    "text": "Ⴘ",
+    "references": [
+      "0x4105bd"
+    ]
+  },
+  {
+    "address": "0x4110e2",
+    "text": "Ⴘ",
+    "references": [
+      "0x4110db"
+    ]
+  },
+  {
+    "address": "0x411574",
+    "text": "Ūᗿა@ꫩ",
+    "references": [
+      "0x41156d"
+    ]
+  },
+  {
+    "address": "0x4176c4",
+    "text": "ཨ",
+    "references": [
+      "0x4176bd"
+    ]
+  },
+  {
+    "address": "0x418406",
+    "text": "Ⴘ",
+    "references": [
+      "0x4183ff"
+    ]
+  }
+]

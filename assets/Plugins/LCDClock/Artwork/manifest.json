@@ -1,0 +1,58 @@
+[
+  {
+    "file": "18724.bmp",
+    "offset": 18724,
+    "bytes": 3078,
+    "width": 36,
+    "height": 28,
+    "sha256": "7a498c81c93a3f109093168dbef8cf272a497b2ddfe93c0433ee836be2c10436"
+  },
+  {
+    "file": "21840.bmp",
+    "offset": 21840,
+    "bytes": 1590,
+    "width": 32,
+    "height": 16,
+    "sha256": "91c5039e6a475a5e72f27120c9eb03fb5658508d54ff631c9530116b1eadabb0"
+  },
+  {
+    "file": "23468.bmp",
+    "offset": 23468,
+    "bytes": 1590,
+    "width": 32,
+    "height": 16,
+    "sha256": "8eaa8fda4836eac07d40772bfc1d2f8954f5b1194b6d8964c74686ba64a250e1"
+  },
+  {
+    "file": "25096.bmp",
+    "offset": 25096,
+    "bytes": 822,
+    "width": 16,
+    "height": 16,
+    "sha256": "e302d474e43a84d64ac685cda4f6289839b0e665771f69f7e2b20e140a65ece6"
+  },
+  {
+    "file": "26084.bmp",
+    "offset": 26084,
+    "bytes": 13734,
+    "width": 120,
+    "height": 38,
+    "sha256": "e1765193d95291d5b5c4e10e8d6dc54daf418f4bca46c895298d49b1a45e834d"
+  },
+  {
+    "file": "39859.bmp",
+    "offset": 39859,
+    "bytes": 1350,
+    "width": 12,
+    "height": 36,
+    "sha256": "7d6deb911258c09dd1400ae94c9ae4211a8ebae87c4015a90c0434c6045bbe08"
+  },
+  {
+    "file": "41250.bmp",
+    "offset": 41250,
+    "bytes": 60534,
+    "width": 240,
+    "height": 84,
+    "sha256": "7255d3f725586cfd044d42801a2c926dc37128431346bfb15c68ee93adae7686"
+  }
+]

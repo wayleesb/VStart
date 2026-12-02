@@ -1,0 +1,112 @@
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+push    offset __vbaExceptHandler
+mov     eax, large fs:0
+push    eax
+mov     large fs:0, esp
+sub     esp, 24h
+push    ebx
+push    esi
+push    edi
+mov     [ebp+var_C], esp
+mov     [ebp+var_8], offset dword_401610
+mov     esi, [ebp+arg_0]
+mov     eax, esi
+and     eax, 1
+mov     [ebp+var_4], eax
+and     esi, 0FFFFFFFEh
+push    esi
+mov     [ebp+arg_0], esi
+mov     ecx, [esi]
+call    dword ptr [ecx+4]
+mov     edx, [esi]
+xor     eax, eax
+push    esi
+mov     [ebp+var_18], eax
+mov     [ebp+var_1C], eax
+mov     [ebp+var_20], eax
+call    dword ptr [edx+308h]
+mov     ebx, ds:__imp___vbaObjSet; MSVBVM60
+push    eax
+lea     eax, [ebp+var_20]
+push    eax
+call    ebx ; __imp___vbaObjSet; MSVBVM60
+mov     ecx, [esi]
+push    esi
+mov     edi, eax
+call    dword ptr [ecx+30Ch]
+lea     edx, [ebp+var_1C]
+push    eax
+push    edx
+call    ebx ; __imp___vbaObjSet; MSVBVM60
+mov     esi, eax
+lea     ecx, [ebp+var_18]
+push    ecx
+push    esi
+mov     eax, [esi]
+call    dword ptr [eax+0A0h]
+test    eax, eax
+fnclex
+jge     short loc_40BC2A
+push    0A0h
+push    offset dword_4052C4
+push    esi
+push    eax
+call    ds:__imp___vbaHresultCheckObj; MSVBVM60
+mov     edx, [ebp+var_18]
+mov     esi, [edi]
+push    edx
+push    offset dword_404C1C
+call    ds:__imp___vbaStrCmp; MSVBVM60
+neg     eax
+sbb     eax, eax
+neg     eax
+neg     eax
+push    eax
+push    edi
+call    dword ptr [esi+8Ch]
+test    eax, eax
+fnclex
+jge     short loc_40BC63
+push    8Ch
+push    offset dword_405B24
+push    edi
+push    eax
+call    ds:__imp___vbaHresultCheckObj; MSVBVM60
+lea     ecx, [ebp+var_18]
+call    ds:__imp___vbaFreeStr; MSVBVM60
+lea     eax, [ebp+var_20]
+lea     ecx, [ebp+var_1C]
+push    eax
+push    ecx
+push    2
+call    ds:__imp___vbaFreeObjList; MSVBVM60
+add     esp, 0Ch
+mov     [ebp+var_4], 0
+push    offset loc_40BCAB
+jmp     short loc_40BCAA
+lea     ecx, [ebp+var_18]
+call    ds:__imp___vbaFreeStr; MSVBVM60
+lea     edx, [ebp+var_20]
+lea     eax, [ebp+var_1C]
+push    edx
+push    eax
+push    2
+call    ds:__imp___vbaFreeObjList; MSVBVM60
+add     esp, 0Ch
+retn
+retn
+mov     eax, [ebp+arg_0]
+push    eax
+mov     ecx, [eax]
+call    dword ptr [ecx+8]
+mov     eax, [ebp+var_4]
+mov     ecx, [ebp+var_14]
+pop     edi
+pop     esi
+mov     large fs:0, ecx
+pop     ebx
+mov     esp, ebp
+pop     ebp
+retn    4

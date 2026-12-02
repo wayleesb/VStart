@@ -1,0 +1,17 @@
+{
+  "skins_observed": [
+    "默认",
+    "QQ2009"
+  ],
+  "active_edges_verified": true,
+  "inactive_edges_verified": true,
+  "horizontal_resize_verified": true,
+  "vertical_resize_verified": true,
+  "resized_pixels": [
+    292,
+    526
+  ],
+  "all_eight_skin_corner_checks_passed": true,
+  "core_checks": 42,
+  "native_checks": 3
+}

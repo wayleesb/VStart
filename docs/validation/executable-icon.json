@@ -1,0 +1,113 @@
+{
+  "original_group_va": "0x68B8E0",
+  "group_id": 1,
+  "language": 0,
+  "frames": 12,
+  "every_icon_resource_and_group_byte_identical": true,
+  "ico_sha256": "ffae62bb1f2c2f4392cbe62fba07c3df47b14329e8b1db8e7dfd538d59c3e336",
+  "res_sha256": "94f35540a98d874dd8b01f209c74a725aeefdfac28deddfec90f5c3dbd386db3",
+  "images": [
+    {
+      "id": 30001,
+      "width": 48,
+      "height": 48,
+      "bits": 4,
+      "bytes": 1640,
+      "sha256": "edd7ac3cee2d9294111935eae0ed9aedadf4e96b89afdb17295af8fd0aed4ddc"
+    },
+    {
+      "id": 30002,
+      "width": 32,
+      "height": 32,
+      "bits": 4,
+      "bytes": 744,
+      "sha256": "85c2483d35b2c1e01b39375be2a2a808cc6ce861aa30155897fecaadd3ff4f43"
+    },
+    {
+      "id": 30003,
+      "width": 24,
+      "height": 24,
+      "bits": 4,
+      "bytes": 488,
+      "sha256": "a38b7310db17658046547ab4601086a94d9dbe6f1571b73fd3ffad685e84acae"
+    },
+    {
+      "id": 30004,
+      "width": 16,
+      "height": 16,
+      "bits": 4,
+      "bytes": 296,
+      "sha256": "ebda837d47b01167c8db9b43cf4e85886ecd3a160fb182098f88077cec483bba"
+    },
+    {
+      "id": 30005,
+      "width": 256,
+      "height": 256,
+      "bits": 21060,
+      "bytes": 43189,
+      "sha256": "46c644bceb735dbe7d4b2ef7aef0ae85bac1a544a9c1cb83db3a70d4f700c219"
+    },
+    {
+      "id": 30006,
+      "width": 48,
+      "height": 48,
+      "bits": 8,
+      "bytes": 3752,
+      "sha256": "4e55944fa86de2328c214139f137f8b2e88b15bfb0d7ad7273181d23c978efd9"
+    },
+    {
+      "id": 30007,
+      "width": 24,
+      "height": 24,
+      "bits": 8,
+      "bytes": 1736,
+      "sha256": "781b55b3bf01960728094f4288b6f0cd130b2a5375d34e0810b859deb418614e"
+    },
+    {
+      "id": 30008,
+      "width": 256,
+      "height": 256,
+      "bits": 21060,
+      "bytes": 58685,
+      "sha256": "7aedfe533c955b8e834a6c52c2899db6d49f0c6d0cd9f0c81fa5e02033b0435d"
+    },
+    {
+      "id": 30009,
+      "width": 48,
+      "height": 48,
+      "bits": 32,
+      "bytes": 9640,
+      "sha256": "c6207522730f6cbec30e50ad9805076411a7a17fb99913ba98144b42f9e8031a"
+    },
+    {
+      "id": 30010,
+      "width": 32,
+      "height": 32,
+      "bits": 32,
+      "bytes": 4264,
+      "sha256": "548b15df5729b44adfe54bd221df5e61411d04b36beae442c6efecf20d586791"
+    },
+    {
+      "id": 30011,
+      "width": 24,
+      "height": 24,
+      "bits": 32,
+      "bytes": 2440,
+      "sha256": "ab9f3cbdd1345f8196ec30719c75d329d32242cb3787fd098e8bf482ee3c4a13"
+    },
+    {
+      "id": 30012,
+      "width": 16,
+      "height": 16,
+      "bits": 32,
+      "bytes": 1128,
+      "sha256": "c5d126396a62b3c98f96d2366b8a8ff81a5bb6c7d9fe58a2988bc9a405ea6886"
+    }
+  ],
+  "native_windows_icon_pixels": [
+    32,
+    32
+  ],
+  "native_argb_differing_pixels": 0,
+  "source_executable_sha256": "f36c0469835d5653042750563d830dc1049de71aa3b5928416732dcf30d27cba"
+}

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "configurePresets": [{"name":"win32","generator":"Visual Studio 18 2026","architecture":"Win32","binaryDir":"${sourceDir}/build/win32","cacheVariables":{"CMAKE_SYSTEM_VERSION":"10.0"}}],
+  "buildPresets": [{"name":"release","configurePreset":"win32","configuration":"Release"}],
+  "testPresets": [{"name":"release","configurePreset":"win32","configuration":"Release","output":{"outputOnFailure":true}}]
+}

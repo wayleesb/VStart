@@ -1,0 +1,792 @@
+[
+  {
+    "binary": "VStart.exe",
+    "va": "0x45652c",
+    "file": "0045652C.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x456979",
+    "file": "00456979.ico",
+    "size": [
+      32,
+      32
+    ],
+    "length": 1078
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x4574c3",
+    "file": "004574C3.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x4586a8",
+    "file": "004586A8.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x4591b4",
+    "file": "004591B4.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x45a521",
+    "file": "0045A521.ico",
+    "size": [
+      18,
+      18
+    ],
+    "length": 1142
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x45a9f9",
+    "file": "0045A9F9.ico",
+    "size": [
+      7,
+      4
+    ],
+    "length": 174
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x45aad0",
+    "file": "0045AAD0.ico",
+    "size": [
+      7,
+      4
+    ],
+    "length": 174
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x45aba5",
+    "file": "0045ABA5.ico",
+    "size": [
+      18,
+      18
+    ],
+    "length": 1142
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x45b46e",
+    "file": "0045B46E.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x45b9e6",
+    "file": "0045B9E6.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x45bede",
+    "file": "0045BEDE.ico",
+    "size": [
+      32,
+      32
+    ],
+    "length": 3262
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x45dc52",
+    "file": "0045DC52.ico",
+    "size": [
+      18,
+      18
+    ],
+    "length": 1518
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x45e269",
+    "file": "0045E269.ico",
+    "size": [
+      18,
+      18
+    ],
+    "length": 1518
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x45e99c",
+    "file": "0045E99C.ico",
+    "size": [
+      32,
+      32
+    ],
+    "length": 3262
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x45f885",
+    "file": "0045F885.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x45fd9c",
+    "file": "0045FD9C.ico",
+    "size": [
+      32,
+      32
+    ],
+    "length": 3262
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x461777",
+    "file": "00461777.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x46218b",
+    "file": "0046218B.ico",
+    "size": [
+      55,
+      69
+    ],
+    "length": 2610
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x462be5",
+    "file": "00462BE5.ico",
+    "size": [
+      55,
+      69
+    ],
+    "length": 2610
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x4650d3",
+    "file": "004650D3.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x465fd4",
+    "file": "00465FD4.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x466579",
+    "file": "00466579.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x4673dc",
+    "file": "004673DC.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x467d12",
+    "file": "00467D12.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x469fb3",
+    "file": "00469FB3.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x46a6b9",
+    "file": "0046A6B9.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x46b56f",
+    "file": "0046B56F.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x46bb14",
+    "file": "0046BB14.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x46c145",
+    "file": "0046C145.ico",
+    "size": [
+      18,
+      18
+    ],
+    "length": 1142
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x46f449",
+    "file": "0046F449.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x470025",
+    "file": "00470025.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x4705cc",
+    "file": "004705CC.ico",
+    "size": [
+      18,
+      18
+    ],
+    "length": 1518
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x471126",
+    "file": "00471126.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x47291d",
+    "file": "0047291D.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x472ec4",
+    "file": "00472EC4.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x47346b",
+    "file": "0047346B.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x473a12",
+    "file": "00473A12.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x47719f",
+    "file": "0047719F.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x4783e7",
+    "file": "004783E7.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x4789ac",
+    "file": "004789AC.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x478d56",
+    "file": "00478D56.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x479300",
+    "file": "00479300.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x4796aa",
+    "file": "004796AA.ico",
+    "size": [
+      24,
+      16
+    ],
+    "length": 1278
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x479bd4",
+    "file": "00479BD4.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x479f7e",
+    "file": "00479F7E.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x47a328",
+    "file": "0047A328.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x47a6d2",
+    "file": "0047A6D2.ico",
+    "size": [
+      26,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x47ac7c",
+    "file": "0047AC7C.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x47db47",
+    "file": "0047DB47.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x47eaef",
+    "file": "0047EAEF.ico",
+    "size": [
+      40,
+      40
+    ],
+    "length": 5182
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x480afa",
+    "file": "00480AFA.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x48129f",
+    "file": "0048129F.ico",
+    "size": [
+      32,
+      32
+    ],
+    "length": 3262
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x482182",
+    "file": "00482182.ico",
+    "size": [
+      30,
+      30
+    ],
+    "length": 2942
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x482f4a",
+    "file": "00482F4A.ico",
+    "size": [
+      30,
+      30
+    ],
+    "length": 2942
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x483cf4",
+    "file": "00483CF4.ico",
+    "size": [
+      30,
+      30
+    ],
+    "length": 2942
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x484a9d",
+    "file": "00484A9D.ico",
+    "size": [
+      30,
+      30
+    ],
+    "length": 2942
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x48614e",
+    "file": "0048614E.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 894
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x489235",
+    "file": "00489235.ico",
+    "size": [
+      26,
+      26
+    ],
+    "length": 1918
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x4899e1",
+    "file": "004899E1.ico",
+    "size": [
+      26,
+      26
+    ],
+    "length": 1918
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x48a18d",
+    "file": "0048A18D.ico",
+    "size": [
+      26,
+      26
+    ],
+    "length": 1918
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x48a939",
+    "file": "0048A939.ico",
+    "size": [
+      26,
+      26
+    ],
+    "length": 1918
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x48b0e5",
+    "file": "0048B0E5.ico",
+    "size": [
+      26,
+      26
+    ],
+    "length": 1918
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x48b891",
+    "file": "0048B891.ico",
+    "size": [
+      26,
+      26
+    ],
+    "length": 1918
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x48c03d",
+    "file": "0048C03D.ico",
+    "size": [
+      26,
+      26
+    ],
+    "length": 1918
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x48c89f",
+    "file": "0048C89F.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x48cf1d",
+    "file": "0048CF1D.ico",
+    "size": [
+      32,
+      32
+    ],
+    "length": 326
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x48d085",
+    "file": "0048D085.ico",
+    "size": [
+      13,
+      9
+    ],
+    "length": 458
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x48daa9",
+    "file": "0048DAA9.ico",
+    "size": [
+      32,
+      32
+    ],
+    "length": 3262
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x48e98a",
+    "file": "0048E98A.ico",
+    "size": [
+      32,
+      32
+    ],
+    "length": 3262
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x48f86a",
+    "file": "0048F86A.ico",
+    "size": [
+      30,
+      30
+    ],
+    "length": 2942
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x490632",
+    "file": "00490632.ico",
+    "size": [
+      32,
+      32
+    ],
+    "length": 3262
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x49150e",
+    "file": "0049150E.ico",
+    "size": [
+      32,
+      32
+    ],
+    "length": 3262
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x492343",
+    "file": "00492343.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x4928f8",
+    "file": "004928F8.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x492eab",
+    "file": "00492EAB.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x49345c",
+    "file": "0049345C.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x493a0d",
+    "file": "00493A0D.ico",
+    "size": [
+      16,
+      16
+    ],
+    "length": 1406
+  },
+  {
+    "binary": "VStart.exe",
+    "va": "0x4aa250",
+    "file": "004AA250.ico",
+    "size": [
+      256,
+      256
+    ],
+    "length": 128200
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "scope": "Default skin, normal main menu, current Windows host, SimSun 12px",
+  "width": 162,
+  "height": 385,
+  "rgb_pixels": 62370,
+  "different_rgb_pixels": 0,
+  "reference": "tests/fixtures/original-main-menu.png",
+  "reference_sha256": "6a4cc0fc266baf6c43bdfd7e63fe5e2431398d659b54d2413bcca2a4f9944f68",
+  "render": "docs/validation/main-menu-rebuilt.png",
+  "render_sha256": "4afe88ea0eea02cdf22d0cc61d14c93ba5383affbee87ffa445d98ce08a78093",
+  "publish_existing_files_preserved": 17,
+  "all_10_published_executables_match_build": true
+}

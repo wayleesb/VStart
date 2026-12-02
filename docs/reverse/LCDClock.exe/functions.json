@@ -1,0 +1,236 @@
+[
+  {
+    "address": "0x402cc4",
+    "name": "sub_402CC4",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x402d0c",
+    "name": "sub_402D0C",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x402d54",
+    "name": "sub_402D54",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x402dac",
+    "name": "sub_402DAC",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x402ef8",
+    "name": "sub_402EF8",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x402f40",
+    "name": "sub_402F40",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x402f94",
+    "name": "sub_402F94",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x4035cc",
+    "name": "sub_4035CC",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x40365c",
+    "name": "sub_40365C",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41a7eb",
+    "name": "sub_41A7EB",
+    "size": 21,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41c48e",
+    "name": "sub_41C48E",
+    "size": 31,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41e22a",
+    "name": "sub_41E22A",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41e340",
+    "name": "sub_41E340",
+    "size": 348,
+    "pseudocode": true
+  },
+  {
+    "address": "0x420743",
+    "name": "sub_420743",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x42119f",
+    "name": "sub_42119F",
+    "size": 31,
+    "pseudocode": true
+  },
+  {
+    "address": "0x421f20",
+    "name": "sub_421F20",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x421f50",
+    "name": "sub_421F50",
+    "size": 1765,
+    "error": "Failed to decompile function at 0x421f50: "
+  },
+  {
+    "address": "0x422635",
+    "name": "sub_422635",
+    "size": 31,
+    "pseudocode": true
+  },
+  {
+    "address": "0x4228e0",
+    "name": "sub_4228E0",
+    "size": 540,
+    "pseudocode": true
+  },
+  {
+    "address": "0x422b00",
+    "name": "sub_422B00",
+    "size": 455,
+    "pseudocode": true
+  },
+  {
+    "address": "0x4191e0",
+    "name": "sub_4191E0",
+    "size": 3083,
+    "pseudocode": true
+  },
+  {
+    "address": "0x419df0",
+    "name": "sub_419DF0",
+    "size": 224,
+    "pseudocode": true
+  },
+  {
+    "address": "0x419ed0",
+    "name": "sub_419ED0",
+    "size": 1569,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41a500",
+    "name": "sub_41A500",
+    "size": 405,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41a6a0",
+    "name": "sub_41A6A0",
+    "size": 331,
+    "error": "Failed to decompile function at 0x41a6a0: "
+  },
+  {
+    "address": "0x41a800",
+    "name": "sub_41A800",
+    "size": 5594,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41bde0",
+    "name": "sub_41BDE0",
+    "size": 1710,
+    "error": "Failed to decompile function at 0x41bde0: "
+  },
+  {
+    "address": "0x41c4e0",
+    "name": "sub_41C4E0",
+    "size": 7498,
+    "error": "Failed to decompile function at 0x41c4e0: "
+  },
+  {
+    "address": "0x41e260",
+    "name": "sub_41E260",
+    "size": 224,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41e4a0",
+    "name": "sub_41E4A0",
+    "size": 433,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41e660",
+    "name": "sub_41E660",
+    "size": 232,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41e750",
+    "name": "sub_41E750",
+    "size": 8179,
+    "error": "Failed to decompile function at 0x41e750: "
+  },
+  {
+    "address": "0x420770",
+    "name": "sub_420770",
+    "size": 863,
+    "pseudocode": true
+  },
+  {
+    "address": "0x420ad0",
+    "name": "sub_420AD0",
+    "size": 1743,
+    "error": "Failed to decompile function at 0x420ad0: "
+  },
+  {
+    "address": "0x4211d0",
+    "name": "sub_4211D0",
+    "size": 357,
+    "pseudocode": true
+  },
+  {
+    "address": "0x421340",
+    "name": "sub_421340",
+    "size": 3040,
+    "error": "Failed to decompile function at 0x421340: "
+  },
+  {
+    "address": "0x422660",
+    "name": "sub_422660",
+    "size": 254,
+    "pseudocode": true
+  },
+  {
+    "address": "0x422760",
+    "name": "sub_422760",
+    "size": 94,
+    "pseudocode": true
+  },
+  {
+    "address": "0x4227c0",
+    "name": "sub_4227C0",
+    "size": 281,
+    "pseudocode": true
+  }
+]

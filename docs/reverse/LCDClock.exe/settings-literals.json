@@ -1,0 +1,54 @@
+[
+  {
+    "address": "0x402df4",
+    "text": "VStart5"
+  },
+  {
+    "address": "0x402e08",
+    "text": "LCDClock"
+  },
+  {
+    "address": "0x402e20",
+    "text": "left"
+  },
+  {
+    "address": "0x402e78",
+    "text": "top"
+  },
+  {
+    "address": "0x402e84",
+    "text": "Ontop"
+  },
+  {
+    "address": "0x402ffc",
+    "text": "OnTop"
+  },
+  {
+    "address": "0x40301c",
+    "text": "显示秒进度"
+  },
+  {
+    "address": "0x40302c",
+    "text": " 透明度"
+  },
+  {
+    "address": "0x40303c",
+    "text": " 改变颜色"
+  },
+  {
+    "address": "0x403078",
+    "text": "Tou"
+  },
+  {
+    "address": "0x403084",
+    "text": "请输入透明度，10-255"
+  },
+  {
+    "address": "0x403180",
+    "text": "AMiao"
+  },
+  {
+    "address": "0x4037f0",
+    "text": "VStart"
+  }
+]

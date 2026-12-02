@@ -1,0 +1,284 @@
+[
+  {
+    "address": "0x406658",
+    "name": "sub_406658",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x4066a0",
+    "name": "sub_4066A0",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x4066e8",
+    "name": "sub_4066E8",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x40672c",
+    "name": "sub_40672C",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x406b14",
+    "name": "sub_406B14",
+    "size": 25,
+    "pseudocode": true
+  },
+  {
+    "address": "0x40d804",
+    "name": "sub_40D804",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x40de2c",
+    "name": "sub_40DE2C",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x40f944",
+    "name": "sub_40F944",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x410a39",
+    "name": "sub_410A39",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x412414",
+    "name": "sub_412414",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x4126fc",
+    "name": "sub_4126FC",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x412ba1",
+    "name": "sub_412BA1",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x412dd0",
+    "name": "sub_412DD0",
+    "size": 101,
+    "pseudocode": true
+  },
+  {
+    "address": "0x412ea0",
+    "name": "sub_412EA0",
+    "size": 32347,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41acfb",
+    "name": "sub_41ACFB",
+    "size": 31,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41aff7",
+    "name": "sub_41AFF7",
+    "size": 39,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41b3b6",
+    "name": "sub_41B3B6",
+    "size": 39,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41b76b",
+    "name": "sub_41B76B",
+    "size": 39,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41b908",
+    "name": "sub_41B908",
+    "size": 39,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41bd46",
+    "name": "sub_41BD46",
+    "size": 39,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41c395",
+    "name": "sub_41C395",
+    "size": 39,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41c526",
+    "name": "sub_41C526",
+    "size": 39,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41cb3f",
+    "name": "sub_41CB3F",
+    "size": 39,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41cf59",
+    "name": "sub_41CF59",
+    "size": 39,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41d3cf",
+    "name": "sub_41D3CF",
+    "size": 39,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41e52f",
+    "name": "sub_41E52F",
+    "size": 31,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41ee34",
+    "name": "sub_41EE34",
+    "size": 31,
+    "pseudocode": true
+  },
+  {
+    "address": "0x41f03d",
+    "name": "sub_41F03D",
+    "size": 31,
+    "pseudocode": true
+  },
+  {
+    "address": "0x42045d",
+    "name": "sub_42045D",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x421225",
+    "name": "sub_421225",
+    "size": 21,
+    "pseudocode": true
+  },
+  {
+    "address": "0x4215e0",
+    "name": "sub_4215E0",
+    "size": 224,
+    "pseudocode": true
+  },
+  {
+    "address": "0x4216c0",
+    "name": "sub_4216C0",
+    "size": 363,
+    "pseudocode": true
+  },
+  {
+    "address": "0x423c8c",
+    "name": "sub_423C8C",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x424ba9",
+    "name": "sub_424BA9",
+    "size": 31,
+    "pseudocode": true
+  },
+  {
+    "address": "0x424da9",
+    "name": "sub_424DA9",
+    "size": 31,
+    "pseudocode": true
+  },
+  {
+    "address": "0x42588c",
+    "name": "sub_42588C",
+    "size": 31,
+    "pseudocode": true
+  },
+  {
+    "address": "0x427441",
+    "name": "sub_427441",
+    "size": 31,
+    "pseudocode": true
+  },
+  {
+    "address": "0x42763e",
+    "name": "sub_42763E",
+    "size": 31,
+    "pseudocode": true
+  },
+  {
+    "address": "0x427fc0",
+    "name": "sub_427FC0",
+    "size": 606,
+    "pseudocode": true
+  },
+  {
+    "address": "0x42b612",
+    "name": "sub_42B612",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x42b640",
+    "name": "sub_42B640",
+    "size": 330,
+    "pseudocode": true
+  },
+  {
+    "address": "0x42b790",
+    "name": "sub_42B790",
+    "size": 346,
+    "pseudocode": true
+  },
+  {
+    "address": "0x42b910",
+    "name": "sub_42B910",
+    "size": 206,
+    "pseudocode": true
+  },
+  {
+    "address": "0x42b9e0",
+    "name": "sub_42B9E0",
+    "size": 3446,
+    "error": "Failed to decompile function at 0x42b9e0: "
+  },
+  {
+    "address": "0x42c756",
+    "name": "sub_42C756",
+    "size": 34,
+    "pseudocode": true
+  },
+  {
+    "address": "0x42c780",
+    "name": "sub_42C780",
+    "size": 2718,
+    "pseudocode": true
+  },
+  {
+    "address": "0x42c780",
+    "name": "sub_42C780",
+    "size": 2718,
+    "pseudocode": true
+  }
+]

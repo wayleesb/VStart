@@ -1,0 +1,380 @@
+#include "about_ui.h"
+#include "folder.h"
+#include "ui.h"
+#include "ui_helpers.h"
+#include "ui_ids.h"
+#include "update.h"
+#include <algorithm>
+
+namespace vs {
+using namespace ui_detail;
+
+void Application::context(POINT p) {
+  if (p.x == -1 && p.y == -1)
+    GetCursorPos(&p);
+  POINT local = p;
+  ScreenToClient(window, &local);
+  auto hi = hit(local);
+  if (hi >= 0 && hits_[hi].kind == Recent) {
+    recent_settings();
+    return;
+  }
+  if (hi < 0 ||
+      (hits_[hi].kind != Item && hits_[hi].kind != BarHeader && hits_[hi].kind != ClassTab)) {
+    main_menu(p);
+    return;
+  }
+  if (hi >= 0 && hits_[hi].kind == Item && hits_[hi].index >= 0) {
+    auto [b, i] = visible_items_[hits_[hi].index];
+    bar_ = b;
+    selected_ = i;
+  }
+  SkinMenu menu(*skin_, font_);
+  bool on_bar_header = hi >= 0 && hits_[hi].kind == BarHeader;
+  auto add = [&](int id, const wchar_t* title) {
+    COLORREF color = RGB(0, 0, 0);
+    if (id == CDelete || id == CDeleteCategory || (id == CDeleteBar && !on_bar_header))
+      color = RGB(255, 0, 0);
+    else if (id == CAdd || id == CExit)
+      color = RGB(0, 0, 255);
+    menu.add(id, title, color);
+  };
+  if (selected_item()) {
+    add(CRun, L"打开(&O)");
+    add(COpenFolder, L"打开所在文件夹");
+    add(CEdit, L"属性(&P)");
+    menu.separator();
+    add(CCopy, L"复制(&C)\tCtrl+C");
+    add(CCut, L"剪切(&X)\tCtrl+X");
+    add(CDelete, L"删除(&D)\tDelete");
+    menu.separator();
+  }
+  add(CAdd, L"添加快捷方式(&A)...");
+  add(CPaste, L"粘贴(&V)\tCtrl+V");
+  add(CNewBar, L"新建分栏...");
+  add(CRenameBar, L"分栏属性...");
+  add(CDeleteBar, L"删除分栏...");
+  add(CNewCategory, L"添加类别...");
+  add(CRenameCategory, L"类别属性...");
+  add(CDeleteCategory, L"删除类别...");
+  menu.separator();
+  add(CSort, L"按名称排序");
+  add(CLarge, L"大图标");
+  add(CSmall, L"小图标");
+  add(CRunAll, L"运行本栏所有项目");
+  menu.separator();
+  add(CSettings, L"音速启动设置...");
+  add(CHotkeys, L"热键管理...");
+  add(CFolder, L"文件夹保护...");
+  add(CSkins, L"更换皮肤...");
+  add(CBackup, L"备份用户数据...");
+  add(CRestore, L"恢复用户数据...");
+  add(CImport, L"导入类别...");
+  add(CExport, L"导出类别...");
+  menu.separator();
+  add(CUpdate, L"检查更新...");
+  add(CRepair, L"修复程序...");
+  add(CAbout, L"关于音速启动");
+  add(CExit, L"退出(&X)");
+  menu_open_ = true;
+  active_menu_ = &menu;
+  auto result = menu.track(window, p);
+  active_menu_ = nullptr;
+  menu_open_ = false;
+  if (result)
+    command(static_cast<int>(result));
+  InvalidateRect(window, nullptr, FALSE);
+}
+
+void Application::main_menu(POINT p) {
+  if (menu_open_)
+    return;
+  if (p.x == -1 && p.y == -1)
+    GetCursorPos(&p);
+  MainMenuState state{
+      model.config.flag(L"XList", L"OnTop"),      model.config.flag(L"XList", L"InDeskTop"),
+      model.config.flag(L"XList", L"NoMove"),     model.config.flag(L"XList", L"Show", true),
+      model.config.flag(L"HotKey", L"App", true), model.config.flag(L"Config", L"AllLock"),
+      model.config.flag(L"Config", L"LockNoExit")};
+  auto entries = original_main_menu(state);
+  for (auto& entry : entries)
+    if (entry.resource_icon >= 0)
+      entry.icon = icons_.get(L"@Menu/Icons-" + std::to_wstring(entry.resource_icon + 101), 16);
+  menu_open_ = true;
+  KillTimer(window, timer_id::HoverSwitch);
+  UINT result = 0;
+  try {
+    result = track_menu_panel(window, p, *skin_, font_, entries);
+  } catch (...) {
+    menu_open_ = false;
+    throw;
+  }
+  menu_open_ = false;
+  switch (result) {
+  case MainOnTop:
+    model.config.set(L"XList", L"OnTop", state.on_top ? 0 : -1);
+    if (!state.on_top)
+      model.config.set(L"XList", L"InDeskTop", 0);
+    apply_window_options();
+    break;
+  case MainDesktop:
+    model.config.set(L"XList", L"InDeskTop", state.desktop ? 0 : -1);
+    if (!state.desktop)
+      model.config.set(L"XList", L"OnTop", 0);
+    apply_window_options();
+    break;
+  case MainNoMove:
+    model.config.set(L"XList", L"NoMove", state.no_move ? 0 : -1);
+    break;
+  case MainEnableList:
+    model.config.set(L"XList", L"Show", state.list ? 0 : -1);
+    if (state.list)
+      hide();
+    else
+      activate();
+    break;
+  case MainEnableHotkeys:
+    model.config.set(L"HotKey", L"App", state.hotkeys ? 0 : -1);
+    register_keys();
+    break;
+  case MainLock:
+    // The legacy password workflow still requires its original dialog and
+    // hashing implementation. Do not save a replacement password format.
+    MessageBoxW(window, L"启动锁定暂不可用。", L"音速启动", MB_OK);
+    break;
+  case MainSettings:
+    command(CSettings);
+    break;
+  case MainHotkeys:
+    command(CHotkeys);
+    break;
+  case MainTasks:
+    MessageBoxW(window, L"计划任务管理暂不可用。", L"音速启动", MB_OK);
+    break;
+  case MainMail:
+    command(CMail);
+    break;
+  case MainFolder:
+    command(CFolder);
+    break;
+  case MainUpdate:
+    command(CUpdate);
+    break;
+  case MainSkins:
+    command(CSkins);
+    break;
+  case MainSupport:
+    show_support(window, model.root, isolated_);
+    break;
+  case MainAbout:
+    command(CAbout);
+    break;
+  case MainExit:
+    command(CExit);
+    return;
+  }
+  model.config.save();
+  InvalidateRect(window, nullptr, FALSE);
+}
+
+void Application::command(int command_id) {
+  if (command_id == CAdd)
+    add_shortcut();
+  else if (command_id == CEdit)
+    edit_shortcut();
+  else if (command_id == CRun) {
+    if (auto shortcut = selected_item())
+      execute(*shortcut);
+  } else if (command_id == CCopy || command_id == CCut) {
+    if (auto shortcut = selected_item()) {
+      clipboard_ = {*shortcut};
+      if (command_id == CCut) {
+        active_bar()->items.erase(active_bar()->items.begin() + selected_);
+        model.categories[category_].dirty = true;
+        selected_ = -1;
+      }
+    }
+  } else if (command_id == CPaste) {
+    if (auto bar = active_bar(); bar && !clipboard_.empty()) {
+      bar->items.insert(bar->items.end(), clipboard_.begin(), clipboard_.end());
+      model.categories[category_].dirty = true;
+    }
+  } else if (command_id == CDelete) {
+    if (selected_item() && (!model.config.flag(L"Config", L"AskForDel", true) ||
+                            MessageBoxW(window, L"确定删除此快捷方式？", L"音速启动",
+                                        MB_YESNO | MB_ICONQUESTION) == IDYES)) {
+      active_bar()->items.erase(active_bar()->items.begin() + selected_);
+      selected_ = -1;
+      model.categories[category_].dirty = true;
+    }
+  } else if (command_id == CNewBar || command_id == CRenameBar) {
+    auto bar = active_bar();
+    std::vector<Field> fields = {
+        {L"分栏标题", command_id == CRenameBar && bar ? bar->title : L"新分栏"}};
+    if (edit_dialog(window, L"分栏属性", fields) && !trim(fields[0].value).empty()) {
+      if (command_id == CNewBar) {
+        Bar new_bar;
+        new_bar.title = fields[0].value;
+        model.categories[category_].bars.push_back(new_bar);
+        bar_ = static_cast<int>(model.categories[category_].bars.size()) - 1;
+      } else if (bar)
+        bar->title = fields[0].value;
+      model.categories[category_].dirty = true;
+    }
+  } else if (command_id == CDeleteBar) {
+    if (active_bar() && model.categories[category_].bars.size() > 1 &&
+        MessageBoxW(window, L"确定删除此分栏及其中的快捷方式？", L"音速启动",
+                    MB_YESNO | MB_ICONQUESTION) == IDYES) {
+      model.categories[category_].bars.erase(model.categories[category_].bars.begin() + bar_);
+      bar_ = 0;
+      model.categories[category_].dirty = true;
+    }
+  } else if (command_id == CNewCategory || command_id == CRenameCategory) {
+    std::vector<Field> fields = {{L"类别名称", command_id == CRenameCategory
+                                                   ? model.categories[category_].title
+                                                   : L"新类别"},
+                                 {L"类别图标", L"#Folder"}};
+    if (edit_dialog(window, L"类别属性", fields) && !trim(fields[0].value).empty()) {
+      auto name = trim(fields[0].value);
+      if (name.find_first_of(L"\\/:*?\"<>|") != name.npos)
+        throw std::runtime_error("Invalid category name");
+      auto path = model.root / L"User50" / (name + L".vst");
+      if (fs::exists(path) && path != model.categories[category_].path)
+        throw std::runtime_error("Category already exists");
+      if (command_id == CNewCategory) {
+        Category category;
+        category.path = path;
+        category.title = name;
+        category.icon = fields[1].value;
+        category.bars.push_back({L"常用"});
+        category.dirty = true;
+        category.save();
+        model.categories.push_back(category);
+        category_ = static_cast<int>(model.categories.size()) - 1;
+        bar_ = 0;
+      } else {
+        auto& category = model.categories[category_];
+        if (category.path != path)
+          fs::rename(category.path, path);
+        category.path = path;
+        category.title = name;
+        category.icon = fields[1].value;
+      }
+      model.save_index();
+    }
+  } else if (command_id == CDeleteCategory) {
+    if (model.categories.size() <= 1) {
+      MessageBoxW(window, L"至少需要保留一个类别。", L"音速启动", MB_OK | MB_ICONINFORMATION);
+      return;
+    }
+    if (MessageBoxW(window, L"确定删除此类别及其中的所有分栏和快捷方式？", L"音速启动",
+                    MB_YESNO | MB_ICONQUESTION) == IDYES) {
+      auto path = model.categories[category_].path;
+      model.categories.erase(model.categories.begin() + category_);
+      category_ = bar_ = 0;
+      selected_ = -1;
+      model.save_index();
+      fs::remove(path);
+    }
+  } else if (command_id == CSettings)
+    settings();
+  else if (command_id == CSkins)
+    skin_dialog();
+  else if (command_id == CHotkeys)
+    hotkeys();
+  else if (command_id == CBackup || command_id == CRestore)
+    backup(command_id == CRestore);
+  else if (command_id == CLarge || command_id == CSmall) {
+    model.config.set(L"Config", L"LargeIcon", command_id == CLarge ? 1 : 0);
+    scroll_ = 0;
+  } else if (command_id == CSort) {
+    if (auto bar = active_bar()) {
+      std::stable_sort(bar->items.begin(), bar->items.end(),
+                       [](auto& a, auto& b2) { return lower(a.title()) < lower(b2.title()); });
+      model.categories[category_].dirty = true;
+    }
+  } else if (command_id == CRunAll) {
+    if (auto bar = active_bar()) {
+      auto items = bar->items;
+      for (auto& shortcut : items)
+        execute(shortcut);
+    }
+  } else if (command_id == COpenFolder) {
+    if (auto shortcut = selected_item()) {
+      auto request = resolve_launch(model, *shortcut);
+      auto args = L"/select,\"" + request.file + L"\"";
+      ShellExecuteW(window, L"open", L"explorer.exe", args.c_str(), nullptr, SW_SHOWNORMAL);
+    }
+  } else if (command_id == CExport) {
+    auto path = choose_file(window, true, L"音速启动类别 (*.vst)\0*.vst\0", L"vst");
+    if (path) {
+      auto& category = model.categories[category_];
+      write_bytes(*path, category.serialize());
+    }
+  } else if (command_id == CImport) {
+    auto path = choose_file(window, false, L"音速启动类别 (*.vst)\0*.vst\0", L"vst");
+    if (path) {
+      auto category = Category::load(*path);
+      auto destination = model.root / L"User50" / path->filename();
+      if (fs::exists(destination)) {
+        MessageBoxW(window, L"已存在同名类别。", L"音速启动", MB_OK | MB_ICONEXCLAMATION);
+        return;
+      }
+      category.path = destination;
+      category.icon = L"#Folder";
+      write_bytes(destination, category.serialize());
+      model.categories.push_back(category);
+      model.save_index();
+    }
+  } else if (command_id == CRefresh) {
+    model.reload();
+    category_ =
+        std::clamp(category_, 0, std::max(0, static_cast<int>(model.categories.size()) - 1));
+    bar_ = 0;
+    selected_ = -1;
+    scroll_ = 0;
+  } else if (command_id == CAbout) {
+    bool previous_menu = menu_open_;
+    menu_open_ = true;
+    if (weather_card_)
+      weather_card_->hide();
+    auto action = show_about(window, model.root);
+    menu_open_ = previous_menu;
+    if (action == AboutAction::Update)
+      command(CUpdate);
+    else if (action == AboutAction::Support)
+      show_support(window, model.root, isolated_);
+  } else if (command_id == CWeather)
+    open_plugin(L"MyWeather", model.root, window, isolated_);
+  else if (command_id == CClock)
+    open_plugin(L"LCDClock", model.root, window, isolated_);
+  else if (command_id == CVolume) {
+    std::vector<Field> fields = {{L"调节幅度 (%)", L"5"}};
+    if (edit_dialog(window, L"音量", fields))
+      change_volume(number(fields[0].value));
+  } else if (command_id == CMail) {
+    open_plugin(L"Mail", model.root, window, isolated_);
+  } else if (command_id == CFolder) {
+    folder_manager(window, model.root, isolated_);
+    model.config = Ini(model.root / L"Files/Config.ini");
+  } else if (command_id == CUpdate || command_id == CRepair) {
+    auto executable = model.root / (command_id == CUpdate ? L"UpDate.exe" : L"vsRepair.exe");
+    auto arguments = command_id == CUpdate ? std::to_wstring(OriginalUpdateVersion) : L"";
+    if (isolated_)
+      arguments += L" --data-root \"" + model.root.wstring() + L"\"";
+    ShellExecuteW(window, L"open", executable.c_str(), arguments.c_str(), model.root.c_str(),
+                  SW_SHOWNORMAL);
+  } else if (command_id == CExit) {
+    exit_ = true;
+    dde_execute(dde_service(L"vsEnFolder", model.root, isolated_), L"vsEnFolderDDE", L"ex");
+    save_position();
+    DestroyWindow(window);
+    return;
+  } else if (command_id == CShow)
+    activate();
+  if (category_ >= 0 && category_ < static_cast<int>(model.categories.size()))
+    model.categories[category_].save();
+  sync_browser();
+  InvalidateRect(window, nullptr, FALSE);
+}
+} // namespace vs

@@ -1,0 +1,6 @@
+// positive sp value has been detected, the output may be wrong!
+int __userpurge sub_42045D@<eax>(int a1@<ebp>, int a2, int a3, int a4, int a5, int a6)
+{
+  (*(void (__thiscall **)(_DWORD, _DWORD))(**(_DWORD **)(a1 + 8) + 8))(a1: *(_DWORD *)(a1 + 8), a2: *(_DWORD *)(a1 + 8));
+  return *(_DWORD *)(a1 - 16);
+}

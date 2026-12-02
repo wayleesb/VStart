@@ -1,0 +1,378 @@
+[
+  {
+    "address": "0x404b98",
+    "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz",
+    "references": [
+      {
+        "at": "0x40c991",
+        "function": "0x40c850"
+      },
+      {
+        "at": "0x40c9b6",
+        "function": "0x40c850"
+      }
+    ]
+  },
+  {
+    "address": "0x40525c",
+    "text": "\\",
+    "references": [
+      {
+        "at": "0x408ab2",
+        "function": "0x408a02"
+      },
+      {
+        "at": "0x408ba7",
+        "function": "0x408a02"
+      },
+      {
+        "at": "0x414266",
+        "function": "0x414000"
+      },
+      {
+        "at": "0x4142a4",
+        "function": "0x414000"
+      },
+      {
+        "at": "0x4142dd",
+        "function": "0x414000"
+      }
+    ]
+  },
+  {
+    "address": "0x4052e8",
+    "text": "open",
+    "references": [
+      {
+        "at": "0x409024",
+        "function": "0x408e70"
+      }
+    ]
+  },
+  {
+    "address": "0x4053c4",
+    "text": "ex",
+    "references": [
+      {
+        "at": "0x4092fb",
+        "function": "0x409270"
+      }
+    ]
+  },
+  {
+    "address": "0x4053d0",
+    "text": "ch",
+    "references": [
+      {
+        "at": "0x4093b6",
+        "function": "0x409270"
+      }
+    ]
+  },
+  {
+    "address": "0x4053dc",
+    "text": "to ",
+    "references": [
+      {
+        "at": "0x409573",
+        "function": "0x409270"
+      }
+    ]
+  },
+  {
+    "address": "0x4059f8",
+    "text": "user50\\enFolder.vsf",
+    "references": [
+      {
+        "at": "0x40aa5d",
+        "function": "0x40a8e0"
+      }
+    ]
+  },
+  {
+    "address": "0x405a24",
+    "text": "|",
+    "references": [
+      {
+        "at": "0x40aab8",
+        "function": "0x40a8e0"
+      },
+      {
+        "at": "0x40aacd",
+        "function": "0x40a8e0"
+      }
+    ]
+  },
+  {
+    "address": "0x405a2c",
+    "text": "EnFolder",
+    "references": [
+      {
+        "at": "0x40ac85",
+        "function": "0x40a8e0"
+      }
+    ]
+  },
+  {
+    "address": "0x405a44",
+    "text": "AutoPW",
+    "references": [
+      {
+        "at": "0x40ac75",
+        "function": "0x40a8e0"
+      }
+    ]
+  },
+  {
+    "address": "0x405a58",
+    "text": "Files\\Config.ini",
+    "references": [
+      {
+        "at": "0x40ac63",
+        "function": "0x40a8e0"
+      }
+    ]
+  },
+  {
+    "address": "0x405b48",
+    "text": "vsEnFolder|vsEnFolderDDE",
+    "references": [
+      {
+        "at": "0x40c28d",
+        "function": "0x40c190"
+      }
+    ]
+  },
+  {
+    "address": "0x405b80",
+    "text": "{Enter}",
+    "references": [
+      {
+        "at": "0x40c65c",
+        "function": "0x40c5c0"
+      }
+    ]
+  },
+  {
+    "address": "0x4060e0",
+    "text": "0",
+    "references": [
+      {
+        "at": "0x40d0b6",
+        "function": "0x40d040"
+      },
+      {
+        "at": "0x40d165",
+        "function": "0x40d040"
+      },
+      {
+        "at": "0x40d232",
+        "function": "0x40d040"
+      },
+      {
+        "at": "0x40d320",
+        "function": "0x40d040"
+      }
+    ]
+  },
+  {
+    "address": "0x406190",
+    "text": "CURRENT_USER",
+    "references": [
+      {
+        "at": "0x40ed54",
+        "function": "0x40ecd0"
+      }
+    ]
+  },
+  {
+    "address": "0x4061b8",
+    "text": "\\Device\\PhysicalMemory",
+    "references": [
+      {
+        "at": "0x40ee75",
+        "function": "0x40ee60"
+      }
+    ]
+  },
+  {
+    "address": "0x4061ec",
+    "text": "thread: &H",
+    "references": [
+      {
+        "at": "0x40f46a",
+        "function": "0x40f3d0"
+      }
+    ]
+  },
+  {
+    "address": "0x406208",
+    "text": "\r\n",
+    "references": [
+      {
+        "at": "0x40f49e",
+        "function": "0x40f3d0"
+      },
+      {
+        "at": "0x40f542",
+        "function": "0x40f3d0"
+      },
+      {
+        "at": "0x40f5eb",
+        "function": "0x40f3d0"
+      },
+      {
+        "at": "0x40f694",
+        "function": "0x40f3d0"
+      }
+    ]
+  },
+  {
+    "address": "0x406214",
+    "text": "process: &H",
+    "references": [
+      {
+        "at": "0x40f50a",
+        "function": "0x40f3d0"
+      }
+    ]
+  },
+  {
+    "address": "0x406230",
+    "text": "fw: &H",
+    "references": [
+      {
+        "at": "0x40f5b3",
+        "function": "0x40f3d0"
+      }
+    ]
+  },
+  {
+    "address": "0x406244",
+    "text": "bw: &H",
+    "references": [
+      {
+        "at": "0x40f65c",
+        "function": "0x40f3d0"
+      }
+    ]
+  },
+  {
+    "address": "0x40672c",
+    "text": "_",
+    "references": [
+      {
+        "at": "0x410b9f",
+        "function": "0x410720"
+      }
+    ]
+  },
+  {
+    "address": "0x406b3c",
+    "text": "Enabled",
+    "references": [
+      {
+        "at": "0x412a97",
+        "function": "0x412a10"
+      },
+      {
+        "at": "0x412dfd",
+        "function": "0x412c70"
+      },
+      {
+        "at": "0x413d78",
+        "function": "0x413cd0"
+      }
+    ]
+  },
+  {
+    "address": "0x406b9c",
+    "text": "file",
+    "references": [
+      {
+        "at": "0x4141ec",
+        "function": "0x414000"
+      }
+    ]
+  },
+  {
+    "address": "0x406bac",
+    "text": "/",
+    "references": [
+      {
+        "at": "0x41426b",
+        "function": "0x414000"
+      }
+    ]
+  },
+  {
+    "address": "0x40d0c4",
+    "text": "䶉잠顅䀑",
+    "references": [
+      {
+        "at": "0x40d0bd",
+        "function": "0x40d040"
+      }
+    ]
+  },
+  {
+    "address": "0x40d1de",
+    "text": "喉잠顅䀑",
+    "references": [
+      {
+        "at": "0x40d1d7",
+        "function": "0x40d040"
+      }
+    ]
+  },
+  {
+    "address": "0x40d252",
+    "text": "䶉잠顅䀑",
+    "references": [
+      {
+        "at": "0x40d24b",
+        "function": "0x40d040"
+      }
+    ]
+  },
+  {
+    "address": "0x40d340",
+    "text": "䖉잠顅䀑",
+    "references": [
+      {
+        "at": "0x40d339",
+        "function": "0x40d040"
+      }
+    ]
+  },
+  {
+    "address": "0x40f52a",
+    "text": "䖉잔豅䀃",
+    "references": [
+      {
+        "at": "0x40f523",
+        "function": "0x40f3d0"
+      }
+    ]
+  },
+  {
+    "address": "0x40f67c",
+    "text": "䖉잔豅䀃",
+    "references": [
+      {
+        "at": "0x40f675",
+        "function": "0x40f3d0"
+      }
+    ]
+  },
+  {
+    "address": "0x410e9e",
+    "text": "읦푅",
+    "references": [
+      {
+        "at": "0x410e97",
+        "function": "0x410dc0"
+      }
+    ]
+  }
+]

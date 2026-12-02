@@ -1,0 +1,79 @@
+{
+  "configuration": "Release/Win32",
+  "core_tests": 42,
+  "native_checks": 3,
+  "preserved_data_samples": 9,
+  "publish_existing_files_preserved": 17,
+  "sha256": {
+    "VStart.exe": "a48876ac20ef9a5fccbeaa6032e27e4b9a40cedcdf840191541ce3b6a7f40aef",
+    "UpDate.exe": "c65838274a8167dcb8719d4a3e89f93d160678910b44a7fa3a84b2bfe47998c0",
+    "vsRepair.exe": "9b26a9c6661bd1131d552df3f9f964dc158d5e19b121e8f31f7e67d6bd473e10",
+    "vsEnFolder.exe": "1fbd7cbfed2fed1c6fb3f5510158c5d2abcd0e0867105e1306304accb229b332",
+    "Plugins/EasyPanel/EasyPanel.exe": "a60b3d5dcb5c4d8e34ec3a1ce7abef955d2a3fc33113267844db7dd10f93d1f5",
+    "Plugins/LCDClock/LCDClock.exe": "49f5d1cc237b65af05fd3d1d7921873940b17188675883b2cb51b0664fd8d946",
+    "Plugins/MyWeather/MyWeather.exe": "974f1a8b1e5fd96f252d88191be1b9eebd8b960be1190591108c1890ff0194ee",
+    "Plugins/SlideShow/SlideShow.exe": "d9a25092cd6646774beea862905a314701047fccebd58573d56ed2cc901cfced",
+    "Plugins/万年历/万年历.exe": "6c2beb0d119e727109f21d09b6e2939fb4d0d18511c4797c42d9b8d49eed89d8",
+    "Plugins/webapp1/webappone.exe": "ed4c383bb05f395d1cebc6bf8b3571b7755831ef3b17e7d4aa4d66c0d82a6cd2"
+  },
+  "skin_menu_rgb_differences": 0,
+  "skin_manager_header_sha256": "951d03a2bfb7857c9b35e4181fc469e12c002effd2607109fe61c0df4640ca23",
+  "weather_settings": {
+    "window_pixels": [
+      371,
+      279
+    ],
+    "province_city_link": "天津 / 宝坻",
+    "save_cancel_verified": true,
+    "network_status": 500,
+    "background_sha256": "0812b779bb585a4c559555750c7c50e8d97f71760d865bf851a5a74b4363d6af",
+    "original_full_dynamic_comparison": false
+  },
+  "about_window": {
+    "pixels": [
+      524,
+      433
+    ],
+    "native_visual_and_scroll_verified": true,
+    "original_bitmap_sha256": "29369cd4bfd7feb8dcfdab40ed280d00349eec2347188514f3b5253e99ec23df",
+    "actual_ie_homepage_unchanged": true,
+    "whole_image_rgb_diff_measured": false,
+    "replica_author": "雪舞",
+    "contact_email": "784055837@qq.com"
+  },
+  "executable_icon": {
+    "original_frames": 12,
+    "all_resource_bytes_identical": true,
+    "native_argb_differing_pixels": 0
+  },
+  "window_frame": {
+    "system_nonclient_rendering_disabled": true,
+    "active_and_inactive_verified": [
+      "默认",
+      "QQ2009"
+    ],
+    "native_horizontal_and_vertical_resize_verified": true
+  },
+  "switch_sound": {
+    "original_wav_sha256": "2d97666fdaf78fca005fb5171fdfd446e577c7f88be8ed64c7553a87d5ea1b1c",
+    "original_wav_bytes_identical": true,
+    "allow_sound_values_checked": [
+      0,
+      -1,
+      2,
+      1
+    ],
+    "native_enabled_peak": 0.121731,
+    "native_disabled_peak": 0.0,
+    "native_reenabled_peak": 0.121731,
+    "settings_switch_immediate": true,
+    "hover_dynamic_comparison": false
+  },
+  "readability_refactor": {
+    "ui_cpp_lines_before": 1982,
+    "ui_cpp_lines_after": 538,
+    "method_token_comparisons": 51,
+    "ui_string_literals_preserved": 514,
+    "manual_regression_passed": true
+  }
+}

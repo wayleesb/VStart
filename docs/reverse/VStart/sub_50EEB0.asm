@@ -1,0 +1,565 @@
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+push    offset __vbaExceptHandler
+mov     eax, large fs:0
+push    eax
+mov     large fs:0, esp
+sub     esp, 2Ch
+push    ebx
+push    esi
+push    edi
+mov     [ebp-0Ch], esp
+mov     dword ptr [ebp-8], offset dword_403898
+xor     edi, edi
+mov     [ebp-4], edi
+mov     esi, [ebp+8]
+push    esi
+mov     eax, [esi]
+call    dword ptr [eax+4]
+mov     ecx, [ebp+14h]
+mov     ebx, [ebp+10h]
+mov     eax, [ebp+0Ch]
+mov     [ebp-30h], edi
+cmp     eax, ebx
+mov     [ecx], edi
+jz      loc_50F519
+mov     eax, [esi+60h]
+cmp     eax, edi
+jz      short loc_50EF27
+cmp     word ptr [eax], 1
+jnz     short loc_50EF27
+mov     edi, [ebp+0Ch]
+mov     edx, [eax+14h]
+mov     ecx, [eax+10h]
+sub     edi, edx
+cmp     edi, ecx
+jb      short loc_50EF1F
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50EF2D
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+test    ebx, ebx
+mov     edx, [ecx+0Ch]
+mov     eax, [edx+eax+8]
+mov     [ebp-34h], eax
+jnz     loc_50F1F1
+test    ecx, ecx
+jz      short loc_50EF69
+cmp     word ptr [ecx], 1
+jnz     short loc_50EF69
+mov     edi, [ebp+0Ch]
+mov     edx, [ecx+14h]
+mov     eax, [ecx+10h]
+sub     edi, edx
+cmp     edi, eax
+jb      short loc_50EF61
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50EF6F
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+test    ecx, ecx
+mov     edx, [ecx+0Ch]
+mov     eax, [edx+eax]
+mov     [ebp-1Ch], eax
+jz      short loc_50EFA2
+cmp     word ptr [ecx], 1
+jnz     short loc_50EFA2
+mov     edi, [ebp+0Ch]
+mov     edx, [ecx+14h]
+mov     eax, [ecx+10h]
+sub     edi, edx
+cmp     edi, eax
+jb      short loc_50EF9A
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50EFA8
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+mov     edi, [ebp-1Ch]
+test    edi, edi
+mov     edx, [ecx+0Ch]
+mov     ebx, [edx+eax+4]
+jle     loc_50F519
+test    ebx, ebx
+jle     short loc_50F03F
+test    ecx, ecx
+jz      short loc_50EFE5
+cmp     word ptr [ecx], 1
+jnz     short loc_50EFE5
+mov     edx, [ecx+14h]
+mov     eax, [ecx+10h]
+sub     edi, edx
+cmp     edi, eax
+jb      short loc_50EFDD
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50EFEB
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+mov     edx, [ecx+0Ch]
+mov     [edx+eax+4], ebx
+mov     eax, [esi+60h]
+test    eax, eax
+jz      short loc_50F02B
+cmp     word ptr [eax], 1
+jnz     short loc_50F02B
+mov     edx, [eax+14h]
+mov     ecx, [eax+10h]
+sub     ebx, edx
+cmp     ebx, ecx
+jb      short loc_50F014
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+lea     eax, [ebx+ebx*2]
+shl     eax, 4
+mov     edx, [ecx+0Ch]
+mov     ecx, [ebp-1Ch]
+mov     [edx+eax], ecx
+jmp     loc_50F0B4
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+mov     edx, [ecx+0Ch]
+mov     ecx, [ebp-1Ch]
+mov     [edx+eax], ecx
+jmp     short loc_50F0B4
+test    ecx, ecx
+jz      short loc_50F063
+cmp     word ptr [ecx], 1
+jnz     short loc_50F063
+mov     edx, [ecx+14h]
+mov     eax, [ecx+10h]
+sub     edi, edx
+cmp     edi, eax
+jb      short loc_50F05B
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50F069
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     edx, [esi+60h]
+mov     ecx, [edx+0Ch]
+mov     dword ptr [ecx+eax+4], 0
+mov     eax, [esi+5Ch]
+test    eax, eax
+jz      short loc_50F0A1
+cmp     word ptr [eax], 1
+jnz     short loc_50F0A1
+mov     edi, [ebp-34h]
+mov     edx, [eax+14h]
+mov     ecx, [eax+10h]
+sub     edi, edx
+cmp     edi, ecx
+jb      short loc_50F099
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*8]
+shl     eax, 2
+jmp     short loc_50F0A7
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     edx, [esi+5Ch]
+mov     ecx, [edx+0Ch]
+mov     edx, [ebp-1Ch]
+mov     [ecx+eax+10h], edx
+mov     eax, [esi+5Ch]
+test    eax, eax
+jz      short loc_50F0DE
+cmp     word ptr [eax], 1
+jnz     short loc_50F0DE
+mov     edi, [ebp-34h]
+mov     edx, [eax+14h]
+mov     ecx, [eax+10h]
+sub     edi, edx
+cmp     edi, ecx
+jb      short loc_50F0D6
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*8]
+shl     eax, 2
+jmp     short loc_50F0E4
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+5Ch]
+test    ecx, ecx
+mov     edx, [ecx+0Ch]
+mov     ebx, [edx+eax+0Ch]
+jz      short loc_50F115
+cmp     word ptr [ecx], 1
+jnz     short loc_50F115
+mov     edi, [ebp-34h]
+mov     edx, [ecx+14h]
+mov     eax, [ecx+10h]
+sub     edi, edx
+cmp     edi, eax
+jb      short loc_50F10D
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*8]
+shl     eax, 2
+jmp     short loc_50F11B
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+5Ch]
+mov     edx, [ecx+0Ch]
+mov     ecx, [ebp+0Ch]
+mov     [edx+eax+0Ch], ecx
+mov     eax, [esi+60h]
+test    eax, eax
+jz      short loc_50F154
+cmp     word ptr [eax], 1
+jnz     short loc_50F154
+mov     edx, [eax+14h]
+mov     edi, ebx
+sub     edi, edx
+mov     edx, [eax+10h]
+cmp     edi, edx
+jb      short loc_50F14C
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [ebp+0Ch]
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50F15D
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [ebp+0Ch]
+mov     edx, [esi+60h]
+mov     edx, [edx+0Ch]
+mov     [edx+eax], ecx
+mov     eax, [esi+60h]
+test    eax, eax
+jz      short loc_50F192
+cmp     word ptr [eax], 1
+jnz     short loc_50F192
+mov     edx, [eax+14h]
+mov     edi, ecx
+sub     edi, edx
+mov     edx, [eax+10h]
+cmp     edi, edx
+jb      short loc_50F18A
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [ebp+0Ch]
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50F19B
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [ebp+0Ch]
+mov     edx, [esi+60h]
+mov     edx, [edx+0Ch]
+mov     dword ptr [edx+eax], 0
+mov     eax, [esi+60h]
+test    eax, eax
+jz      short loc_50F1DC
+cmp     word ptr [eax], 1
+jnz     short loc_50F1DC
+sub     ecx, [eax+14h]
+mov     edi, ecx
+mov     ecx, [eax+10h]
+cmp     edi, ecx
+jb      short loc_50F1C7
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+lea     eax, [edi+edi*2]
+shl     eax, 4
+mov     edx, [ecx+0Ch]
+mov     [edx+eax+4], ebx
+jmp     loc_50F519
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+mov     edx, [ecx+0Ch]
+mov     [edx+eax+4], ebx
+jmp     loc_50F519
+test    ecx, ecx
+jz      short loc_50F218
+cmp     word ptr [ecx], 1
+jnz     short loc_50F218
+mov     edi, [ebp+0Ch]
+mov     edx, [ecx+14h]
+mov     eax, [ecx+10h]
+sub     edi, edx
+cmp     edi, eax
+jb      short loc_50F210
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50F21E
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+test    ecx, ecx
+mov     edx, [ecx+0Ch]
+mov     eax, [edx+eax]
+mov     [ebp-18h], eax
+jz      short loc_50F251
+cmp     word ptr [ecx], 1
+jnz     short loc_50F251
+mov     edi, [ebp+0Ch]
+mov     edx, [ecx+14h]
+mov     eax, [ecx+10h]
+sub     edi, edx
+cmp     edi, eax
+jb      short loc_50F249
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50F257
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+mov     edi, [ebp-18h]
+test    edi, edi
+mov     edx, [ecx+0Ch]
+mov     ebx, [edx+eax+4]
+jle     short loc_50F2A8
+test    ecx, ecx
+jz      short loc_50F296
+cmp     word ptr [ecx], 1
+jnz     short loc_50F296
+mov     edx, [ecx+14h]
+mov     eax, [ecx+10h]
+sub     edi, edx
+cmp     edi, eax
+jb      short loc_50F284
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+lea     eax, [edi+edi*2]
+shl     eax, 4
+mov     edx, [ecx+0Ch]
+mov     [edx+eax+4], ebx
+jmp     short loc_50F2E2
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+mov     edx, [ecx+0Ch]
+mov     [edx+eax+4], ebx
+jmp     short loc_50F2E2
+mov     eax, [esi+5Ch]
+test    eax, eax
+jz      short loc_50F2D2
+cmp     word ptr [eax], 1
+jnz     short loc_50F2D2
+mov     edi, [ebp-34h]
+mov     edx, [eax+14h]
+mov     ecx, [eax+10h]
+sub     edi, edx
+cmp     edi, ecx
+jb      short loc_50F2CA
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*8]
+shl     eax, 2
+jmp     short loc_50F2D8
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+5Ch]
+mov     edx, [ecx+0Ch]
+mov     [edx+eax+0Ch], ebx
+mov     eax, [esi+60h]
+test    ebx, ebx
+jle     short loc_50F332
+test    eax, eax
+jz      short loc_50F31E
+cmp     word ptr [eax], 1
+jnz     short loc_50F31E
+mov     edx, [eax+14h]
+mov     ecx, [eax+10h]
+sub     ebx, edx
+mov     edi, ebx
+cmp     edi, ecx
+jb      short loc_50F307
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+lea     eax, [edi+edi*2]
+shl     eax, 4
+mov     edx, [ecx+0Ch]
+mov     ecx, [ebp-18h]
+mov     [edx+eax], ecx
+jmp     loc_50F3AA
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+mov     edx, [ecx+0Ch]
+mov     ecx, [ebp-18h]
+mov     [edx+eax], ecx
+jmp     short loc_50F3AA
+test    eax, eax
+jz      short loc_50F359
+cmp     word ptr [eax], 1
+jnz     short loc_50F359
+mov     edi, [ebp-18h]
+mov     edx, [eax+14h]
+mov     ecx, [eax+10h]
+sub     edi, edx
+cmp     edi, ecx
+jb      short loc_50F351
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50F35F
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     edx, [esi+60h]
+mov     ecx, [edx+0Ch]
+mov     dword ptr [ecx+eax+4], 0
+mov     eax, [esi+5Ch]
+test    eax, eax
+jz      short loc_50F397
+cmp     word ptr [eax], 1
+jnz     short loc_50F397
+mov     edi, [ebp-34h]
+mov     edx, [eax+14h]
+mov     ecx, [eax+10h]
+sub     edi, edx
+cmp     edi, ecx
+jb      short loc_50F38F
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*8]
+shl     eax, 2
+jmp     short loc_50F39D
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     edx, [esi+5Ch]
+mov     ecx, [edx+0Ch]
+mov     edx, [ebp-18h]
+mov     [ecx+eax+10h], edx
+mov     eax, [esi+60h]
+test    eax, eax
+jz      short loc_50F3D4
+cmp     word ptr [eax], 1
+jnz     short loc_50F3D4
+mov     edi, [ebp+10h]
+mov     edx, [eax+14h]
+mov     ecx, [eax+10h]
+sub     edi, edx
+cmp     edi, ecx
+jb      short loc_50F3CC
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50F3DA
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+test    ecx, ecx
+mov     edx, [ecx+0Ch]
+mov     ebx, [edx+eax+4]
+jz      short loc_50F40B
+cmp     word ptr [ecx], 1
+jnz     short loc_50F40B
+mov     edi, [ebp+10h]
+mov     edx, [ecx+14h]
+mov     eax, [ecx+10h]
+sub     edi, edx
+cmp     edi, eax
+jb      short loc_50F403
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50F411
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+mov     edi, [ebp+0Ch]
+mov     edx, [ecx+0Ch]
+mov     [edx+eax+4], edi
+mov     eax, [esi+60h]
+test    eax, eax
+jz      short loc_50F445
+cmp     word ptr [eax], 1
+jnz     short loc_50F445
+mov     edx, [eax+14h]
+mov     ecx, [eax+10h]
+sub     edi, edx
+cmp     edi, ecx
+jb      short loc_50F43D
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50F44B
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     ecx, [esi+60h]
+test    ebx, ebx
+mov     edx, [ecx+0Ch]
+mov     ecx, [ebp+10h]
+mov     [edx+eax], ecx
+jnz     short loc_50F4A7
+mov     eax, [esi+5Ch]
+test    eax, eax
+jz      short loc_50F492
+cmp     word ptr [eax], 1
+jnz     short loc_50F492
+mov     edi, [ebp-34h]
+mov     edx, [eax+14h]
+mov     ecx, [eax+10h]
+sub     edi, edx
+cmp     edi, ecx
+jb      short loc_50F47D
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     edx, [esi+5Ch]
+lea     eax, [edi+edi*8]
+mov     edi, [ebp+0Ch]
+mov     ecx, [edx+0Ch]
+shl     eax, 2
+mov     [ecx+eax+10h], edi
+jmp     short loc_50F4E2
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     edx, [esi+5Ch]
+mov     edi, [ebp+0Ch]
+mov     ecx, [edx+0Ch]
+mov     [ecx+eax+10h], edi
+jmp     short loc_50F4E2
+mov     eax, [esi+60h]
+test    eax, eax
+jz      short loc_50F4D0
+cmp     word ptr [eax], 1
+jnz     short loc_50F4D0
+mov     edx, [eax+14h]
+mov     ecx, [eax+10h]
+mov     edi, ebx
+sub     edi, edx
+cmp     edi, ecx
+jb      short loc_50F4C8
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50F4D6
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     edx, [esi+60h]
+mov     edi, [ebp+0Ch]
+mov     ecx, [edx+0Ch]
+mov     [ecx+eax], edi
+mov     eax, [esi+60h]
+test    eax, eax
+jz      short loc_50F509
+cmp     word ptr [eax], 1
+jnz     short loc_50F509
+mov     edx, [eax+14h]
+mov     ecx, [eax+10h]
+sub     edi, edx
+cmp     edi, ecx
+jb      short loc_50F501
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+lea     eax, [edi+edi*2]
+shl     eax, 4
+jmp     short loc_50F50F
+call    ds:__imp___vbaGenerateBoundsError; MSVBVM60
+mov     edx, [esi+60h]
+mov     ecx, [edx+0Ch]
+mov     [ecx+eax+4], ebx
+push    offset loc_50F52B
+jmp     short loc_50F52A
+lea     ecx, [ebp-30h]
+call    ds:__imp___vbaFreeVar; MSVBVM60
+retn
+retn
+mov     eax, [ebp+8]
+push    eax
+mov     edx, [eax]
+call    dword ptr [edx+8]
+mov     eax, [ebp+14h]
+mov     ecx, [ebp-30h]
+mov     edx, [ebp-2Ch]
+mov     [eax], ecx
+mov     ecx, [ebp-28h]
+mov     [eax+4], edx
+mov     edx, [ebp-24h]
+mov     [eax+8], ecx
+mov     [eax+0Ch], edx
+mov     eax, [ebp-4]
+mov     ecx, [ebp-14h]
+pop     edi
+pop     esi
+mov     large fs:0, ecx
+pop     ebx
+mov     esp, ebp
+pop     ebp
+retn    10h

@@ -1,0 +1,252 @@
+[
+  {
+    "address": "0x404948",
+    "text": "\\",
+    "references": [
+      {
+        "at": "0x405859",
+        "function": "0x405790"
+      },
+      {
+        "at": "0x405880",
+        "function": "0x405790"
+      }
+    ]
+  },
+  {
+    "address": "0x404968",
+    "text": "Files\\COMCTL32.OCX",
+    "references": [
+      {
+        "at": "0x405ded",
+        "function": "0x405d10"
+      }
+    ]
+  },
+  {
+    "address": "0x404994",
+    "text": "Files\\MSWINSCK.OCX",
+    "references": [
+      {
+        "at": "0x405e36",
+        "function": "0x405d10"
+      }
+    ]
+  },
+  {
+    "address": "0x4049c0",
+    "text": "Plugins\\EasyPanel\\RICHTX32.OCX",
+    "references": [
+      {
+        "at": "0x405e76",
+        "function": "0x405d10"
+      }
+    ]
+  },
+  {
+    "address": "0x404a04",
+    "text": "Files\\Config.ini",
+    "references": [
+      {
+        "at": "0x405eb6",
+        "function": "0x405d10"
+      }
+    ]
+  },
+  {
+    "address": "0x404a2c",
+    "text": "regsvr32 /s ",
+    "references": [
+      {
+        "at": "0x405f46",
+        "function": "0x405d10"
+      }
+    ]
+  },
+  {
+    "address": "0x404a4c",
+    "text": "修复完毕！如果依然无法正常运行音速启动，请访问论坛：",
+    "references": [
+      {
+        "at": "0x405fc6",
+        "function": "0x405d10"
+      }
+    ]
+  },
+  {
+    "address": "0x404a88",
+    "text": "\r\n",
+    "references": [
+      {
+        "at": "0x405fcb",
+        "function": "0x405d10"
+      },
+      {
+        "at": "0x405fe0",
+        "function": "0x405d10"
+      },
+      {
+        "at": "0x406596",
+        "function": "0x406220"
+      },
+      {
+        "at": "0x4065a5",
+        "function": "0x406220"
+      },
+      {
+        "at": "0x4065d1",
+        "function": "0x406220"
+      },
+      {
+        "at": "0x4065e0",
+        "function": "0x406220"
+      },
+      {
+        "at": "0x4065fe",
+        "function": "0x406220"
+      },
+      {
+        "at": "0x40660d",
+        "function": "0x406220"
+      },
+      {
+        "at": "0x4067c1",
+        "function": "0x406220"
+      },
+      {
+        "at": "0x4067d0",
+        "function": "0x406220"
+      }
+    ]
+  },
+  {
+    "address": "0x404a94",
+    "text": "http://www.3LSoft.com",
+    "references": [
+      {
+        "at": "0x405fef",
+        "function": "0x405d10"
+      }
+    ]
+  },
+  {
+    "address": "0x404af0",
+    "text": "VStart.exe",
+    "references": [
+      {
+        "at": "0x406380",
+        "function": "0x406220"
+      }
+    ]
+  },
+  {
+    "address": "0x404b0c",
+    "text": "本程序必须放在 音速启动 目录下。",
+    "references": [
+      {
+        "at": "0x40640b",
+        "function": "0x406220"
+      }
+    ]
+  },
+  {
+    "address": "0x404b34",
+    "text": "\\NTdhcp.exe",
+    "references": [
+      {
+        "at": "0x406519",
+        "function": "0x406220"
+      }
+    ]
+  },
+  {
+    "address": "0x404b50",
+    "text": "您的系统可能中了QQ阿拉大盗，因为发现该病毒的常见文件：",
+    "references": [
+      {
+        "at": "0x406591",
+        "function": "0x406220"
+      }
+    ]
+  },
+  {
+    "address": "0x404b9c",
+    "text": "该病毒会偷窃QQ密码，更会莫名其妙关闭音速启动。",
+    "references": [
+      {
+        "at": "0x4065ef",
+        "function": "0x406220"
+      }
+    ]
+  },
+  {
+    "address": "0x404bd4",
+    "text": "如果的确有这现象，请点击 “是”立即进行杀毒。",
+    "references": [
+      {
+        "at": "0x40661c",
+        "function": "0x406220"
+      }
+    ]
+  },
+  {
+    "address": "0x404c08",
+    "text": "注意！",
+    "references": [
+      {
+        "at": "0x40656e",
+        "function": "0x406220"
+      }
+    ]
+  },
+  {
+    "address": "0x40509c",
+    "text": "尝试杀毒失败，请使用杀毒软件全面检查您的电脑并杀毒！",
+    "references": [
+      {
+        "at": "0x406779",
+        "function": "0x406220"
+      }
+    ]
+  },
+  {
+    "address": "0x4050d8",
+    "text": "杀毒成功！",
+    "references": [
+      {
+        "at": "0x4067bc",
+        "function": "0x406220"
+      }
+    ]
+  },
+  {
+    "address": "0x4050e8",
+    "text": "为避免该病毒以其他的名称存在，请使用杀毒软件全面检查您的电脑！",
+    "references": [
+      {
+        "at": "0x4067df",
+        "function": "0x406220"
+      }
+    ]
+  },
+  {
+    "address": "0x405364",
+    "text": "SeShutdownPrivilege",
+    "references": [
+      {
+        "at": "0x406ab5",
+        "function": "0x406a30"
+      }
+    ]
+  },
+  {
+    "address": "0x406bd6",
+    "text": "䗇惔",
+    "references": [
+      {
+        "at": "0x406bcf",
+        "function": "0x406b50"
+      }
+    ]
+  }
+]

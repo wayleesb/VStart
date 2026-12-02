@@ -1,0 +1,51 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head id="Head1">
+    <title>天气信息</title>
+<link href="http://www.3lsoft.com/Weather/Image/res/style.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<!--head-->
+	<form id="form1" runat="server">
+	<div id="head">
+		<h1>城市名：[CITY]</h1>
+	    <span id="top"><a href="#">24小时</a><a href="#">48小时</a><a href="#">72小时</a></span>
+	</div>
+	<!--head end-->
+	<!--main-->	
+	<div id="main">
+		<div class="a">
+	    	<h2>[JRGK]</h2>
+	        <span class="aa">温度:[WD1]</span>
+	        <span class="ab">天气:[TQ1]</asp:Label>
+	        		   <br />风力:[FL1]</span>
+	        <span class="ac"><img src="http://www.cma.gov.cn/tqyb/img/weather/b_50x46/b[IMG11]"> <img src="http://www.cma.gov.cn/tqyb/img/weather/b_50x46/b[IMG12]"></span>
+	    </div>
+	    <div class="a">
+	    	<h2>明天</h2>
+	        <span class="aa">温度:[WD2]</span>
+	        <span class="ab">天气:[TQ2]
+	        		   <br />风力:[FL2]</span>
+	        <span class="ac"><img src="http://www.cma.gov.cn/tqyb/img/weather/b_50x46/b[IMG21]"> <img src="http://www.cma.gov.cn/tqyb/img/weather/b_50x46/b[IMG22]"></span>
+	    </div>
+	    <div class="a">
+	    	<h2>后天</h2>
+	        <span class="aa">温度:[WD3]</span>
+	        <span class="ab">天气:[TQ3]
+	        		   <br />风力:[FL3]</span>
+	        <span class="ac"><img src="http://www.cma.gov.cn/tqyb/img/weather/b_50x46/b[IMG31]"> <img src="http://www.cma.gov.cn/tqyb/img/weather/b_50x46/b[IMG32]"></span>
+	    </div>
+	    <div class="a">
+	    	<h2>[MORE1]</h2>
+	    </div>	    
+	    <div class="a">
+	    	<h2>[MORE2]</h2>
+	    </div>
+	    <div align="right">最后更新:[TIME]</div>
+	</div>
+    </form>
+<!--main end-->
+</body>
+</html>

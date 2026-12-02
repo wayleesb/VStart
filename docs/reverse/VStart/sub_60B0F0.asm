@@ -1,0 +1,85 @@
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+push    offset __vbaExceptHandler
+mov     eax, large fs:0
+push    eax
+mov     large fs:0, esp
+sub     esp, 30h
+push    ebx
+push    esi
+push    edi
+mov     [ebp-0Ch], esp
+mov     dword ptr [ebp-8], offset dword_40DF18
+mov     esi, [ebp+8]
+mov     eax, esi
+and     eax, 1
+mov     [ebp-4], eax
+and     esi, 0FFFFFFFEh
+push    esi
+mov     [ebp+8], esi
+mov     ecx, [esi]
+call    dword ptr [ecx+4]
+xor     edi, edi
+mov     edx, offset off_44FD40
+lea     ecx, [ebp-18h]
+mov     [ebp-18h], edi
+mov     [ebp-1Ch], edi
+mov     [ebp-2Ch], edi
+call    ds:__imp___vbaStrCopy; MSVBVM60
+lea     edx, [ebp-18h]
+push    edx
+call    sub_516390
+sub     esp, 10h
+mov     ecx, 9
+mov     edx, esp
+mov     [ebp-2Ch], ecx
+mov     [ebp-24h], eax
+push    1
+mov     [edx], ecx
+mov     ecx, [ebp-28h]
+push    60030020h
+push    esi
+mov     [edx+4], ecx
+mov     ecx, [esi]
+mov     [edx+8], eax
+mov     eax, [ebp-20h]
+mov     [edx+0Ch], eax
+call    dword ptr [ecx+304h]
+lea     edx, [ebp-1Ch]
+push    eax
+push    edx
+call    ds:__imp___vbaObjSet; MSVBVM60
+push    eax
+call    ds:__imp___vbaLateIdCall; MSVBVM60
+add     esp, 1Ch
+lea     ecx, [ebp-18h]
+call    ds:__imp___vbaFreeStr; MSVBVM60
+lea     ecx, [ebp-1Ch]
+call    ds:__imp___vbaFreeObj; MSVBVM60
+lea     ecx, [ebp-2Ch]
+call    ds:__imp___vbaFreeVar; MSVBVM60
+mov     [ebp-4], edi
+push    offset loc_60B1DA
+jmp     short loc_60B1D9
+lea     ecx, [ebp-18h]
+call    ds:__imp___vbaFreeStr; MSVBVM60
+lea     ecx, [ebp-1Ch]
+call    ds:__imp___vbaFreeObj; MSVBVM60
+lea     ecx, [ebp-2Ch]
+call    ds:__imp___vbaFreeVar; MSVBVM60
+retn
+retn
+mov     eax, [ebp+8]
+push    eax
+mov     ecx, [eax]
+call    dword ptr [ecx+8]
+mov     eax, [ebp-4]
+mov     ecx, [ebp-14h]
+pop     edi
+pop     esi
+mov     large fs:0, ecx
+pop     ebx
+mov     esp, ebp
+pop     ebp
+retn    4

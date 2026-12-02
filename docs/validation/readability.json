@@ -1,0 +1,31 @@
+{
+  "original_application_methods": 44,
+  "current_application_methods": 51,
+  "method_token_comparisons_passed": 51,
+  "ui_string_literals_preserved": 514,
+  "ui_cpp_lines_before": 1982,
+  "ui_cpp_lines_after": 538,
+  "runtime_behavior_proven_by_token_check": false,
+  "date": "2026-12-03",
+  "configuration": "Release/Win32",
+  "core_checks": 42,
+  "native_checks": 3,
+  "manual_checks": [
+    "english_search",
+    "chinese_search",
+    "clear_search",
+    "category_switch",
+    "bar_switch",
+    "keyboard_home",
+    "property_edit_save_reopen",
+    "property_cancel",
+    "main_menu_order_colors",
+    "about_open_close",
+    "main_panel_active_inactive_edges"
+  ],
+  "full_original_dynamic_comparison": false,
+  "mutable_data_files_preserved": {
+    "publish": 17,
+    "dist/VStart": 17
+  }
+}

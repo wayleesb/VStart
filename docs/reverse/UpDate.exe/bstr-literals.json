@@ -1,0 +1,306 @@
+[
+  {
+    "address": "0x402ad0",
+    "text": "桓汥䕬數畣整A",
+    "references": [
+      {
+        "at": "0x402ae4",
+        "function": null
+      }
+    ]
+  },
+  {
+    "address": "0x402b28",
+    "text": "汓敥p",
+    "references": [
+      {
+        "at": "0x402b34",
+        "function": null
+      }
+    ]
+  },
+  {
+    "address": "0x402c08",
+    "text": "\\",
+    "references": [
+      {
+        "at": "0x4037d6",
+        "function": "0x403710"
+      },
+      {
+        "at": "0x4038dc",
+        "function": "0x403710"
+      }
+    ]
+  },
+  {
+    "address": "0x402c20",
+    "text": "更新中...",
+    "references": [
+      {
+        "at": "0x403c0f",
+        "function": "0x403b80"
+      }
+    ]
+  },
+  {
+    "address": "0x402c34",
+    "text": "Close",
+    "references": [
+      {
+        "at": "0x403c5c",
+        "function": "0x403b80"
+      }
+    ]
+  },
+  {
+    "address": "0x402c44",
+    "text": "ex",
+    "references": [
+      {
+        "at": "0x403ca4",
+        "function": "0x403b80"
+      }
+    ]
+  },
+  {
+    "address": "0x402c50",
+    "text": "下载升级文件过程中发生错误！",
+    "references": [
+      {
+        "at": "0x403ec1",
+        "function": "0x403e10"
+      }
+    ]
+  },
+  {
+    "address": "0x402c74",
+    "text": " %",
+    "references": [
+      {
+        "at": "0x4040b2",
+        "function": "0x403fc0"
+      }
+    ]
+  },
+  {
+    "address": "0x402c80",
+    "text": "VS5",
+    "references": [
+      {
+        "at": "0x4042c7",
+        "function": "0x404180"
+      }
+    ]
+  },
+  {
+    "address": "0x402c8c",
+    "text": "当前版本已经是最新的。",
+    "references": [
+      {
+        "at": "0x404388",
+        "function": "0x404180"
+      }
+    ]
+  },
+  {
+    "address": "0x402cc8",
+    "text": "发现最新版本： ",
+    "references": [
+      {
+        "at": "0x4044b4",
+        "function": "0x404180"
+      }
+    ]
+  },
+  {
+    "address": "0x402ce0",
+    "text": "当前版本太旧，无法完成自动升级。",
+    "references": [
+      {
+        "at": "0x404598",
+        "function": "0x404180"
+      }
+    ]
+  },
+  {
+    "address": "0x402d08",
+    "text": "\r\n",
+    "references": [
+      {
+        "at": "0x40459d",
+        "function": "0x404180"
+      },
+      {
+        "at": "0x4045b2",
+        "function": "0x404180"
+      }
+    ]
+  },
+  {
+    "address": "0x402d14",
+    "text": "现在登陆官方网站下载最新版本，继续吗？",
+    "references": [
+      {
+        "at": "0x4045c1",
+        "function": "0x404180"
+      }
+    ]
+  },
+  {
+    "address": "0x402d40",
+    "text": "open",
+    "references": [
+      {
+        "at": "0x404678",
+        "function": "0x404180"
+      }
+    ]
+  },
+  {
+    "address": "0x402d50",
+    "text": "http://www.3lsoft.com",
+    "references": [
+      {
+        "at": "0x40466c",
+        "function": "0x404180"
+      }
+    ]
+  },
+  {
+    "address": "0x402d88",
+    "text": "没有找到可用更新。",
+    "references": [
+      {
+        "at": "0x404857",
+        "function": "0x404180"
+      }
+    ]
+  },
+  {
+    "address": "0x402da0",
+    "text": "检查升级过程中发生错误！",
+    "references": [
+      {
+        "at": "0x404943",
+        "function": "0x404180"
+      },
+      {
+        "at": "0x404b21",
+        "function": "0x404a70"
+      }
+    ]
+  },
+  {
+    "address": "0x402dc0",
+    "text": "YY",
+    "references": [
+      {
+        "at": "0x404d5f",
+        "function": "0x404c20"
+      }
+    ]
+  },
+  {
+    "address": "0x402dcc",
+    "text": "YN",
+    "references": [
+      {
+        "at": "0x404e34",
+        "function": "0x404c20"
+      }
+    ]
+  },
+  {
+    "address": "0x402de8",
+    "text": "http://products.3lsoft.com/VStart/UpDate/",
+    "references": [
+      {
+        "at": "0x4051da",
+        "function": "0x404c20"
+      },
+      {
+        "at": "0x40526e",
+        "function": "0x404c20"
+      }
+    ]
+  },
+  {
+    "address": "0x402e40",
+    "text": ".txt",
+    "references": [
+      {
+        "at": "0x405201",
+        "function": "0x404c20"
+      }
+    ]
+  },
+  {
+    "address": "0x402e50",
+    "text": "UpDateCheck.txt",
+    "references": [
+      {
+        "at": "0x405242",
+        "function": "0x404c20"
+      }
+    ]
+  },
+  {
+    "address": "0x402e74",
+    "text": ".vst",
+    "references": [
+      {
+        "at": "0x40528f",
+        "function": "0x404c20"
+      }
+    ]
+  },
+  {
+    "address": "0x402e84",
+    "text": "UpDateFile.exe",
+    "references": [
+      {
+        "at": "0x4052d0",
+        "function": "0x404c20"
+      }
+    ]
+  },
+  {
+    "address": "0x402ea8",
+    "text": "音速启动|FormDDE",
+    "references": [
+      {
+        "at": "0x40560d",
+        "function": "0x405510"
+      }
+    ]
+  },
+  {
+    "address": "0x402ec8",
+    "text": "vsEnFolder|vsEnFolderDDE",
+    "references": [
+      {
+        "at": "0x405a3d",
+        "function": "0x405940"
+      }
+    ]
+  },
+  {
+    "address": "0x40331c",
+    "text": "㗤@",
+    "references": [
+      {
+        "at": "0x4034d4",
+        "function": null
+      },
+      {
+        "at": "0x403510",
+        "function": null
+      },
+      {
+        "at": "0x403514",
+        "function": null
+      }
+    ]
+  }
+]
