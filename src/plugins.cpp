@@ -1,6 +1,7 @@
 #include "clock_settings.h"
 #include "ui.h"
 #include "weather.h"
+#include "weather_provider.h"
 #include <algorithm>
 #include <commctrl.h>
 #include <memory>
@@ -133,33 +134,19 @@ struct PluginWindow {
     if (value.empty())
       value = L"上海";
     EnableWindow(GetDlgItem(window, 12), FALSE);
-    auto url =
-        L"http://www.webxml.com.cn/WebServices/WeatherWS.asmx/getWeather?theUserID=&theCityCode=";
-    std::wstring city_encoded;
-    for (unsigned char c : narrow(value, CP_UTF8)) {
-      if (c < 128 && isalnum(c))
-        city_encoded.push_back(c);
-      else {
-        wchar_t b[4];
-        swprintf_s(b, L"%%%02X", c);
-        city_encoded += b;
-      }
-    }
-    std::wstring address = url + city_encoded;
     HWND target = window;
     auto templates = root / L"Plugins/MyWeather/Templates";
-    worker = std::jthread([target, address, templates, value]() {
+    Ini main_config(root / L"Files/Config.ini");
+    auto province = value == main_config.get(L"XList", L"CityName")
+                        ? main_config.get(L"XList", L"ShengName") : L"";
+    worker = std::jthread([target, templates, value, province]() {
       auto result = std::make_unique<WeatherPage>();
       try {
-        auto xml = get_http(address);
+        auto [data, xml] = fetch_weather(value, province, weather_date());
         *result = weather_page(templates, value, xml);
-      } catch (...) {
-        try {
-          *result = weather_page(templates, value, L"");
-        } catch (...) {
-          // Missing resources are reported on the UI thread without crossing the thread boundary.
-          result->html.clear();
-        }
+      } catch (const std::exception&) {
+        // Missing resources are reported on the UI thread.
+        result->html.clear();
       }
       if (IsWindow(target) &&
           PostMessageW(target, WeatherDone, 0, reinterpret_cast<LPARAM>(result.get())))
@@ -216,11 +203,17 @@ struct PluginWindow {
         show_weather(weather_page(root / L"Plugins/MyWeather/Templates", L"", L"", true));
         auto cached = load_weather_cache(Ini(root / L"Files/Config.ini"), weather_date());
         auto last = root / L"Plugins/MyWeather/LastWeather.htm";
-        if (cached.state == WeatherState::Ready && cached.city == control_text(city) &&
-            fs::exists(last))
-          show_weather(weather_page(root / L"Plugins/MyWeather/Templates", cached.city,
-                                    widen(read_bytes(last))));
-        else
+        bool cache_ready = false;
+        if (cached.state == WeatherState::Ready && cached.source == L"Open-Meteo" &&
+            cached.city == control_text(city) && fs::exists(last)) {
+          auto xml = widen(read_bytes(last));
+          auto data = parse_weather(xml, cached.city, weather_date());
+          cache_ready = data.state == WeatherState::Ready && data.source == cached.source &&
+                        data.province == cached.province;
+          if (cache_ready)
+            show_weather(weather_page(root / L"Plugins/MyWeather/Templates", cached.city, xml));
+        }
+        if (!cache_ready)
           PostMessageW(window, WM_COMMAND, 12, 0);
       } else if (name == L"Calendar" || name == L"万年历") {
         calendar =

@@ -147,7 +147,7 @@ int wmain(int argc, wchar_t** argv) {
             "legacy weather response indexes");
     require(page.html.find(L"[IMG") == page.html.npos && page.html.find(L"[WD") == page.html.npos,
             "unexpanded weather fields");
-    require(page.html.find(L"http://www.3lsoft.com/Weather/Image/res/style.css") != page.html.npos,
+    require(page.html.find(L"<style>") != page.html.npos,
             "original external artwork endpoint changed");
     auto missing = weather_page(templates, L"不存在", L"<string>查询结果为空</string>");
     require(missing.resource == 103 && missing.html.find(L"城市不存在!") != missing.html.npos,

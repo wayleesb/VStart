@@ -61,6 +61,10 @@ WeatherData load_weather_cache(const Ini& config, const std::wstring& date) {
   // 0x602A02-0x602B2F requires both today's date and the selected city.
   if (config.get(L"Weather", L"Date") != date || config.get(L"Weather", L"City") != result.city)
     return result;
+  result.source = config.get(L"Weather", L"Source");
+  result.province = config.get(L"Weather", L"Province");
+  if (!result.source.empty() && result.province != config.get(L"XList", L"ShengName"))
+    return result;
   result.state = WeatherState::Ready;
   result.date = date;
   result.weather = config.get(L"Weather", L"Weather");
@@ -103,6 +107,10 @@ WeatherData parse_weather(const std::wstring& xml, const std::wstring& city,
   if (fields.size() < 22 || fields[0].find(L"免费") != fields[0].npos ||
       fields[0].find(L"限制") != fields[0].npos)
     return result;
+  bool modern = xml.find(L"<provider>Open-Meteo</provider>") != xml.npos;
+  if (modern && (fields[1] != city || !fields[3].starts_with(date + L"T") ||
+                 !fields[7].starts_with(date + L" ")))
+    return result;
   result.state = WeatherState::Ready;
   result.date = date;
   auto description = [](const std::wstring& text) {
@@ -120,6 +128,12 @@ WeatherData parse_weather(const std::wstring& xml, const std::wstring& city,
   result.tomorrow_temperature = fields[13];
   result.after = description(fields[17]);
   result.after_temperature = fields[18];
+  if (modern) {
+    result.source = L"Open-Meteo";
+    result.province = fields[0];
+    result.weather = fields[5];
+    result.icon = fields[6].substr(0, fields[6].size() - 4) + L".png";
+  }
   return result;
 }
 void save_weather_cache(Ini& config, const WeatherData& data) {
@@ -128,6 +142,8 @@ void save_weather_cache(Ini& config, const WeatherData& data) {
   const std::pair<const wchar_t*, const std::wstring*> values[] = {
       {L"Date", &data.date},
       {L"City", &data.city},
+      {L"Province", &data.province},
+      {L"Source", &data.source},
       {L"Weather", &data.weather},
       {L"WeatherIcon", &data.icon},
       {L"WenDu", &data.temperature},
@@ -188,8 +204,19 @@ WeatherPage weather_page(const fs::path& templates, const std::wstring& city,
       page.resource = 101;
   }
   page.html = widen(read_bytes(templates / (std::to_wstring(page.resource) + L".html")), CP_UTF8);
+  // The original remote stylesheet is no longer available. Keep the extracted layout
+  // self-contained so the plugin works without obsolete 3LSoft/CMA resource servers.
+  replace(
+      page.html,
+      L"<link href=\"http://www.3lsoft.com/Weather/Image/res/style.css\" rel=\"stylesheet\" "
+      L"type=\"text/css\" />",
+      LR"(<style>body{font:12px SimSun,sans-serif;margin:10px;background:white;color:black}h1{font-size:20px;margin:4px 0 12px}h2{font-size:14px;font-weight:normal;margin:8px 0}.a{border-bottom:1px solid #ddd;padding:6px 0;overflow:hidden}.aa{display:inline-block;margin-right:16px}.ac{display:block;margin:5px 0}.ac img{width:32px;height:32px}#top a{margin-right:10px}a{color:#00f}.source{font-size:11px;color:#666;margin-top:8px}</style>)");
   if (page.resource != 101) {
-    replace(page.html, L"[CITY]", city);
+    auto safe_city = city;
+    replace(safe_city, L"&", L"&amp;");
+    replace(safe_city, L"<", L"&lt;");
+    replace(safe_city, L">", L"&gt;");
+    replace(page.html, L"[CITY]", safe_city);
     return page;
   }
   // MyWeather native response handler 0x40D9C0 uses a Split array with XML at index 0.
@@ -199,14 +226,44 @@ WeatherPage weather_page(const fs::path& templates, const std::wstring& city,
       {L"[IMG11]", 11}, {L"[IMG12]", 12}, {L"[WD2]", 14},   {L"[TQ2]", 13},
       {L"[FL2]", 15},   {L"[IMG21]", 16}, {L"[IMG22]", 17}, {L"[WD3]", 19},
       {L"[TQ3]", 18},   {L"[FL3]", 20},   {L"[IMG31]", 21}, {L"[IMG32]", 22}};
+  bool modern = xml.find(L"<provider>Open-Meteo</provider>") != xml.npos;
+  if (modern)
+    for (int index : {7, 12, 17})
+      if (fields[index].size() > 11)
+        fields[index].erase(0, 11);
   for (auto [token, index] : mapping)
     replace(page.html, token, fields[index - 1]);
-  replace(page.html, L"[CITY]", fields[0] + L" " + fields[1]);
+  replace(page.html, L"[CITY]",
+          modern && fields[0] == fields[1] ? fields[1] : fields[0] + L" " + fields[1]);
   auto current = fields[4];
+  replace(current, L"天气实况：", L"");
   replace(current, L"天气实况", L"");
   replace(page.html, L"[JRGK]", current);
   replace(page.html, L"[MORE1]", fields[22] + L" " + fields[23] + L" " + fields[24]);
   replace(page.html, L"[MORE2]", fields[27] + L" " + fields[28] + L" " + fields[29]);
+  for (int icon = 0; icon <= 31; ++icon)
+    replace(page.html,
+            L"http://www.cma.gov.cn/tqyb/img/weather/b_50x46/b" + std::to_wstring(icon) + L".gif",
+            L"../../Icons/wIcon/" + std::to_wstring(icon) + L".png");
+  size_t anchor = 0, section = 0;
+  for (int day = 0; day < 3; ++day) {
+    auto href = L"href=\"#day" + std::to_wstring(day) + L"\"";
+    auto found = page.html.find(L"href=\"#\"", anchor);
+    if (found != page.html.npos) {
+      page.html.replace(found, 8, href);
+      anchor = found + href.size();
+    }
+    found = page.html.find(L"<div class=\"a\">", section);
+    if (found != page.html.npos) {
+      auto tag = L"<div class=\"a\" id=\"day" + std::to_wstring(day) + L"\">";
+      page.html.replace(found, 15, tag);
+      section = found + tag.size();
+    }
+  }
+  if (xml.find(L"<provider>Open-Meteo</provider>") != xml.npos)
+    replace(
+        page.html, L"</body>",
+        LR"(<div class="source">天气数据：<a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>地点数据：<a href="https://www.geonames.org/">GeoNames</a>。天气代码已转为中文。</div></body>)");
   return page;
 }
 } // namespace vs

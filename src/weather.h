@@ -19,6 +19,7 @@ struct WeatherData {
   WeatherState state = WeatherState::Unread;
   std::wstring city, date, weather, icon = L"nothing.png", temperature, wind;
   std::wstring tomorrow, tomorrow_temperature, after, after_temperature;
+  std::wstring province, source;
   bool operator==(const WeatherData&) const = default;
 };
 std::wstring weather_date();

@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <commctrl.h>
 #include <windowsx.h>
+#include <shellapi.h>
 namespace vs {
 namespace {
 HFONT weather_font(bool bold = false, int size = 12) {
@@ -250,6 +251,8 @@ struct WeatherCard::Impl {
                     : i == 1 ? L"设置"
                              : L"更多",
                     12 + i * 32, 136, 24, accent);
+      if (ready && self->data.source == L"Open-Meteo")
+        self->label(dc, L"Open-Meteo", 112, 136, 76, RGB(0, 0, 255));
       RestoreDC(dc, saved);
       EndPaint(h, &paint);
       return 0;
@@ -259,11 +262,17 @@ struct WeatherCard::Impl {
       GetCursorPos(&p);
       ScreenToClient(h, &p);
       SetCursor(LoadCursorW(
-          nullptr, p.y >= 136 && p.y < 150 && p.x >= 12 && p.x < 100 ? IDC_HAND : IDC_ARROW));
+          nullptr, p.y >= 136 && p.y < 150 &&
+                       ((p.x >= 12 && p.x < 100) || (p.x >= 112 && self->data.source == L"Open-Meteo"))
+                       ? IDC_HAND : IDC_ARROW));
       return TRUE;
     }
     if (m == WM_LBUTTONUP) {
       int x = GET_X_LPARAM(l), y = GET_Y_LPARAM(l);
+      if (y >= 136 && y < 150 && x >= 112 && self->data.source == L"Open-Meteo") {
+        ShellExecuteW(h, L"open", L"https://open-meteo.com/", nullptr, nullptr, SW_SHOWNORMAL);
+        return 0;
+      }
       if (y >= 136 && y < 150 && x >= 12 && x < 100 && (x - 12) % 32 < 24) {
         int action = (x - 12) / 32;
         ShowWindow(h, SW_HIDE);

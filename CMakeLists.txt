@@ -15,6 +15,7 @@ add_library(vstart_core STATIC
   src/system.cpp
   src/icon_store.cpp
   src/weather.cpp
+  src/weather_provider.cpp
   src/update.cpp
   src/dde.cpp
   src/folder.cpp
@@ -26,6 +27,7 @@ add_library(vstart_core STATIC
   src/tasks.cpp
 )
 target_include_directories(vstart_core PUBLIC src)
+target_include_directories(vstart_core SYSTEM PRIVATE third_party)
 target_link_libraries(vstart_core PUBLIC
   gdiplus msimg32 shell32 shlwapi ole32 oleaut32 uuid comctl32 comdlg32
   winmm powrprof wininet advapi32 ws2_32 uxtheme imm32
@@ -89,6 +91,9 @@ add_test(NAME advanced_settings_compatibility COMMAND vstart_settings_tests)
 add_executable(vstart_search_tests tests/search_tests.cpp)
 target_link_libraries(vstart_search_tests PRIVATE vstart_core)
 add_test(NAME quick_search_compatibility COMMAND vstart_search_tests)
+add_executable(vstart_weather_tests tests/weather_tests.cpp)
+target_link_libraries(vstart_weather_tests PRIVATE vstart_core)
+add_test(NAME weather_provider_contract COMMAND vstart_weather_tests "${CMAKE_SOURCE_DIR}/assets")
 set_target_properties(VStart PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 add_executable(webappone WIN32 src/webapp_main.cpp src/app.rc)
 target_link_libraries(webappone PRIVATE vstart_core)

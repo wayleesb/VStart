@@ -1,6 +1,7 @@
 #include "ui.h"
 #include "ui_helpers.h"
 #include "ui_ids.h"
+#include "weather_provider.h"
 #include <chrono>
 #include <future>
 
@@ -41,17 +42,14 @@ void Application::refresh_weather(bool force) {
     return;
   }
   weather_ = load_weather_cache(model.config, weather_date());
-  if (weather_.state != WeatherState::NoCity && (force || weather_.state != WeatherState::Ready)) {
+  if (weather_.state != WeatherState::NoCity &&
+      (force || weather_.state != WeatherState::Ready || weather_.source != L"Open-Meteo")) {
     weather_.state = WeatherState::Loading;
     if (!weather_request_.valid()) {
       auto city = weather_.city, date = weather_date();
-      weather_request_ = std::async(std::launch::async, [city, date] {
-        std::wstring xml;
-        try {
-          xml = get_http(weather_address(city));
-        } catch (...) {
-        }
-        return std::make_pair(parse_weather(xml, city, date), std::move(xml));
+      auto province = model.config.get(L"XList", L"ShengName");
+      weather_request_ = std::async(std::launch::async, [city, province, date] {
+        return fetch_weather(city, province, date);
       });
     }
   }
@@ -69,6 +67,7 @@ void Application::receive_weather() {
   if (!model.config.flag(L"XList", L"ShowWeather"))
     return;
   if (data.city != model.config.get(L"XList", L"CityName") ||
+      data.province != model.config.get(L"XList", L"ShengName") ||
       (data.date != weather_date() && data.state == WeatherState::Ready)) {
     refresh_weather(true);
     return;
