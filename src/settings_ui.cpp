@@ -321,13 +321,6 @@ public:
       colors[i] = draft.values.integer(L"Config", ColorKeys[i], defaults[i]);
     SetScrollPos(get(L"hsAlpha"), SB_CTL, draft.alpha(), TRUE);
     alpha_label();
-    bool clock = fs::is_regular_file(model.root / L"Plugins/MiniClock/MiniClock.exe");
-    ShowWindow(get(L"Ch", 26), clock ? SW_SHOW : SW_HIDE);
-    ShowWindow(get(L"cmdDown"), clock ? SW_HIDE : SW_SHOW);
-    ShowWindow(get(L"cmdMiniClock"), clock ? SW_HIDE : SW_SHOW);
-    SetWindowPos(get(L"lbDown"), nullptr, 16, 348, 177, 12, SWP_NOZORDER | SWP_NOACTIVATE);
-    SetWindowTextW(get(L"lbDown"),
-                   clock ? L"您已经安装雪狐迷你钟插件" : L"您还没有下载雪狐迷你钟插件：");
     loading = false;
     dependencies();
     InvalidateRect(window, nullptr, TRUE);
@@ -534,23 +527,17 @@ public:
       password(L"LockPW", false);
     else if (name == L"cmdAddToDeskTop" || name == L"cmdAddStartMenu")
       shortcut(name == L"cmdAddToDeskTop");
-    else if (name == L"cmdMiniClock")
-      ShellExecuteW(window, L"open", L"http://products.3lsoft.com/xuehu.asp", nullptr, nullptr,
-                    SW_SHOWNORMAL);
     else if (name == L"cmdShowFormat")
       time_menu();
     else if (name == L"cmdFont")
       font_dialog();
     else if (name == L"cmdItem")
       spacing_dialog();
-    else if (name == L"cmdDown")
-      download_clock();
     else if (name == L"cmdClsVIcon")
       clear_cache();
   }
   void font_dialog();
   void spacing_dialog();
-  void download_clock();
   void clear_cache();
   void time_menu() {
     HMENU menu = CreatePopupMenu();
@@ -1094,11 +1081,6 @@ void SettingsWindow::font_dialog() {
 }
 void SettingsWindow::spacing_dialog() {
   SettingsAuxiliary(*this, false).run();
-}
-void SettingsWindow::download_clock() {
-  // Keep the original endpoint; do not run an unverified legacy installer.
-  ShellExecuteW(window, L"open", L"http://products.3lsoft.com/xuehu.asp", nullptr, nullptr,
-                SW_SHOWNORMAL);
 }
 void SettingsWindow::clear_cache() {
   if (MessageBoxW(window, L"确定清空图标缓存吗？", L"清空缓存", MB_OKCANCEL | MB_ICONINFORMATION) ==
