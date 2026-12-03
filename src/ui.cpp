@@ -163,6 +163,7 @@ void Application::initialize_window() {
                             window, reinterpret_cast<HMENU>(1), GetModuleHandleW(nullptr), nullptr);
   SendMessageW(search_, WM_SETFONT, reinterpret_cast<WPARAM>(font_), TRUE);
   SendMessageW(search_, EM_SETCUEBANNER, FALSE, reinterpret_cast<LPARAM>(L""));
+  SetWindowSubclass(search_, search_procedure, 1, reinterpret_cast<DWORD_PTR>(this));
   DragAcceptFiles(window, TRUE);
   tray_.cbSize = sizeof(tray_);
   tray_.hWnd = window;
@@ -410,13 +411,15 @@ LRESULT Application::handle(UINT message, WPARAM wparam, LPARAM lparam) {
     return reinterpret_cast<LRESULT>(brush);
   }
   case WM_COMMAND:
-    if (LOWORD(wparam) == 1 && HIWORD(wparam) == EN_CHANGE) {
-      query_ = window_text(search_);
-      scroll_ = 0;
-      sync_browser();
-      InvalidateRect(window, nullptr, FALSE);
-    } else
+    // The original quick box acts on Enter; typing does not filter the main list.
+    if (reinterpret_cast<HWND>(lparam) != search_)
       command(LOWORD(wparam));
+    return 0;
+  case app_message::SubmitSearch:
+    submit_search();
+    return 0;
+  case app_message::OpenSearch:
+    search_dialog();
     return 0;
   case WM_CONTEXTMENU:
     context({GET_X_LPARAM(lparam), GET_Y_LPARAM(lparam)});

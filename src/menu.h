@@ -44,6 +44,8 @@ std::vector<MenuEntry> original_main_menu(const MainMenuState& state);
 constexpr UINT SkinSelectFirst = 2000, SkinTransparency = 2100, SkinManager = 2101;
 std::vector<MenuEntry> original_skin_menu(std::span<const std::wstring> names,
                                           const std::wstring& current);
+constexpr UINT SearchSelectFirst = 2200;
+std::vector<MenuEntry> original_search_menu(int current);
 SIZE menu_panel_size(HDC dc, HFONT font, std::span<const MenuEntry> entries);
 void paint_menu_panel(HDC dc, SIZE size, const Skin& skin, HFONT font,
                       std::span<const MenuEntry> entries, int selected = -1);

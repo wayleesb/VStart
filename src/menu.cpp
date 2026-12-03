@@ -80,6 +80,21 @@ std::vector<MenuEntry> original_skin_menu(std::span<const std::wstring> names,
   entries.push_back(std::move(manager));
   return entries;
 }
+std::vector<MenuEntry> original_search_menu(int current) {
+  // frmList.picSearchButton_Click 0x609720, using the same FrmMenu renderer
+  // as the main menu. The leading '&' on the second raw caption is a divider.
+  const wchar_t* captions[] = {L"运行(&R)", L"搜索(&S)", L"百度(&B)", L"Google(&G)"};
+  std::vector<MenuEntry> entries;
+  for (int i = 0; i < 4; ++i) {
+    MenuEntry entry{SearchSelectFirst + static_cast<UINT>(i), captions[i]};
+    entry.checked = i == current;
+    entry.separator_after = i == 1;
+    if (!entry.checked && i >= 2)
+      entry.resource_icon = i == 2 ? 13 : 12;
+    entries.push_back(std::move(entry));
+  }
+  return entries;
+}
 SIZE menu_panel_size(HDC dc, HFONT font, std::span<const MenuEntry> entries) {
   auto previous = SelectObject(dc, font);
   int width = 54;

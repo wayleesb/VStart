@@ -98,6 +98,8 @@ private:
   void on_timer(UINT_PTR timer);
   LRESULT handle(UINT message, WPARAM wparam, LPARAM lparam);
   static LRESULT CALLBACK procedure(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
+  static LRESULT CALLBACK search_procedure(HWND window, UINT message, WPARAM wparam, LPARAM lparam,
+                                           UINT_PTR id, DWORD_PTR data);
 
   // Drawing and hit testing (ui_paint.cpp).
   void paint(HDC dc);
@@ -135,6 +137,9 @@ private:
   void hotkeys();
   void skin_dialog();
   void skin_menu();
+  void search_menu();
+  void submit_search();
+  void search_dialog(const std::wstring& query = L"", bool all = false);
   void transparency_dialog();
   void backup(bool restore, HWND dialog_owner = nullptr);
   void task_manager();

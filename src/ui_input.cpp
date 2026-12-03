@@ -1,7 +1,7 @@
+#include "category_ui.h"
 #include "ui.h"
 #include "ui_helpers.h"
 #include "ui_ids.h"
-#include "category_ui.h"
 #include <algorithm>
 #include <windowsx.h>
 
@@ -129,9 +129,12 @@ void Application::click(int index, bool double_click) {
       hide();
     else
       command(CExit);
-  } else if (target.kind == Find)
-    SetFocus(search_);
-  else if (target.kind == ChooseSkin)
+  } else if (target.kind == Find) {
+    if (target.index == 1)
+      search_menu();
+    else
+      command(CFind);
+  } else if (target.kind == ChooseSkin)
     skin_menu();
   else if (target.kind == Recent) {
     if (model.config.flag(L"XList", L"ShowWeather"))

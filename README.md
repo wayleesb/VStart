@@ -41,6 +41,7 @@ cd H:\VStart
 | `src/category_catalog.cpp`、`src/category_ui.cpp` | 类别文件、排序、口令和独立类别管理器 |
 | `src/hotkey_catalog.cpp`、`src/hotkey_ui.cpp` | 热键分类、备注、单项启用状态和管理/编辑窗口 |
 | `src/settings_catalog.cpp`、`src/settings_ui.cpp` | 高级设置草稿、六页设置及字体/间距子窗口 |
+| `src/search.cpp`、`src/search_ui.cpp`、`src/ui_search.cpp` | 放大镜四模式菜单、回车分发和本地快捷方式搜索 |
 | `src/ui_weather.cpp` | 最近使用按钮、天气请求、缓存和浮窗联动 |
 | `src/ui_effects.cpp` | 贴边隐藏/展开、窗口显示和最小化 |
 | `src/editor.h/.cpp` | 公共字段编辑窗口，供主程序及插件使用 |
@@ -67,6 +68,7 @@ cd H:\VStart
 - 独立类别管理器：新建、删除、改名、加解密、排序及图标管理，兼容原版类别口令首行；移除主面板额外绘制的“类别”文字，按皮肤原始图标尺寸恢复底部间距。见 [类别管理](docs/reverse/category-manager.md)。
 - 热键管理器和编辑窗口：分类筛选、组合键捕获、备注、单项启用/禁用及原版特殊命令。部分辅助创建窗口仍待还原，见 [热键管理](docs/reverse/hotkey-manager.md)。
 - 高级设置：按原版窗体流还原六页布局、56 个复选项及字体/间距子窗口，接入保存、取消、重置和透明度即时保存。旧选项运行效果与逐像素对照的限制见 [高级设置](docs/reverse/advanced-settings.md)。
+- 顶部放大镜左键恢复运行、搜索、百度、Google 四项菜单，保存当前模式并接通回车行为。原版事件及搜索窗口验证边界见 [快速搜索](docs/reverse/quick-search.md)。
 - Windows WebBrowser COM 网页栏容器，以及随附插件的独立构建目标。
 - 原天气 HTML 页面与字段映射、原液晶时钟位图绘制；插件的完整差异仍见实施状态。
 - `UpDate.exe`、`vsRepair.exe`、`vsEnFolder.exe` 的独立源码构建与主程序入口；原更新清单协议、3 个组件注册、文件夹口令与目录锁已有实现。

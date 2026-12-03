@@ -75,5 +75,7 @@ inline constexpr UINT Activate = WM_APP + 2;
 inline constexpr UINT Exit = WM_APP + 60;
 inline constexpr UINT CheckUpdates = WM_APP + 61;
 inline constexpr UINT StartTasks = WM_APP + 62;
+inline constexpr UINT SubmitSearch = WM_APP + 63;
+inline constexpr UINT OpenSearch = WM_APP + 64;
 } // namespace app_message
 } // namespace vs::ui_detail

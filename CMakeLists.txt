@@ -10,6 +10,7 @@ add_library(vstart_core STATIC
   src/category_catalog.cpp
   src/hotkey_catalog.cpp
   src/settings_catalog.cpp
+  src/search.cpp
   src/skin.cpp
   src/system.cpp
   src/icon_store.cpp
@@ -38,6 +39,8 @@ add_library(vstart_ui STATIC
   src/category_ui.cpp
   src/hotkey_ui.cpp
   src/settings_ui.cpp
+  src/search_ui.cpp
+  src/ui_search.cpp
   src/ui_weather.cpp
   src/ui_effects.cpp
   src/ui_tasks.cpp
@@ -83,6 +86,9 @@ add_test(NAME hotkey_manager_compatibility COMMAND vstart_hotkey_tests)
 add_executable(vstart_settings_tests tests/settings_tests.cpp)
 target_link_libraries(vstart_settings_tests PRIVATE vstart_core)
 add_test(NAME advanced_settings_compatibility COMMAND vstart_settings_tests)
+add_executable(vstart_search_tests tests/search_tests.cpp)
+target_link_libraries(vstart_search_tests PRIVATE vstart_core)
+add_test(NAME quick_search_compatibility COMMAND vstart_search_tests)
 set_target_properties(VStart PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 add_executable(webappone WIN32 src/webapp_main.cpp src/app.rc)
 target_link_libraries(webappone PRIVATE vstart_core)

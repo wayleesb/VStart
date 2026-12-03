@@ -1,12 +1,12 @@
 #include "about_ui.h"
+#include "category_catalog.h"
+#include "category_ui.h"
 #include "folder.h"
 #include "startup_lock.h"
 #include "startup_lock_ui.h"
 #include "ui.h"
 #include "ui_helpers.h"
 #include "ui_ids.h"
-#include "category_catalog.h"
-#include "category_ui.h"
 #include "update.h"
 #include <algorithm>
 
@@ -227,9 +227,22 @@ void Application::command(int command_id) {
   if (!command_available(command_id))
     return;
   switch (command_id) {
-  case CAdd: case CEdit: case CDelete: case CCopy: case CCut: case CPaste:
-  case CNewBar: case CRenameBar: case CDeleteBar: case CRenameCategory: case CDeleteCategory:
-  case CRun: case CRunAll: case CSort: case COpenFolder: case CSchedule:
+  case CAdd:
+  case CEdit:
+  case CDelete:
+  case CCopy:
+  case CCut:
+  case CPaste:
+  case CNewBar:
+  case CRenameBar:
+  case CDeleteBar:
+  case CRenameCategory:
+  case CDeleteCategory:
+  case CRun:
+  case CRunAll:
+  case CSort:
+  case COpenFolder:
+  case CSchedule:
     if (!model.categories.empty() && !unlock_category(window, model, category_))
       return;
     break;
@@ -288,8 +301,8 @@ void Application::command(int command_id) {
   } else if (command_id == CNewCategory || command_id == CRenameCategory) {
     bool creating = command_id == CNewCategory;
     auto title = show_input_prompt(window, model.root, creating ? L"新建类别" : L"更改标题",
-                                    creating ? L"请输入标题：" : L"请输入新的标题：",
-                                    creating ? L"" : model.categories[category_].title);
+                                   creating ? L"请输入标题：" : L"请输入新的标题：",
+                                   creating ? L"" : model.categories[category_].title);
     if (title) {
       try {
         if (creating) {
@@ -298,7 +311,8 @@ void Application::command(int command_id) {
         } else
           rename_category(model, category_, *title);
       } catch (const std::exception& error) {
-        MessageBoxW(window, widen(error.what(), CP_UTF8).c_str(), L"音速启动", MB_OK | MB_ICONEXCLAMATION);
+        MessageBoxW(window, widen(error.what(), CP_UTF8).c_str(), L"音速启动",
+                    MB_OK | MB_ICONEXCLAMATION);
       }
     }
   } else if (command_id == CDeleteCategory) {
@@ -316,6 +330,8 @@ void Application::command(int command_id) {
     category_manager();
   else if (command_id == CSettings)
     settings();
+  else if (command_id == CFind)
+    search_dialog();
   else if (command_id == CSkins)
     skin_dialog();
   else if (command_id == CHotkeys)
