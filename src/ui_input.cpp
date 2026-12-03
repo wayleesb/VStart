@@ -1,6 +1,7 @@
 #include "ui.h"
 #include "ui_helpers.h"
 #include "ui_ids.h"
+#include "category_ui.h"
 #include <algorithm>
 #include <windowsx.h>
 
@@ -108,6 +109,8 @@ void Application::click(int index, bool double_click) {
   } else if (target.kind == BarHeader) {
     select_bar(target.index);
   } else if (target.kind == ClassTab) {
+    if (!unlock_category(window, model, target.index))
+      return;
     if (category_ == target.index)
       return;
     category_ = target.index;
@@ -144,7 +147,7 @@ void Application::click(int index, bool double_click) {
       command(CMail);
       break;
     case 3:
-      command(CNewCategory);
+      command(CCategoryManager);
       break;
     case 4:
       command(CRefresh);
@@ -284,16 +287,39 @@ void Application::on_mouse_wheel(int delta) {
 
 void Application::on_hotkey(size_t index) {
 
-  if (index < model.hotkeys.size()) {
+  if (index < model.hotkeys.size() && model.hotkeys[index].enabled && IsWindowEnabled(window)) {
     auto& hotkey = model.hotkeys[index];
-    if (hotkey.target == L"/Active/") {
+    auto target = lower(hotkey.target);
+    if (target == L"/active/") {
+      activate();
+    } else if (target == L"/ah/") {
       if (edge_hidden_ || (!motion_frames_.empty() && !motion_showing_))
         activate();
       else if (IsWindowVisible(window))
         hide();
       else
         activate();
-    } else {
+    } else if (target == L"/hide/")
+      hide();
+    else if (target == L"/swhotkey/") {
+      model.config.set(L"HotKey", L"App", model.config.flag(L"HotKey", L"App", true) ? 0 : -1);
+      model.config.save();
+      register_keys();
+    } else if (target == L"/swlock/")
+      command(CLock);
+    else if (target == L"/exit/")
+      command(CExit);
+    else if (target == L"/hotkey/")
+      command(CHotkeys);
+    else if (target == L"/time/")
+      command(CTasks);
+    else if (target == L"/enfolder/")
+      command(CFolder);
+    else if (target == L"/email/")
+      command(CMail);
+    else if (target == L"/search/")
+      command(CFind);
+    else {
       Shortcut item;
       item.fields = {hotkey.target, hotkey.target, L"", hotkey.argument, hotkey.directory};
       execute(item);

@@ -5,6 +5,8 @@
 #include "ui.h"
 #include "ui_helpers.h"
 #include "ui_ids.h"
+#include "category_catalog.h"
+#include "category_ui.h"
 #include "update.h"
 #include <algorithm>
 
@@ -224,6 +226,14 @@ void Application::toggle_lock() {
 void Application::command(int command_id) {
   if (!command_available(command_id))
     return;
+  switch (command_id) {
+  case CAdd: case CEdit: case CDelete: case CCopy: case CCut: case CPaste:
+  case CNewBar: case CRenameBar: case CDeleteBar: case CRenameCategory: case CDeleteCategory:
+  case CRun: case CRunAll: case CSort: case COpenFolder: case CSchedule:
+    if (!model.categories.empty() && !unlock_category(window, model, category_))
+      return;
+    break;
+  }
   if (command_id == CAdd)
     add_shortcut();
   else if (command_id == CEdit)
@@ -276,37 +286,20 @@ void Application::command(int command_id) {
       model.categories[category_].dirty = true;
     }
   } else if (command_id == CNewCategory || command_id == CRenameCategory) {
-    std::vector<Field> fields = {{L"类别名称", command_id == CRenameCategory
-                                                   ? model.categories[category_].title
-                                                   : L"新类别"},
-                                 {L"类别图标", L"#Folder"}};
-    if (edit_dialog(window, L"类别属性", fields) && !trim(fields[0].value).empty()) {
-      auto name = trim(fields[0].value);
-      if (name.find_first_of(L"\\/:*?\"<>|") != name.npos)
-        throw std::runtime_error("Invalid category name");
-      auto path = model.root / L"User50" / (name + L".vst");
-      if (fs::exists(path) && path != model.categories[category_].path)
-        throw std::runtime_error("Category already exists");
-      if (command_id == CNewCategory) {
-        Category category;
-        category.path = path;
-        category.title = name;
-        category.icon = fields[1].value;
-        category.bars.push_back({L"常用"});
-        category.dirty = true;
-        category.save();
-        model.categories.push_back(category);
-        category_ = static_cast<int>(model.categories.size()) - 1;
-        bar_ = 0;
-      } else {
-        auto& category = model.categories[category_];
-        if (category.path != path)
-          fs::rename(category.path, path);
-        category.path = path;
-        category.title = name;
-        category.icon = fields[1].value;
+    bool creating = command_id == CNewCategory;
+    auto title = show_input_prompt(window, model.root, creating ? L"新建类别" : L"更改标题",
+                                    creating ? L"请输入标题：" : L"请输入新的标题：",
+                                    creating ? L"" : model.categories[category_].title);
+    if (title) {
+      try {
+        if (creating) {
+          category_ = static_cast<int>(create_category(model, *title));
+          bar_ = 0;
+        } else
+          rename_category(model, category_, *title);
+      } catch (const std::exception& error) {
+        MessageBoxW(window, widen(error.what(), CP_UTF8).c_str(), L"音速启动", MB_OK | MB_ICONEXCLAMATION);
       }
-      model.save_index();
     }
   } else if (command_id == CDeleteCategory) {
     if (model.categories.size() <= 1) {
@@ -315,14 +308,13 @@ void Application::command(int command_id) {
     }
     if (MessageBoxW(window, L"确定删除此类别及其中的所有分栏和快捷方式？", L"音速启动",
                     MB_YESNO | MB_ICONQUESTION) == IDYES) {
-      auto path = model.categories[category_].path;
-      model.categories.erase(model.categories.begin() + category_);
+      remove_category(model, category_);
       category_ = bar_ = 0;
       selected_ = -1;
-      model.save_index();
-      fs::remove(path);
     }
-  } else if (command_id == CSettings)
+  } else if (command_id == CCategoryManager)
+    category_manager();
+  else if (command_id == CSettings)
     settings();
   else if (command_id == CSkins)
     skin_dialog();

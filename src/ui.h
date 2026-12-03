@@ -51,6 +51,7 @@ private:
   std::unique_ptr<WeatherCard> weather_card_;
   // Controls and current list selection.
   HFONT font_ = nullptr, bold_ = nullptr;
+  HFONT bar_font_ = nullptr, class_font_ = nullptr, command_font_ = nullptr;
   HWND search_ = nullptr, tooltip_ = nullptr;
   std::wstring query_;
   int category_ = 0;
@@ -102,7 +103,8 @@ private:
   void paint(HDC dc);
   void paint_list(HDC dc, RECT bounds);
   void text(HDC dc, std::wstring value, RECT rect, COLORREF color = 0,
-            UINT flags = DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS, bool bold = false);
+            UINT flags = DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS, bool bold = false,
+            HFONT override_font = nullptr);
   void add_hit(RECT rect, int kind, int index);
   int hit(POINT point) const;
   ButtonState button_state(int kind, int index = 0) const;
@@ -134,8 +136,9 @@ private:
   void skin_dialog();
   void skin_menu();
   void transparency_dialog();
-  void backup(bool restore);
+  void backup(bool restore, HWND dialog_owner = nullptr);
   void task_manager();
+  void category_manager();
   void schedule_shortcut(const Shortcut& shortcut);
   void reload_tasks();
   void tick_tasks();

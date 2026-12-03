@@ -58,7 +58,8 @@ enum CommandId {
   CUpdate,
   CRepair,
   CTasks,
-  CSchedule
+  CSchedule,
+  CCategoryManager
 };
 // Keep numeric values stable: timers and single-instance/DDE messages use these IDs.
 namespace timer_id {

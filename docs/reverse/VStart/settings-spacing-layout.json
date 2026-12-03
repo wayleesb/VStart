@@ -1,0 +1,205 @@
+[
+  {
+    "name": "cmdDefault",
+    "index": -1,
+    "parent": -1,
+    "type": 4,
+    "offset": 67,
+    "caption": "默认设置",
+    "key": "",
+    "color": -1,
+    "rect": [
+      48,
+      184,
+      73,
+      21
+    ]
+  },
+  {
+    "name": "cmdReturn",
+    "index": -1,
+    "parent": -1,
+    "type": 4,
+    "offset": 112,
+    "caption": "修改前",
+    "key": "",
+    "color": -1,
+    "rect": [
+      48,
+      152,
+      73,
+      21
+    ]
+  },
+  {
+    "name": "HS1",
+    "index": -1,
+    "parent": -1,
+    "type": 9,
+    "offset": 154,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      24,
+      96,
+      97,
+      17
+    ]
+  },
+  {
+    "name": "cmdOK",
+    "index": -1,
+    "parent": -1,
+    "type": 4,
+    "offset": 183,
+    "caption": "确定",
+    "key": "",
+    "color": -1,
+    "rect": [
+      248,
+      232,
+      73,
+      21
+    ]
+  },
+  {
+    "name": "cmdCannel",
+    "index": -1,
+    "parent": -1,
+    "type": 4,
+    "offset": 221,
+    "caption": "取消",
+    "key": "",
+    "color": -1,
+    "rect": [
+      328,
+      232,
+      73,
+      21
+    ]
+  },
+  {
+    "name": "List1",
+    "index": -1,
+    "parent": -1,
+    "type": 255,
+    "offset": 263,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "class": "VStart.XList",
+    "rect": [
+      161,
+      37,
+      239,
+      175
+    ]
+  },
+  {
+    "name": "cboIcon",
+    "index": -1,
+    "parent": -1,
+    "type": 7,
+    "offset": 387,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      24,
+      36,
+      121,
+      20
+    ]
+  },
+  {
+    "name": "Label2",
+    "index": -1,
+    "parent": -1,
+    "type": 1,
+    "offset": 420,
+    "caption": "- 还原 -",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      24,
+      128,
+      48,
+      12
+    ]
+  },
+  {
+    "name": "Label1",
+    "index": -1,
+    "parent": -1,
+    "type": 1,
+    "offset": 470,
+    "caption": "- 预览 -",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      160,
+      16,
+      48,
+      12
+    ]
+  },
+  {
+    "name": "lbWidth",
+    "index": -1,
+    "parent": -1,
+    "type": 1,
+    "offset": 520,
+    "caption": "0",
+    "key": "",
+    "color": -1,
+    "rect": [
+      128,
+      98,
+      6,
+      12
+    ]
+  },
+  {
+    "name": "Label4",
+    "index": -1,
+    "parent": -1,
+    "type": 1,
+    "offset": 559,
+    "caption": "- 间距 -",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      24,
+      72,
+      48,
+      12
+    ]
+  },
+  {
+    "name": "Label3",
+    "index": -1,
+    "parent": -1,
+    "type": 1,
+    "offset": 609,
+    "caption": "- 样式 -",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      24,
+      16,
+      48,
+      12
+    ]
+  },
+  {
+    "name": "Shape1",
+    "index": -1,
+    "parent": -1,
+    "type": 22,
+    "offset": 659,
+    "caption": "",
+    "key": "",
+    "color": -1
+  }
+]

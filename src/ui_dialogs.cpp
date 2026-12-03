@@ -1,3 +1,6 @@
+#include "category_ui.h"
+#include "hotkey_ui.h"
+#include "settings_ui.h"
 #include "skin_catalog.h"
 #include "skin_ui.h"
 #include "ui.h"
@@ -7,6 +10,34 @@
 
 namespace vs {
 using namespace ui_detail;
+void Application::category_manager() {
+  if (menu_open_)
+    return;
+  menu_open_ = true;
+  KillTimer(window, timer_id::HoverSwitch);
+  try {
+    show_category_manager(window, model, icons_, category_);
+    // frmClass.Unload reloads the original numeric category, not the manager's
+    // temporary selection; deleting that last position falls back to the first.
+    if (category_ >= static_cast<int>(model.categories.size()))
+      category_ = 0;
+    bar_ = std::max(
+        0, model.config.integer(L"LastBar", L"CLass" + std::to_wstring(category_ + 1), 1) - 1);
+    if (!active_bar())
+      bar_ = 0;
+    selected_ = -1;
+    scroll_ = 0;
+    hover_ = pressed_ = -1;
+    model.config.set(L"XList", L"LastIndex", category_);
+    model.save();
+    sync_browser();
+  } catch (...) {
+    menu_open_ = false;
+    throw;
+  }
+  menu_open_ = false;
+  InvalidateRect(window, nullptr, FALSE);
+}
 
 void Application::add_shortcut(const fs::path& p) {
   if (!active_bar())
@@ -46,70 +77,43 @@ void Application::edit_shortcut() {
 }
 
 void Application::settings() {
-  std::vector<std::pair<std::wstring, std::wstring>> options = {
-      {L"AutoHide", L"自动贴边隐藏"},
-      {L"RunOnDbClick", L"双击运行快捷方式"},
-      {L"LargeIcon", L"使用大图标"},
-      {L"HideTitle", L"隐藏快捷方式标题"},
-      {L"AskForDel", L"删除前询问"},
-      {L"NoClose", L"关闭按钮隐藏主窗口"},
-      {L"TrayInMin", L"最小化到托盘"},
-      {L"HideAfterRun", L"运行后隐藏"},
-      {L"MinAfterRun", L"运行后最小化"},
-      {L"AllowSound", L"允许提示音"},
-      {L"LockNoExit", L"启用锁定时禁止退出音速启动"},
-      {L"AutoBackUp", L"自动备份"},
-      {L"AutoUpData", L"启动时检查更新"},
-      {L"UpdateQuiet", L"静默自动升级"},
-      {L"dhHide", L"靠边隐藏和展开动画"},
-      {L"dhMin", L"最小化轮廓动画"},
-      {L"AutoGetFocus", L"靠边展开时获取焦点"}};
-  std::vector<Field> fields;
-  for (auto& [key, title] : options) {
-    bool enabled = key == L"LockNoExit" ? model.config.integer(L"Config", key, 0) == 1
-                                        : model.config.flag(L"Config", key);
-    fields.push_back({title, enabled ? L"1" : L"0", Field::Check});
+  if (menu_open_)
+    return;
+  menu_open_ = true;
+  KillTimer(window, timer_id::HoverSwitch);
+  try {
+    if (show_advanced_settings(window, model, icons_, isolated_,
+                               [this](HWND owner, bool restore) { backup(restore, owner); })) {
+      scroll_ = 0;
+      load_skin(model.config.get(L"XList", L"Skin", L"默认"));
+      apply_window_options();
+    }
+  } catch (...) {
+    menu_open_ = false;
+    throw;
   }
-  fields.push_back({L"透明度 (30-255)", model.config.get(L"Config", L"AlphaMe", L"255")});
-  fields.push_back({L"音量调节幅度", model.config.get(L"Config", L"lngVolChange", L"5")});
-  fields.push_back({L"靠边展开延迟 (ms)", model.config.get(L"Config", L"DelayTime", L"0")});
-  fields.push_back({L"靠边隐藏延迟 (ms)", model.config.get(L"Config", L"DelayTime2", L"0")});
-  if (edit_dialog(window, L"音速启动设置", fields)) {
-    for (size_t i = 0; i < options.size(); ++i)
-      model.config.set(L"Config", options[i].first, number(fields[i].value));
-    model.config.set(L"Config", L"AlphaMe",
-                     std::clamp(number(fields[options.size()].value, 255), 30, 255));
-    model.config.set(L"Config", L"lngVolChange", number(fields[options.size() + 1].value, 5));
-    model.config.set(L"Config", L"DelayTime",
-                     std::max(0, number(fields[options.size() + 2].value)));
-    model.config.set(L"Config", L"DelayTime2",
-                     std::max(0, number(fields[options.size() + 3].value)));
-    model.config.save();
-    scroll_ = 0;
-    layout();
-  }
+  menu_open_ = false;
+  InvalidateRect(window, nullptr, FALSE);
 }
 
 void Application::hotkeys() {
-  std::wstring lines;
-  for (auto& k : model.hotkeys)
-    lines += k.chord + L"|" + k.target + L"|" + k.argument + L"|" + k.directory + L"\r\n";
-  std::vector<Field> f = {{L"热键命令列表", lines, Field::MultiLine}};
-  if (edit_dialog(window, L"热键管理", f, 560)) {
-    std::vector<Hotkey> keys;
-    for (auto l : split(f[0].value, L'\n')) {
-      auto p = split(trim(l), L'|');
-      if (p.size() < 2)
-        continue;
-      auto pair = parse_hotkey(p[0]);
-      if (!pair.second)
-        throw std::runtime_error("Invalid hotkey chord");
-      keys.push_back({p[0], p[1], p.size() > 2 ? p[2] : L"", p.size() > 3 ? p[3] : L""});
-    }
-    save_hotkeys(model.root / L"User50/HotKey.vsh", keys);
-    model.hotkeys = keys;
+  if (menu_open_)
+    return;
+  menu_open_ = true;
+  KillTimer(window, timer_id::HoverSwitch);
+  // Registered system chords would consume the editor's capture keystrokes.
+  for (int i = 0; i < 1000; ++i)
+    UnregisterHotKey(window, i + 1);
+  try {
+    show_hotkey_manager(window, model, icons_);
+  } catch (...) {
+    menu_open_ = false;
     register_keys();
+    throw;
   }
+  menu_open_ = false;
+  register_keys();
+  InvalidateRect(window, nullptr, FALSE);
 }
 
 void Application::skin_dialog() {
@@ -172,13 +176,13 @@ void Application::transparency_dialog() {
   }
 }
 
-void Application::backup(bool restore) {
-  auto p =
-      choose_file(window, !restore, L"音速启动备份 (*.vbak)\0*.vbak\0所有文件\0*.*\0", L"vbak");
+void Application::backup(bool restore, HWND dialog_owner) {
+  auto owner = dialog_owner ? dialog_owner : window;
+  auto p = choose_file(owner, !restore, L"音速启动备份 (*.vbak)\0*.vbak\0所有文件\0*.*\0", L"vbak");
   if (!p)
     return;
   if (restore) {
-    if (MessageBoxW(window, L"恢复备份将替换同名用户数据，确定继续？", L"恢复备份",
+    if (MessageBoxW(owner, L"恢复备份将替换同名用户数据，确定继续？", L"恢复备份",
                     MB_YESNO | MB_ICONQUESTION) != IDYES)
       return;
     model.backup(model.root / L"BackUp/before-restore.vbak");
@@ -192,7 +196,7 @@ void Application::backup(bool restore) {
     model.save();
     model.backup(*p);
   }
-  MessageBoxW(window, restore ? L"恢复完成。" : L"备份完成。", L"音速启动",
+  MessageBoxW(owner, restore ? L"恢复完成。" : L"备份完成。", L"音速启动",
               MB_OK | MB_ICONINFORMATION);
 }
 } // namespace vs

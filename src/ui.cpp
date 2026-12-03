@@ -22,9 +22,18 @@ Application::Application(fs::path root, bool isolated)
     : model(std::move(root)), icons_(model), isolated_(isolated) {
   window_class_ = dde_service(L"VStart.Native", model.root, isolated_);
   weather_image_.load(model.root / L"Icons/wIcon/nothing.png");
-  font_ =
-      CreateFontW(-12, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, GB2312_CHARSET, OUT_DEFAULT_PRECIS,
-                  CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH, L"宋体");
+  auto configured_font = [&](const wchar_t* prefix) {
+    auto name = model.config.get(L"Config", std::wstring(prefix) + L"Name", L"宋体");
+    int size =
+        std::clamp(model.config.integer(L"Config", std::wstring(prefix) + L"Size", 9), 6, 72);
+    return CreateFontW(-MulDiv(size, 96, 72), 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
+                       GB2312_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY,
+                       DEFAULT_PITCH, name.c_str());
+  };
+  font_ = configured_font(L"ShortFont");
+  bar_font_ = configured_font(L"BarFont");
+  class_font_ = configured_font(L"ClassFont");
+  command_font_ = configured_font(L"CommandFont");
   bold_ =
       CreateFontW(-12, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE, GB2312_CHARSET, OUT_DEFAULT_PRECIS,
                   CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH, L"宋体");
@@ -36,6 +45,9 @@ Application::~Application() {
     DeleteObject(font_);
   if (bold_)
     DeleteObject(bold_);
+  for (auto font : {bar_font_, class_font_, command_font_})
+    if (font)
+      DeleteObject(font);
 }
 
 void Application::load_skin(const std::wstring& name) {
@@ -56,6 +68,8 @@ Bar* Application::active_bar() {
   if (category_ < 0 || category_ >= static_cast<int>(model.categories.size()))
     return nullptr;
   auto& c = model.categories[category_];
+  if (!c.accessible())
+    return nullptr;
   if (bar_ < 0 || bar_ >= static_cast<int>(c.bars.size()))
     return nullptr;
   return &c.bars[bar_];
@@ -194,9 +208,10 @@ void Application::initialize_window() {
 void Application::register_keys() {
   for (int i = 0; i < 1000; ++i)
     UnregisterHotKey(window, i + 1);
-  if (!model.config.flag(L"HotKey", L"App", true))
-    return;
   for (size_t i = 0; i < model.hotkeys.size(); ++i) {
+    if (!model.hotkeys[i].enabled || (!model.config.flag(L"HotKey", L"App", true) &&
+                                      lower(model.hotkeys[i].target) != L"/swhotkey/"))
+      continue;
     auto [mods, key] = parse_hotkey(model.hotkeys[i].chord);
     if (key && !RegisterHotKey(window, static_cast<int>(i + 1), mods, key)) {
       auto msg = L"热键已被占用：" + model.hotkeys[i].chord;

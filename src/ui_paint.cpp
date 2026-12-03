@@ -1,3 +1,4 @@
+#include "settings_catalog.h"
 #include "ui.h"
 #include "ui_helpers.h"
 #include "ui_ids.h"
@@ -6,10 +7,11 @@
 namespace vs {
 using namespace ui_detail;
 
-void Application::text(HDC dc, std::wstring value, RECT r, COLORREF color, UINT flags, bool bold) {
+void Application::text(HDC dc, std::wstring value, RECT r, COLORREF color, UINT flags, bool bold,
+                       HFONT override_font) {
   SetTextColor(dc, color);
   SetBkMode(dc, TRANSPARENT);
-  auto old = SelectObject(dc, bold ? bold_ : font_);
+  auto old = SelectObject(dc, override_font ? override_font : bold ? bold_ : font_);
   DrawTextW(dc, value.c_str(), static_cast<int>(value.size()), &r, flags);
   SelectObject(dc, old);
 }
@@ -57,11 +59,7 @@ void Application::paint(HDC target) {
   }
   SYSTEMTIME t;
   GetLocalTime(&t);
-  const wchar_t* week[] = {L"星期日", L"星期一", L"星期二", L"星期三",
-                           L"星期四", L"星期五", L"星期六"};
-  wchar_t date[100];
-  swprintf_s(date, L"%d月%d日 %s %02d:%02d", t.wMonth, t.wDay, week[t.wDayOfWeek], t.wHour,
-             t.wMinute);
+  auto date = format_panel_time(t, model.config.get(L"Config", L"FormatTime", L"m月d日 week time"));
   int tx = skin_->coordinate(L"TimeCapLeft", width_, 70),
       ty = skin_->coordinate(L"TimeCapTop", height_, 38);
   text(dc, date, make_rect(tx, ty, width_ - tx - 10, 16),
@@ -100,7 +98,7 @@ void Application::paint(HDC target) {
            make_rect(x + skin_->value(L"ClassTextLeft", 24), y + skin_->value(L"ClassTextTop", 7),
                      skin_->value(L"ClassTextWidth", 70), skin_->value(L"ClassTextHeight", 12)),
            static_cast<COLORREF>(skin_->value(L"ClassTextFontColor", 0)),
-           DT_SINGLELINE | DT_END_ELLIPSIS);
+           DT_SINGLELINE | DT_END_ELLIPSIS, false, class_font_);
     add_hit(r, ClassTab, static_cast<int>(i));
   }
   auto lr = skin_->rect(L"List", width_, height_);
@@ -114,22 +112,21 @@ void Application::paint(HDC target) {
     int x = skin_->coordinate(L"cmdLeft" + std::to_wstring(i), width_, 8),
         y = skin_->coordinate(L"cmdTop" + std::to_wstring(i), height_, height_ - 22);
     auto ic = skin_->state_icon(L"button" + std::to_wstring(i), toolbar_states[i - 1]);
+    int fallback_size = i == 7 ? 48 : 16;
+    // Skin coordinates anchor the original image, including non-square buttons.
+    auto size = skin_->icon_size(ic, {fallback_size, fallback_size});
     if (!ic)
-      ic = icons_.get(L"@" + std::wstring(fallback_icons[i - 1]), i == 7 ? 48 : 16);
-    int sz = i == 7 ? 48 : 16;
+      ic = icons_.get(L"@" + std::wstring(fallback_icons[i - 1]), fallback_size);
     if (ic)
-      DrawIconEx(dc, x, y, ic, sz, sz, 0, nullptr, DI_NORMAL);
+      DrawIconEx(dc, x, y, ic, size.cx, size.cy, 0, nullptr, DI_NORMAL);
     else
       text(dc, captions[i - 1], make_rect(x, y, i == 7 ? 40 : 30, 18),
            static_cast<COLORREF>(skin_->value(
                toolbar_states[i - 1] == ButtonState::Normal ? L"cmdFontColor1" : L"cmdFontColor2",
-               0)));
-    if (i == 3)
-      text(dc, L"类别", make_rect(x + 18, y, 30, 17),
-           static_cast<COLORREF>(skin_->value(
-               toolbar_states[i - 1] == ButtonState::Normal ? L"cmdFontColor1" : L"cmdFontColor2",
-               0)));
-    add_hit(make_rect(x, y, i == 7 ? 48 : i == 3 ? 48 : 20, i == 7 ? 48 : 20), Toolbar, i);
+               0)),
+           DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS, false, command_font_);
+    auto bounds = make_rect(x, y, size.cx, size.cy);
+    add_hit(bounds, Toolbar, i);
   }
   BitBlt(target, 0, 0, width_, height_, dc, 0, 0, SRCCOPY);
   SelectObject(dc, old);
@@ -138,14 +135,20 @@ void Application::paint(HDC target) {
 }
 
 void Application::paint_list(HDC dc, RECT area) {
-  fill_rect(dc, area, static_cast<COLORREF>(skin_->value(L"ListColor", 16777215)));
+  int background = skin_->value(L"ListColor", -1);
+  fill_rect(dc, area,
+            static_cast<COLORREF>(background < 0
+                                      ? model.config.integer(L"Config", L"BackColor", 16777215)
+                                      : background));
+  visible_items_.clear();
   if (category_ < 0 || category_ >= static_cast<int>(model.categories.size()))
     return;
   auto& category = model.categories[category_];
+  if (!category.accessible())
+    return;
   int saved = SaveDC(dc);
   IntersectClipRect(dc, area.left, area.top, area.right, area.bottom);
   int y = area.top;
-  visible_items_.clear();
   bool filtering = !query_.empty();
   for (size_t bi = 0; bi < category.bars.size(); ++bi) {
     auto& b = category.bars[bi];
@@ -163,10 +166,11 @@ void Application::paint_list(HDC dc, RECT area) {
       fill_rect(dc, header, RGB(235, 249, 254));
       frame_rect(dc, header, RGB(140, 215, 246));
     }
+    int bar_color = skin_->value(bi == static_cast<size_t>(bar_) ? L"BarColor1" : L"BarColor2", -1);
     text(dc, b.title, header,
-         static_cast<COLORREF>(
-             skin_->value(bi == static_cast<size_t>(bar_) ? L"BarColor1" : L"BarColor2", 0)),
-         DT_SINGLELINE | DT_CENTER | DT_VCENTER);
+         static_cast<COLORREF>(bar_color < 0 ? model.config.integer(L"Config", L"BarFontColor", 0)
+                                             : bar_color),
+         DT_SINGLELINE | DT_CENTER | DT_VCENTER, false, bar_font_);
     add_hit(header, BarHeader, static_cast<int>(bi));
     if (static_cast<int>(bi) == bar_ && !model.config.flag(L"Config", L"HideFindButton")) {
       DrawIconEx(dc, header.left + 2, header.top + 1,

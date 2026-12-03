@@ -1,4 +1,5 @@
 #include "core.h"
+#include "hotkey_catalog.h"
 #include <algorithm>
 #include <cwctype>
 #include <fstream>
@@ -218,8 +219,15 @@ Category Category::load(const fs::path& p) {
   c.title = p.stem().wstring();
   c.original_ = read_bytes(p);
   auto lines = split(widen(c.original_), L'\n');
-  if (lines.empty() || lines[0].rfind(L"VStart50,", 0) != 0)
+  auto header = lines.empty() ? L"" : trim(lines[0]);
+  if (header.rfind(L"VStart50,", 0) != 0)
+    header = decode(header);
+  auto fields = split(header, L',');
+  if (fields.size() < 4 || fields[0] != L"VStart50")
     throw std::runtime_error("Unsupported VStart category header");
+  c.date_ = fields[1];
+  if (fields.size() > 4)
+    c.password_hash = fields[4];
   for (size_t i = 1; i < lines.size(); ++i) {
     auto line = lines[i];
     if (!line.empty() && line.back() == L'\r')
@@ -253,8 +261,11 @@ size_t Category::item_count() const {
 std::string Category::serialize() const {
   if (!dirty)
     return original_;
-  std::wstring s = L"VStart50,2004-11-20," + std::to_wstring(bars.size()) + L"," +
-                   std::to_wstring(item_count()) + L"\r\n";
+  std::wstring s = L"VStart50," + date_ + L"," + std::to_wstring(bars.size()) + L"," +
+                   std::to_wstring(item_count());
+  if (!password_hash.empty())
+    s = encode(s + L"," + password_hash);
+  s += L"\r\n";
   for (auto& b : bars) {
     s += L"+" + encode(b.title) + L"\r\n";
     for (auto& item : b.items) {
@@ -278,6 +289,27 @@ void Category::save() {
   original_ = s;
   dirty = false;
 }
+void Category::set_password_hash(const std::wstring& hash) {
+  // clsData 0x50D440 encodes only the header when a password is set. Preserve
+  // the body verbatim, including records not edited by this implementation.
+  auto bytes = serialize();
+  auto end = bytes.find('\n');
+  auto header = trim(widen(bytes.substr(0, end)));
+  if (header.rfind(L"VStart50,", 0) != 0)
+    header = decode(header);
+  auto fields = split(header, L',');
+  if (fields.size() < 4)
+    throw std::runtime_error("Invalid category header");
+  header = fields[0] + L"," + fields[1] + L"," + fields[2] + L"," + fields[3];
+  if (!hash.empty())
+    header = encode(header + L"," + hash);
+  auto updated = narrow(header) + "\r\n" + (end == bytes.npos ? "" : bytes.substr(end + 1));
+  atomic_write(path, updated);
+  original_ = std::move(updated);
+  password_hash = hash;
+  dirty = false;
+  unlocked = false;
+}
 std::vector<Hotkey> load_hotkeys(const fs::path& p) {
   std::vector<Hotkey> keys;
   if (!fs::exists(p))
@@ -290,15 +322,21 @@ std::vector<Hotkey> load_hotkeys(const fs::path& p) {
     auto f = split(l, L',');
     if (f.size() < 2)
       continue;
-    keys.push_back({decode(f[0]), decode(f[1]), f.size() > 2 ? decode(f[2]) : L"",
-                    f.size() > 3 ? decode(f[3]) : L""});
+    Hotkey key{decode(f[0]), decode(f[1]), f.size() > 2 ? decode(f[2]) : L"",
+               f.size() > 3 ? decode(f[3]) : L""};
+    // Original 0x547925 / 0x54825C prefixes '-' inside the encoded chord.
+    if (key.chord.starts_with(L'-')) {
+      key.enabled = false;
+      key.chord.erase(0, 1);
+    }
+    keys.push_back(std::move(key));
   }
   return keys;
 }
 void save_hotkeys(const fs::path& p, const std::vector<Hotkey>& keys) {
   std::wstring s = std::to_wstring(keys.size()) + L"\r\n";
   for (auto& k : keys)
-    s += encode(k.chord) + L"," + encode(k.target) + L"," + encode(k.argument) + L"," +
+    s += encode((k.enabled ? L"" : L"-") + k.chord) + L"," + encode(k.target) + L"," + encode(k.argument) + L"," +
          encode(k.directory) + L"\r\n";
   atomic_write(p, narrow(s));
 }
@@ -345,6 +383,7 @@ void Model::reload() {
     categories.push_back(std::move(c));
   }
   hotkeys = load_hotkeys(root / L"User50/HotKey.vsh");
+  load_hotkey_tags(root, hotkeys);
 }
 void Model::save() {
   for (auto& c : categories)

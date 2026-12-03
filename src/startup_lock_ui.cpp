@@ -94,7 +94,7 @@ struct LockDialog {
 };
 
 bool run_dialog(HWND owner, const fs::path& root, const wchar_t* title, const wchar_t* message,
-                bool question, std::wstring& answer) {
+                bool question, std::wstring& answer, bool password = true) {
   LockDialog state;
   state.question = question;
   state.font =
@@ -141,13 +141,15 @@ bool run_dialog(HWND owner, const fs::path& root, const wchar_t* title, const wc
     state.control(L"BUTTON", L"取消", BS_PUSHBUTTON | WS_TABSTOP, 192, 96, 73, 21, IDCANCEL);
   } else {
     state.control(L"STATIC", message, SS_LEFT, 16, 18, 296, 26, PromptControl);
-    state.edit = state.control(L"EDIT", L"", WS_TABSTOP | ES_PASSWORD | ES_AUTOHSCROLL, 16, 48, 296,
+    state.edit = state.control(L"EDIT", answer.c_str(),
+                               WS_TABSTOP | (password ? ES_PASSWORD : 0) | ES_AUTOHSCROLL, 16, 48, 296,
                                19, PasswordControl, WS_EX_CLIENTEDGE);
-    SendMessageW(state.edit, EM_SETPASSWORDCHAR, L'*', 0);
+    if (password)
+      SendMessageW(state.edit, EM_SETPASSWORDCHAR, L'*', 0);
     state.confirm =
         state.control(L"BUTTON", L"确定", BS_DEFPUSHBUTTON | WS_TABSTOP, 162, 86, 73, 21, IDOK);
     state.control(L"BUTTON", L"取消", BS_PUSHBUTTON | WS_TABSTOP, 242, 86, 73, 21, IDCANCEL);
-    EnableWindow(state.confirm, FALSE);
+    EnableWindow(state.confirm, !normalize_lock_input(answer).empty());
   }
   bool owner_was_enabled = IsWindowEnabled(owner) != FALSE;
   EnableWindow(owner, FALSE);
@@ -177,6 +179,15 @@ bool run_dialog(HWND owner, const fs::path& root, const wchar_t* title, const wc
   return state.accepted;
 }
 } // namespace
+
+std::optional<std::wstring> show_input_prompt(HWND owner, const fs::path& root,
+                                              const wchar_t* title, const wchar_t* message,
+                                              const std::wstring& initial, bool password) {
+  auto answer = initial;
+  if (run_dialog(owner, root, title, message, false, answer, password))
+    return answer;
+  return std::nullopt;
+}
 
 bool show_startup_lock(HWND owner, const fs::path& root, Ini& config) {
   return toggle_startup_lock(

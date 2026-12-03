@@ -38,6 +38,9 @@ cd H:\VStart
 | `src/ui_input.cpp` | 鼠标、键盘、分类/分栏选择和快捷方式启动 |
 | `src/ui_commands.cpp` | 主菜单、右键菜单及命令处理 |
 | `src/ui_dialogs.cpp` | 设置、热键、换肤、快捷方式编辑、备份恢复入口 |
+| `src/category_catalog.cpp`、`src/category_ui.cpp` | 类别文件、排序、口令和独立类别管理器 |
+| `src/hotkey_catalog.cpp`、`src/hotkey_ui.cpp` | 热键分类、备注、单项启用状态和管理/编辑窗口 |
+| `src/settings_catalog.cpp`、`src/settings_ui.cpp` | 高级设置草稿、六页设置及字体/间距子窗口 |
 | `src/ui_weather.cpp` | 最近使用按钮、天气请求、缓存和浮窗联动 |
 | `src/ui_effects.cpp` | 贴边隐藏/展开、窗口显示和最小化 |
 | `src/editor.h/.cpp` | 公共字段编辑窗口，供主程序及插件使用 |
@@ -61,6 +64,9 @@ cd H:\VStart
 - 恢复原版独立 16 项主菜单及原图标、勾选框，默认普通状态与用户截图逐像素比较差异 0，见 [菜单配色依据](docs/reverse/menu-colors.md)。
 - 启动锁定：右键主面板选择“启动锁定”，首次设置并确认口令；后续可直接锁定、输入原口令解锁，重启保留锁定状态。设置中的“启用锁定时禁止退出音速启动”控制退出限制，兼容细节见 [启动锁定](docs/reverse/startup-lock.md)。
 - 计划任务可从主菜单管理，也可从快捷方式右键菜单创建。每月、每年和指定日期可选择“按农历”。原版任务文件及网络触发规则见 [计划任务](docs/reverse/scheduled-tasks.md)。
+- 独立类别管理器：新建、删除、改名、加解密、排序及图标管理，兼容原版类别口令首行；移除主面板额外绘制的“类别”文字，按皮肤原始图标尺寸恢复底部间距。见 [类别管理](docs/reverse/category-manager.md)。
+- 热键管理器和编辑窗口：分类筛选、组合键捕获、备注、单项启用/禁用及原版特殊命令。部分辅助创建窗口仍待还原，见 [热键管理](docs/reverse/hotkey-manager.md)。
+- 高级设置：按原版窗体流还原六页布局、56 个复选项及字体/间距子窗口，接入保存、取消、重置和透明度即时保存。旧选项运行效果与逐像素对照的限制见 [高级设置](docs/reverse/advanced-settings.md)。
 - Windows WebBrowser COM 网页栏容器，以及随附插件的独立构建目标。
 - 原天气 HTML 页面与字段映射、原液晶时钟位图绘制；插件的完整差异仍见实施状态。
 - `UpDate.exe`、`vsRepair.exe`、`vsEnFolder.exe` 的独立源码构建与主程序入口；原更新清单协议、3 个组件注册、文件夹口令与目录锁已有实现。

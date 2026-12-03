@@ -7,6 +7,9 @@ add_compile_definitions(UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX _WIN32_WIN
 add_compile_options(/W4 /utf-8 /permissive- /EHsc)
 add_library(vstart_core STATIC
   src/core.cpp
+  src/category_catalog.cpp
+  src/hotkey_catalog.cpp
+  src/settings_catalog.cpp
   src/skin.cpp
   src/system.cpp
   src/icon_store.cpp
@@ -32,6 +35,9 @@ add_library(vstart_ui STATIC
   src/ui_input.cpp
   src/ui_commands.cpp
   src/ui_dialogs.cpp
+  src/category_ui.cpp
+  src/hotkey_ui.cpp
+  src/settings_ui.cpp
   src/ui_weather.cpp
   src/ui_effects.cpp
   src/ui_tasks.cpp
@@ -68,6 +74,15 @@ add_test(NAME startup_lock_compatibility COMMAND vstart_lock_tests)
 add_executable(vstart_task_tests tests/task_tests.cpp)
 target_link_libraries(vstart_task_tests PRIVATE vstart_core)
 add_test(NAME scheduled_task_compatibility COMMAND vstart_task_tests)
+add_executable(vstart_category_tests tests/category_tests.cpp)
+target_link_libraries(vstart_category_tests PRIVATE vstart_core)
+add_test(NAME category_manager_compatibility COMMAND vstart_category_tests "${CMAKE_SOURCE_DIR}/assets")
+add_executable(vstart_hotkey_tests tests/hotkey_tests.cpp)
+target_link_libraries(vstart_hotkey_tests PRIVATE vstart_core)
+add_test(NAME hotkey_manager_compatibility COMMAND vstart_hotkey_tests)
+add_executable(vstart_settings_tests tests/settings_tests.cpp)
+target_link_libraries(vstart_settings_tests PRIVATE vstart_core)
+add_test(NAME advanced_settings_compatibility COMMAND vstart_settings_tests)
 set_target_properties(VStart PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 add_executable(webappone WIN32 src/webapp_main.cpp src/app.rc)
 target_link_libraries(webappone PRIVATE vstart_core)

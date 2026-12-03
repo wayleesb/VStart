@@ -5,16 +5,16 @@
   "preserved_data_samples": 9,
   "publish_existing_files_preserved": 17,
   "sha256": {
-    "VStart.exe": "8d11c299893677b1027cef8163fb79223607f3a07c612ddf9ea127e6156f423b",
-    "UpDate.exe": "7c61110bec31bc0e117a256b82c1139bec82eb72daf93a664c1d9c864eb30549",
-    "vsRepair.exe": "667d9ff1b0aee4526bf30fbbfaa1e060be5215790f367d45a477a5d46161e5d9",
-    "vsEnFolder.exe": "c5e91643666479b1b661be9365337820c95d31829b44f3894257aebe89e2972b",
-    "Plugins/EasyPanel/EasyPanel.exe": "c11b6b268263945f9faccef3915344568c707944525b7264fd15d16098e51c92",
-    "Plugins/LCDClock/LCDClock.exe": "b83651fd5aae4654b7f90ed15aef01186ab954b976501aa03fd7ed84cbe253ba",
-    "Plugins/MyWeather/MyWeather.exe": "207824a3d511f8ae2e6e61073dbd9ceb49bac00cdba48374067385b4bba5d92f",
-    "Plugins/SlideShow/SlideShow.exe": "3f193588843c5d370068e42d4e6b2d735e74e1cdfd9a4dab7dce3e1923a9ced8",
-    "Plugins/万年历/万年历.exe": "9f090ddf5055d157f7e2e3487a4a80434bb2b74c012d3942d1cb77b503dc4a06",
-    "Plugins/webapp1/webappone.exe": "4a9b72716ab9bb3af2a4bd10e48bcc80dafdd7c4fa01a6c8f03a8088fee66231"
+    "VStart.exe": "de29ba8166db7896ddede1a4f907e5353006634634b668da05f3395bb611e61a",
+    "UpDate.exe": "345559e99a5c07d6b3c7da19c5a5efb7b62d5350c15e983b099dfba9d08dbb77",
+    "vsRepair.exe": "b7b4ddcba85549165241875aca84cefac7d915ea8896c2770550d094f42d99d5",
+    "vsEnFolder.exe": "4b9803a9f60509550c98af926b42902fbb673277be6de77d4eb58969070ba328",
+    "Plugins/EasyPanel/EasyPanel.exe": "8455f63f60a0cc52214c433aaeec5c37eeb0aed721068e8413a27fef15878ac5",
+    "Plugins/LCDClock/LCDClock.exe": "608ada648707732aab8b22fe14cbbd9ae79a7f05fbc89e852f39aab204df86a9",
+    "Plugins/MyWeather/MyWeather.exe": "03bc7989279784e64e12625a28aa20327c262a87c3929ba2cd2d9fb08e178040",
+    "Plugins/SlideShow/SlideShow.exe": "76875acd00ca31f2c339a2328c06da5cdc7fb476a26f0c6ec17632fe4d101fe4",
+    "Plugins/万年历/万年历.exe": "72941569e30470b445af2c0bbb7d37eed2c82cf7cc0a8f3a13eb43c2c84eeebf",
+    "Plugins/webapp1/webappone.exe": "9dc8e7be0750af4f9171422f6c6b6fc15851e7310225be23787d515d3feca238"
   },
   "skin_menu_rgb_differences": 0,
   "skin_manager_header_sha256": "951d03a2bfb7857c9b35e4181fc469e12c002effd2607109fe61c0df4640ca23",
@@ -100,5 +100,89 @@
     "physical_network_adapter_toggle": false,
     "offline_on_online_minute": true,
     "offline_launches_when_drop_at_second_zero": 2
+  },
+  "toolbar_icons": {
+    "native_dimensions_cached_at_skin_load": true,
+    "qq2009_button7_pixels": [
+      42,
+      39
+    ],
+    "qq2009_bottom_gap_pixels": 4,
+    "qa_window_pixels": [
+      256,
+      546
+    ],
+    "normal_and_hover_visible_without_clipping": true,
+    "menu_click_verified": true,
+    "full_original_pixel_comparison": false
+  },
+  "category_manager": {
+    "window_pixels": [
+      413,
+      463
+    ],
+    "checks": 6,
+    "ctest_groups_passed": 5,
+    "original_toolbar_artwork_bytes_identical": true,
+    "extra_category_label_removed": true,
+    "create_empty_category_and_move_up_native_ui_verified": true,
+    "icon_picker_and_immediate_persistence_native_ui_verified": true,
+    "rename_and_icon_data_round_trip_verified": true,
+    "password_header_and_body_round_trip_verified": true,
+    "original_full_dynamic_pixel_comparison": false,
+    "packaging_preserved_existing_files": {
+      "publish": 17,
+      "dist": 17
+    }
+  },
+  "hotkey_manager": {
+    "window_pixels": [
+      583,
+      525
+    ],
+    "editor_pixels": [
+      443,
+      254
+    ],
+    "checks": 6,
+    "ctest_groups_passed": 6,
+    "original_checkbox_and_folder_artwork_bytes_identical": true,
+    "native_chord_capture_add_chinese_remark_and_disable_verified": true,
+    "native_filter_splitter_and_restart_reload_verified": true,
+    "disabled_prefix_and_tag_ini_round_trip_verified": true,
+    "native_resize_menu_enabled": true,
+    "full_native_resize_drag_verified": false,
+    "original_full_dynamic_pixel_comparison": false,
+    "original_text_batch_login_auxiliary_dialogs_recreated": false,
+    "packaging_preserved_existing_files": {
+      "publish": 17,
+      "dist": 17
+    }
+  },
+  "advanced_settings": {
+    "window_pixels": [
+      507,
+      483
+    ],
+    "original_client_pixels": [
+      505,
+      456
+    ],
+    "pages": 6,
+    "checkboxes": 56,
+    "compatibility_checks": 6,
+    "ctest_groups_passed": 7,
+    "original_form_coordinates_and_tags_extracted": true,
+    "tree_icon_files_bytes_identical": true,
+    "native_six_pages_and_auxiliary_dialogs_inspected": true,
+    "native_save_reset_cancel_verified": true,
+    "original_full_dynamic_pixel_comparison": false,
+    "legacy_download_installer_recreated": false,
+    "all_setting_runtime_effects_verified": false,
+    "packaging_preserved_existing_files": {
+      "publish": 17,
+      "dist": 17
+    },
+    "published_color_group_and_combobox_clipping_verified": true
   }
 }

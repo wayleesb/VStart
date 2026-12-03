@@ -92,9 +92,25 @@ Skin::Skin(const fs::path& p) : directory(p), setup(p / L"Setup.ini") {
     auto stem = lower(e.path().stem().wstring());
     if (ext == L".bmp")
       pictures[stem].load(e.path());
-    else if (ext == L".ico")
-      icons[stem] = static_cast<HICON>(
+    else if (ext == L".ico") {
+      auto icon = static_cast<HICON>(
           LoadImageW(nullptr, e.path().c_str(), IMAGE_ICON, 0, 0, LR_LOADFROMFILE));
+      icons[stem] = icon;
+      ICONINFO info{};
+      if (icon && GetIconInfo(icon, &info)) {
+        BITMAP bitmap{};
+        // Monochrome icons store both AND and XOR planes in the mask bitmap.
+        if (GetObjectW(info.hbmColor ? info.hbmColor : info.hbmMask, sizeof(bitmap), &bitmap)) {
+          SIZE size{bitmap.bmWidth, info.hbmColor ? bitmap.bmHeight : bitmap.bmHeight / 2};
+          if (size.cx > 0 && size.cy > 0)
+            icon_sizes_[icon] = size;
+        }
+        if (info.hbmColor)
+          DeleteObject(info.hbmColor);
+        if (info.hbmMask)
+          DeleteObject(info.hbmMask);
+      }
+    }
   }
 }
 Skin::~Skin() {
@@ -126,6 +142,10 @@ void Skin::bitmap(HDC dc, const std::wstring& name, int x, int y, int w, int h) 
 HICON Skin::icon(const std::wstring& name) const {
   auto it = icons.find(lower(name));
   return it == icons.end() ? nullptr : it->second;
+}
+SIZE Skin::icon_size(HICON icon, SIZE fallback) const {
+  auto it = icon_sizes_.find(icon);
+  return it == icon_sizes_.end() ? fallback : it->second;
 }
 HICON Skin::state_icon(const std::wstring& base, ButtonState state) const {
   auto result = icon(base + state_suffix(state));
@@ -290,6 +310,14 @@ IconCache::~IconCache() {
   for (auto& [s, i] : cache_)
     if (i)
       DestroyIcon(i);
+}
+void IconCache::clear() {
+  atomic_write(model_.root / L"VIcon.VDB", std::string(2, '\0'));
+  atomic_write(model_.root / L"VIcon.idx", "");
+  original_ = IconStore(model_.root);
+  for (auto& [name, icon] : cache_)
+    if (icon) DestroyIcon(icon);
+  cache_.clear();
 }
 HICON IconCache::get(const std::wstring& name, int size) {
   auto key = name + L"|" + std::to_wstring(size);

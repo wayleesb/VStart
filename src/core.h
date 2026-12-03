@@ -62,19 +62,24 @@ struct Bar {
 class Category {
 public:
   fs::path path;
-  std::wstring title, icon;
+  std::wstring title, icon, password_hash;
   std::vector<Bar> bars;
-  bool dirty = false;
+  bool dirty = false, unlocked = false;
   static Category load(const fs::path& path);
   size_t item_count() const;
   std::string serialize() const;
   void save();
+  void set_password_hash(const std::wstring& hash);
+  bool accessible() const { return password_hash.empty() || unlocked; }
 
 private:
   std::string original_;
+  std::wstring date_ = L"2004-11-20";
 };
 struct Hotkey {
   std::wstring chord, target, argument, directory;
+  std::wstring tag;
+  bool enabled = true;
 };
 std::vector<Hotkey> load_hotkeys(const fs::path& path);
 void save_hotkeys(const fs::path& path, const std::vector<Hotkey>& keys);

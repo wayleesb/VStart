@@ -37,14 +37,19 @@ public:
   void frame(HDC dc, int width, int height, bool transparent = true) const;
   void bitmap(HDC dc, const std::wstring& name, int x, int y, int w = -1, int h = -1) const;
   HICON icon(const std::wstring& name) const;
+  SIZE icon_size(HICON icon, SIZE fallback) const;
   HICON state_icon(const std::wstring& base, ButtonState state) const;
   void state_bitmap(HDC dc, const std::wstring& base, ButtonState state, RECT bounds) const;
   HRGN window_region(int width, int height) const;
+
+private:
+  std::map<HICON, SIZE> icon_sizes_;
 };
 struct IconCache {
   explicit IconCache(const Model& model);
   ~IconCache();
   HICON get(const std::wstring& name, int size = 32);
+  void clear();
 
 private:
   const Model& model_;

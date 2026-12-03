@@ -1,0 +1,2480 @@
+[
+  {
+    "name": "Timer2",
+    "index": -1,
+    "parent": -1,
+    "type": 11,
+    "offset": 65,
+    "caption": "",
+    "key": "",
+    "color": -1
+  },
+  {
+    "name": "Timer1",
+    "index": -1,
+    "parent": -1,
+    "type": 11,
+    "offset": 99,
+    "caption": "",
+    "key": "",
+    "color": -1
+  },
+  {
+    "name": "Tree1",
+    "index": -1,
+    "parent": -1,
+    "type": 255,
+    "offset": 133,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "class": "ComctlLib.TreeView",
+    "rect": [
+      16,
+      16,
+      129,
+      369
+    ]
+  },
+  {
+    "name": "mySplit1",
+    "index": -1,
+    "parent": -1,
+    "type": 255,
+    "offset": 301,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "class": "VStart.mySplit",
+    "rect": [
+      0,
+      400,
+      489,
+      2
+    ]
+  },
+  {
+    "name": "File1",
+    "index": -1,
+    "parent": -1,
+    "type": 18,
+    "offset": 430,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      568,
+      184,
+      129,
+      78
+    ]
+  },
+  {
+    "name": "Command1",
+    "index": -1,
+    "parent": -1,
+    "type": 4,
+    "offset": 462,
+    "caption": "重置",
+    "key": "",
+    "color": -1,
+    "rect": [
+      416,
+      420,
+      73,
+      21
+    ]
+  },
+  {
+    "name": "cmdOK",
+    "index": -1,
+    "parent": -1,
+    "type": 4,
+    "offset": 501,
+    "caption": "确定",
+    "key": "",
+    "color": -1,
+    "rect": [
+      256,
+      420,
+      73,
+      21
+    ]
+  },
+  {
+    "name": "cmdCannel",
+    "index": -1,
+    "parent": -1,
+    "type": 4,
+    "offset": 539,
+    "caption": "取消",
+    "key": "",
+    "color": -1,
+    "rect": [
+      336,
+      420,
+      73,
+      21
+    ]
+  },
+  {
+    "name": "Frame",
+    "index": 0,
+    "parent": -1,
+    "type": 0,
+    "offset": 581,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      152,
+      16,
+      342,
+      374
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 55,
+    "parent": 8,
+    "type": 5,
+    "offset": 621,
+    "caption": "单击图标激活列表",
+    "key": "OneClickOpen",
+    "color": -1,
+    "rect": [
+      16,
+      240,
+      145,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 54,
+    "parent": 8,
+    "type": 5,
+    "offset": 698,
+    "caption": "启用锁定时禁止退出音速启动",
+    "key": "LockNoExit",
+    "color": -1,
+    "rect": [
+      16,
+      168,
+      185,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 53,
+    "parent": 8,
+    "type": 5,
+    "offset": 781,
+    "caption": "移动到主界面时自动获取焦点",
+    "key": "AutoGetFocus",
+    "color": -1,
+    "rect": [
+      16,
+      96,
+      189,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 38,
+    "parent": 8,
+    "type": 5,
+    "offset": 868,
+    "caption": "激活于鼠标中间",
+    "key": "ActiveToMouse",
+    "color": -1,
+    "rect": [
+      240,
+      144,
+      109,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 49,
+    "parent": 8,
+    "type": 5,
+    "offset": 945,
+    "caption": "鼠标右键",
+    "key": "MCAddRight",
+    "color": -1,
+    "rect": [
+      168,
+      144,
+      77,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 42,
+    "parent": 8,
+    "type": 5,
+    "offset": 1010,
+    "caption": "不显示",
+    "key": "NoAllowTray",
+    "color": -1,
+    "rect": [
+      16,
+      216,
+      57,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 12,
+    "parent": 8,
+    "type": 5,
+    "offset": 1075,
+    "caption": "点击关闭按钮仅最小化",
+    "key": "NoClose",
+    "color": -1,
+    "rect": [
+      168,
+      216,
+      145,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 13,
+    "parent": 8,
+    "type": 5,
+    "offset": 1146,
+    "caption": "仅最小化时",
+    "key": "TrayInMin",
+    "color": -1,
+    "rect": [
+      80,
+      216,
+      81,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 8,
+    "parent": 8,
+    "type": 5,
+    "offset": 1211,
+    "caption": "允许声音效果",
+    "key": "AllowSound",
+    "color": -1,
+    "rect": [
+      176,
+      72,
+      113,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 3,
+    "parent": 8,
+    "type": 5,
+    "offset": 1280,
+    "caption": "按使用频率调整次序",
+    "key": "AutoSort",
+    "color": -1,
+    "rect": [
+      16,
+      72,
+      137,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 21,
+    "parent": 8,
+    "type": 5,
+    "offset": 1351,
+    "caption": "左右靠边时自动拉长",
+    "key": "AutoLRHeight",
+    "color": -1,
+    "rect": [
+      176,
+      48,
+      137,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 1,
+    "parent": 8,
+    "type": 5,
+    "offset": 1430,
+    "caption": "靠边时自动隐藏",
+    "key": "AutoHide",
+    "color": -1,
+    "rect": [
+      176,
+      24,
+      113,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 2,
+    "parent": 8,
+    "type": 5,
+    "offset": 1497,
+    "caption": "开机启动本程序",
+    "key": "AutoRun",
+    "color": -1,
+    "rect": [
+      16,
+      24,
+      113,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 35,
+    "parent": 8,
+    "type": 5,
+    "offset": 1562,
+    "caption": "启动时不显示列表",
+    "key": "RunMinXList",
+    "color": -1,
+    "rect": [
+      16,
+      48,
+      129,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 36,
+    "parent": 8,
+    "type": 5,
+    "offset": 1637,
+    "caption": "鼠标中键激活/隐藏音速启动主界面",
+    "key": "MCForXList",
+    "color": -1,
+    "rect": [
+      16,
+      120,
+      213,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 41,
+    "parent": 8,
+    "type": 5,
+    "offset": 1725,
+    "caption": "Ctrl",
+    "key": "MCAddCtrl",
+    "color": -1,
+    "rect": [
+      24,
+      144,
+      45,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 5,
+    "parent": 8,
+    "type": 5,
+    "offset": 1784,
+    "caption": "Alt",
+    "key": "MCAddAlt",
+    "color": -1,
+    "rect": [
+      72,
+      144,
+      41,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 4,
+    "parent": 8,
+    "type": 5,
+    "offset": 1840,
+    "caption": "Shift",
+    "key": "MCAddShift",
+    "color": -1,
+    "rect": [
+      112,
+      144,
+      51,
+      17
+    ]
+  },
+  {
+    "name": "cboTime",
+    "index": -1,
+    "parent": 8,
+    "type": 7,
+    "offset": 1902,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      72,
+      290,
+      57,
+      20
+    ]
+  },
+  {
+    "name": "cboTime2",
+    "index": -1,
+    "parent": 8,
+    "type": 7,
+    "offset": 1935,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      196,
+      290,
+      57,
+      20
+    ]
+  },
+  {
+    "name": "cmdMiniClock",
+    "index": -1,
+    "parent": 8,
+    "type": 4,
+    "offset": 1969,
+    "caption": "介绍",
+    "key": "",
+    "color": -1,
+    "rect": [
+      280,
+      341,
+      49,
+      21
+    ]
+  },
+  {
+    "name": "cmdDown",
+    "index": -1,
+    "parent": 8,
+    "type": 4,
+    "offset": 2012,
+    "caption": "下载(2.3MB)",
+    "key": "",
+    "color": -1,
+    "rect": [
+      192,
+      341,
+      81,
+      21
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 26,
+    "parent": 8,
+    "type": 5,
+    "offset": 2057,
+    "caption": "禁止启动时运行该插件",
+    "key": "NoRunMiniClock",
+    "color": -1,
+    "rect": [
+      192,
+      344,
+      145,
+      17
+    ]
+  },
+  {
+    "name": "Label26",
+    "index": -1,
+    "parent": 8,
+    "type": 1,
+    "offset": 2144,
+    "caption": "[雪狐迷你钟插件]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      324,
+      105,
+      12
+    ]
+  },
+  {
+    "name": "Label25",
+    "index": -1,
+    "parent": 8,
+    "type": 1,
+    "offset": 2219,
+    "caption": "[列表弹出/弹入]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      268,
+      99,
+      12
+    ]
+  },
+  {
+    "name": "Label24",
+    "index": -1,
+    "parent": 8,
+    "type": 1,
+    "offset": 2293,
+    "caption": "[显示托盘图标]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      196,
+      92,
+      12
+    ]
+  },
+  {
+    "name": "Label23",
+    "index": -1,
+    "parent": 8,
+    "type": 1,
+    "offset": 2366,
+    "caption": "[程序相关]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      4,
+      66,
+      12
+    ]
+  },
+  {
+    "name": "Label13",
+    "index": -1,
+    "parent": 8,
+    "type": 1,
+    "offset": 2435,
+    "caption": "延迟弹出            ,延迟弹入           (毫秒)",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      294,
+      276,
+      12
+    ]
+  },
+  {
+    "name": "lbDown",
+    "index": -1,
+    "parent": 8,
+    "type": 1,
+    "offset": 2519,
+    "caption": "-",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      348,
+      6,
+      12
+    ]
+  },
+  {
+    "name": "Frame",
+    "index": 2,
+    "parent": -1,
+    "type": 0,
+    "offset": 2556,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      152,
+      16,
+      342,
+      374
+    ]
+  },
+  {
+    "name": "cmdClsVIcon",
+    "index": -1,
+    "parent": 38,
+    "type": 4,
+    "offset": 2596,
+    "caption": "清空缓存",
+    "key": "",
+    "color": -1,
+    "rect": [
+      264,
+      112,
+      73,
+      21
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 52,
+    "parent": 38,
+    "type": 5,
+    "offset": 2642,
+    "caption": "缓存网页图标",
+    "key": "CacheUrlIcon",
+    "color": -1,
+    "rect": [
+      144,
+      136,
+      97,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 51,
+    "parent": 38,
+    "type": 5,
+    "offset": 2715,
+    "caption": "自动读取网页图标",
+    "key": "AutoLoadUrlIcon",
+    "color": -1,
+    "rect": [
+      16,
+      136,
+      121,
+      17
+    ]
+  },
+  {
+    "name": "cboVol",
+    "index": -1,
+    "parent": 38,
+    "type": 7,
+    "offset": 2798,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      264,
+      302,
+      57,
+      20
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 30,
+    "parent": 38,
+    "type": 5,
+    "offset": 2830,
+    "caption": "不读取EXE图标",
+    "key": "NoExeIcon",
+    "color": -1,
+    "rect": [
+      16,
+      116,
+      105,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 16,
+    "parent": 38,
+    "type": 5,
+    "offset": 2898,
+    "caption": "关闭图标缓存技术",
+    "key": "NoUseVIcon",
+    "color": -1,
+    "rect": [
+      144,
+      116,
+      121,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 50,
+    "parent": 38,
+    "type": 5,
+    "offset": 2971,
+    "caption": "添加快捷方式时默认使用相对路径",
+    "key": "UseXiangDui",
+    "color": -1,
+    "rect": [
+      16,
+      72,
+      265,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 43,
+    "parent": 38,
+    "type": 5,
+    "offset": 3060,
+    "caption": "屏幕保护/关闭显示器的同时锁住计算机",
+    "key": "MonitorOffToLock",
+    "color": -1,
+    "rect": [
+      16,
+      208,
+      233,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 31,
+    "parent": 38,
+    "type": 5,
+    "offset": 3164,
+    "caption": "不提示",
+    "key": "ERNoMsg",
+    "color": -1,
+    "rect": [
+      16,
+      352,
+      65,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 32,
+    "parent": 38,
+    "type": 5,
+    "offset": 3221,
+    "caption": "不显示进度",
+    "key": "ERNoPro",
+    "color": -1,
+    "rect": [
+      88,
+      352,
+      81,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 33,
+    "parent": 38,
+    "type": 5,
+    "offset": 3282,
+    "caption": "没有声效",
+    "key": "ERNoVC",
+    "color": -1,
+    "rect": [
+      184,
+      352,
+      73,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 25,
+    "parent": 38,
+    "type": 5,
+    "offset": 3339,
+    "caption": "控制音量时不显示屏幕进度条。变化幅度：    　　　 %",
+    "key": "NoShowVol",
+    "color": -1,
+    "rect": [
+      16,
+      304,
+      321,
+      17
+    ]
+  },
+  {
+    "name": "cboCloseCDRom",
+    "index": -1,
+    "parent": 38,
+    "type": 7,
+    "offset": 3444,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      192,
+      254,
+      73,
+      20
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 39,
+    "parent": 38,
+    "type": 5,
+    "offset": 3489,
+    "caption": "断开网络",
+    "key": "AskForHandup",
+    "color": -1,
+    "rect": [
+      248,
+      184,
+      73,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 20,
+    "parent": 38,
+    "type": 5,
+    "offset": 3558,
+    "caption": "删除快捷方式前先询问",
+    "key": "AskForDel",
+    "color": -1,
+    "rect": [
+      184,
+      48,
+      145,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 6,
+    "parent": 38,
+    "type": 5,
+    "offset": 3633,
+    "caption": "读取文件快捷方式指向的源文件",
+    "key": "GetLnkLink",
+    "color": -1,
+    "rect": [
+      16,
+      24,
+      209,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 7,
+    "parent": 38,
+    "type": 5,
+    "offset": 3718,
+    "caption": "读取网址快捷方式的网址",
+    "key": "GetUrlLink",
+    "color": -1,
+    "rect": [
+      16,
+      48,
+      153,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 9,
+    "parent": 38,
+    "type": 5,
+    "offset": 3797,
+    "caption": "关机,重启,注销,休眠",
+    "key": "AskForSysOpen",
+    "color": -1,
+    "rect": [
+      104,
+      184,
+      137,
+      17
+    ]
+  },
+  {
+    "name": "Label35",
+    "index": -1,
+    "parent": 38,
+    "type": 1,
+    "offset": 3879,
+    "caption": "[快捷方式图标]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      96,
+      92,
+      12
+    ]
+  },
+  {
+    "name": "Label36",
+    "index": -1,
+    "parent": 38,
+    "type": 1,
+    "offset": 3952,
+    "caption": "[执行系统功能]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      164,
+      92,
+      12
+    ]
+  },
+  {
+    "name": "Label28",
+    "index": -1,
+    "parent": 38,
+    "type": 1,
+    "offset": 4025,
+    "caption": "[清空回收站]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      332,
+      79,
+      12
+    ]
+  },
+  {
+    "name": "Label27",
+    "index": -1,
+    "parent": 38,
+    "type": 1,
+    "offset": 4096,
+    "caption": "[快捷方式]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      4,
+      66,
+      12
+    ]
+  },
+  {
+    "name": "Label22",
+    "index": -1,
+    "parent": 38,
+    "type": 1,
+    "offset": 4165,
+    "caption": "[音量控制]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      284,
+      66,
+      12
+    ]
+  },
+  {
+    "name": "Label3",
+    "index": -1,
+    "parent": 38,
+    "type": 1,
+    "offset": 4234,
+    "caption": "自动关闭光驱的延迟时间(秒)：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      259,
+      168,
+      12
+    ]
+  },
+  {
+    "name": "Label12",
+    "index": -1,
+    "parent": 38,
+    "type": 1,
+    "offset": 4297,
+    "caption": "[光驱]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      236,
+      40,
+      12
+    ]
+  },
+  {
+    "name": "Label19",
+    "index": -1,
+    "parent": 38,
+    "type": 1,
+    "offset": 4362,
+    "caption": "执行前先询问：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      187,
+      84,
+      12
+    ]
+  },
+  {
+    "name": "Frame",
+    "index": 1,
+    "parent": -1,
+    "type": 0,
+    "offset": 4415,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      152,
+      16,
+      342,
+      371
+    ]
+  },
+  {
+    "name": "cboMoveSecond",
+    "index": -1,
+    "parent": 65,
+    "type": 7,
+    "offset": 4455,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      272,
+      118,
+      57,
+      20
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 15,
+    "parent": 65,
+    "type": 5,
+    "offset": 4494,
+    "caption": "鼠标悬停自动切换类别/栏目。延时(毫秒)：",
+    "key": "MoveForActive",
+    "color": -1,
+    "rect": [
+      16,
+      120,
+      257,
+      17
+    ]
+  },
+  {
+    "name": "txtFolder",
+    "index": -1,
+    "parent": 65,
+    "type": 2,
+    "offset": 4596,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      32,
+      236,
+      241,
+      20
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 47,
+    "parent": 65,
+    "type": 5,
+    "offset": 4628,
+    "caption": "使用第三方程序打开文件夹",
+    "key": "OpenFolderAtOther",
+    "color": -1,
+    "rect": [
+      16,
+      212,
+      177,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 44,
+    "parent": 65,
+    "type": 5,
+    "offset": 4723,
+    "caption": "拖动到程序图标上面时用此程序打开",
+    "key": "UseIconOpen",
+    "color": -1,
+    "rect": [
+      16,
+      72,
+      217,
+      17
+    ]
+  },
+  {
+    "name": "OP",
+    "index": 0,
+    "parent": 65,
+    "type": 6,
+    "offset": 4814,
+    "caption": "使用系统默认浏览器",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      280,
+      137,
+      17
+    ]
+  },
+  {
+    "name": "OP",
+    "index": 1,
+    "parent": 65,
+    "type": 6,
+    "offset": 4866,
+    "caption": "使用 IE (选此项，则以新建IE窗口的方式打开网页)",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      304,
+      305,
+      17
+    ]
+  },
+  {
+    "name": "OP",
+    "index": 2,
+    "parent": 65,
+    "type": 6,
+    "offset": 4946,
+    "caption": "使用自定义浏览器：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      328,
+      265,
+      17
+    ]
+  },
+  {
+    "name": "txtBrowser",
+    "index": -1,
+    "parent": 65,
+    "type": 2,
+    "offset": 4998,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      34,
+      347,
+      241,
+      20
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 40,
+    "parent": 65,
+    "type": 5,
+    "offset": 5031,
+    "caption": "自动隐藏",
+    "key": "HideAfterRun",
+    "color": -1,
+    "rect": [
+      248,
+      168,
+      73,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 27,
+    "parent": 65,
+    "type": 5,
+    "offset": 5100,
+    "caption": "在低于当前分辨率下自动隐藏(并自动恢复)",
+    "key": "HideInLowFBL",
+    "color": -1,
+    "rect": [
+      16,
+      144,
+      265,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 24,
+    "parent": 65,
+    "type": 5,
+    "offset": 5199,
+    "caption": "最小化",
+    "key": "MinAfterRun",
+    "color": -1,
+    "rect": [
+      176,
+      168,
+      65,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 14,
+    "parent": 65,
+    "type": 5,
+    "offset": 5264,
+    "caption": "直接滚轮切换栏目，Ctrl+滚轮滑动列表",
+    "key": "WheelForBar",
+    "color": -1,
+    "rect": [
+      16,
+      96,
+      241,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 10,
+    "parent": 65,
+    "type": 5,
+    "offset": 5358,
+    "caption": "双击打开链接(默认为单击)",
+    "key": "RunOnDbClick",
+    "color": -1,
+    "rect": [
+      16,
+      24,
+      177,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 0,
+    "parent": 65,
+    "type": 5,
+    "offset": 5443,
+    "caption": "以资源管理器方式打开目录",
+    "key": "UseExplorer",
+    "color": -1,
+    "rect": [
+      16,
+      48,
+      177,
+      17
+    ]
+  },
+  {
+    "name": "cmdFile",
+    "index": -1,
+    "parent": 65,
+    "type": 255,
+    "offset": 5526,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "class": "VStart.XButton",
+    "rect": [
+      280,
+      347,
+      20,
+      20
+    ]
+  },
+  {
+    "name": "cmdApp",
+    "index": -1,
+    "parent": 65,
+    "type": 255,
+    "offset": 6014,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "class": "VStart.XButton",
+    "rect": [
+      280,
+      236,
+      20,
+      20
+    ]
+  },
+  {
+    "name": "Label39",
+    "index": -1,
+    "parent": 65,
+    "type": 1,
+    "offset": 6501,
+    "caption": "[文件夹打开]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      192,
+      79,
+      12
+    ]
+  },
+  {
+    "name": "Label30",
+    "index": -1,
+    "parent": 65,
+    "type": 1,
+    "offset": 6572,
+    "caption": "[网址打开]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      262,
+      66,
+      12
+    ]
+  },
+  {
+    "name": "Label29",
+    "index": -1,
+    "parent": 65,
+    "type": 1,
+    "offset": 6641,
+    "caption": "[运行相关]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      4,
+      66,
+      12
+    ]
+  },
+  {
+    "name": "Label20",
+    "index": -1,
+    "parent": 65,
+    "type": 1,
+    "offset": 6710,
+    "caption": "运行快捷方式后音速启动将：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      171,
+      156,
+      12
+    ]
+  },
+  {
+    "name": "Frame",
+    "index": 3,
+    "parent": -1,
+    "type": 0,
+    "offset": 6775,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      152,
+      16,
+      342,
+      373
+    ]
+  },
+  {
+    "name": "cboTip",
+    "index": -1,
+    "parent": 87,
+    "type": 7,
+    "offset": 6815,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      56,
+      223,
+      89,
+      20
+    ]
+  },
+  {
+    "name": "cmdFont",
+    "index": -1,
+    "parent": 87,
+    "type": 4,
+    "offset": 6847,
+    "caption": "设置字体",
+    "key": "",
+    "color": -1,
+    "rect": [
+      248,
+      184,
+      73,
+      20
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 48,
+    "parent": 87,
+    "type": 5,
+    "offset": 6889,
+    "caption": "Vista 风格蒙版",
+    "key": "VistaStyle",
+    "color": -1,
+    "rect": [
+      160,
+      248,
+      113,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 45,
+    "parent": 87,
+    "type": 5,
+    "offset": 6999,
+    "caption": "隐藏搜索按钮",
+    "key": "HideFindButton",
+    "color": -1,
+    "rect": [
+      56,
+      248,
+      97,
+      17
+    ]
+  },
+  {
+    "name": "cmdItem",
+    "index": -1,
+    "parent": 87,
+    "type": 4,
+    "offset": 7076,
+    "caption": "间距调整",
+    "key": "",
+    "color": -1,
+    "rect": [
+      248,
+      150,
+      73,
+      20
+    ]
+  },
+  {
+    "name": "txtTime",
+    "index": -1,
+    "parent": 87,
+    "type": 2,
+    "offset": 7118,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      72,
+      332,
+      212,
+      20
+    ]
+  },
+  {
+    "name": "txtBP",
+    "index": -1,
+    "parent": 87,
+    "type": 2,
+    "offset": 7148,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      72,
+      304,
+      212,
+      20
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 37,
+    "parent": 87,
+    "type": 5,
+    "offset": 7176,
+    "caption": "最小化时",
+    "key": "dhMin",
+    "color": -1,
+    "rect": [
+      160,
+      200,
+      81,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 34,
+    "parent": 87,
+    "type": 5,
+    "offset": 7231,
+    "caption": "允许横排",
+    "key": "AllowWIcon",
+    "color": -1,
+    "rect": [
+      160,
+      152,
+      81,
+      17
+    ]
+  },
+  {
+    "name": "hsAlpha",
+    "index": -1,
+    "parent": 87,
+    "type": 9,
+    "offset": 7296,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      72,
+      277,
+      188,
+      18
+    ]
+  },
+  {
+    "name": "cboSkin",
+    "index": -1,
+    "parent": 87,
+    "type": 7,
+    "offset": 7338,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      72,
+      4,
+      196,
+      20
+    ]
+  },
+  {
+    "name": "PicColor1",
+    "index": -1,
+    "parent": 87,
+    "type": 255,
+    "offset": 7373,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "class": "VStart.PickColor",
+    "rect": [
+      112,
+      52,
+      140,
+      20
+    ]
+  },
+  {
+    "name": "PicColor2",
+    "index": -1,
+    "parent": 87,
+    "type": 255,
+    "offset": 7505,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "class": "VStart.PickColor",
+    "rect": [
+      112,
+      78,
+      140,
+      20
+    ]
+  },
+  {
+    "name": "PicColor3",
+    "index": -1,
+    "parent": 87,
+    "type": 255,
+    "offset": 7637,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "class": "VStart.PickColor",
+    "rect": [
+      112,
+      104,
+      140,
+      20
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 23,
+    "parent": 87,
+    "type": 5,
+    "offset": 7769,
+    "caption": "标题居右",
+    "key": "RightTitle",
+    "color": -1,
+    "rect": [
+      56,
+      176,
+      71,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 22,
+    "parent": 87,
+    "type": 5,
+    "offset": 7834,
+    "caption": "滚动条模式",
+    "key": "viScroll",
+    "color": -1,
+    "rect": [
+      160,
+      224,
+      89,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 17,
+    "parent": 87,
+    "type": 5,
+    "offset": 7897,
+    "caption": "大图标模式",
+    "key": "LargeIcon",
+    "color": -1,
+    "rect": [
+      56,
+      152,
+      81,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 18,
+    "parent": 87,
+    "type": 5,
+    "offset": 7962,
+    "caption": "隐藏标题",
+    "key": "HideTitle",
+    "color": -1,
+    "rect": [
+      160,
+      176,
+      71,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 19,
+    "parent": 87,
+    "type": 5,
+    "offset": 8025,
+    "caption": "自动隐藏时",
+    "key": "dhHide",
+    "color": -1,
+    "rect": [
+      56,
+      200,
+      81,
+      17
+    ]
+  },
+  {
+    "name": "Frame7",
+    "index": -1,
+    "parent": 87,
+    "type": 3,
+    "offset": 8084,
+    "caption": " 颜色 ",
+    "key": "",
+    "color": -1,
+    "rect": [
+      8,
+      32,
+      261,
+      105
+    ]
+  },
+  {
+    "name": "Label2",
+    "index": -1,
+    "parent": 107,
+    "type": 1,
+    "offset": 8123,
+    "caption": "栏目文字颜色： 该皮肤不允许修改背景色",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      51,
+      222,
+      12
+    ]
+  },
+  {
+    "name": "Label1",
+    "index": -1,
+    "parent": 107,
+    "type": 1,
+    "offset": 8197,
+    "caption": "默认文字颜色：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      76,
+      84,
+      12
+    ]
+  },
+  {
+    "name": "Label5",
+    "index": -1,
+    "parent": 107,
+    "type": 1,
+    "offset": 8248,
+    "caption": "列表背景颜色： 该皮肤不允许修改背景色",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      24,
+      222,
+      12
+    ]
+  },
+  {
+    "name": "cmdFile2",
+    "index": -1,
+    "parent": 87,
+    "type": 255,
+    "offset": 8323,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "class": "VStart.XButton",
+    "rect": [
+      292,
+      304,
+      20,
+      20
+    ]
+  },
+  {
+    "name": "cmdShowFormat",
+    "index": -1,
+    "parent": 87,
+    "type": 255,
+    "offset": 8812,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "class": "VStart.XButton",
+    "rect": [
+      292,
+      332,
+      20,
+      20
+    ]
+  },
+  {
+    "name": "Label21",
+    "index": -1,
+    "parent": 87,
+    "type": 1,
+    "offset": 9306,
+    "caption": "其他：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      8,
+      226,
+      36,
+      12
+    ]
+  },
+  {
+    "name": "Label18",
+    "index": -1,
+    "parent": 87,
+    "type": 1,
+    "offset": 9350,
+    "caption": "时间格式：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      8,
+      336,
+      60,
+      12
+    ]
+  },
+  {
+    "name": "Label17",
+    "index": -1,
+    "parent": 87,
+    "type": 1,
+    "offset": 9396,
+    "caption": "列表背景：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      8,
+      308,
+      60,
+      12
+    ]
+  },
+  {
+    "name": "Label16",
+    "index": -1,
+    "parent": 87,
+    "type": 1,
+    "offset": 9444,
+    "caption": "动画：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      8,
+      202,
+      36,
+      12
+    ]
+  },
+  {
+    "name": "Label15",
+    "index": -1,
+    "parent": 87,
+    "type": 1,
+    "offset": 9488,
+    "caption": "标题：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      8,
+      179,
+      36,
+      12
+    ]
+  },
+  {
+    "name": "Label6",
+    "index": -1,
+    "parent": 87,
+    "type": 1,
+    "offset": 9532,
+    "caption": "列表透明：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      8,
+      280,
+      60,
+      12
+    ]
+  },
+  {
+    "name": "Label9",
+    "index": -1,
+    "parent": 87,
+    "type": 1,
+    "offset": 9577,
+    "caption": "(不透明)",
+    "key": "",
+    "color": -1,
+    "rect": [
+      264,
+      280,
+      48,
+      12
+    ]
+  },
+  {
+    "name": "Label11",
+    "index": -1,
+    "parent": 87,
+    "type": 1,
+    "offset": 9620,
+    "caption": "当前皮肤：",
+    "key": "",
+    "color": 12582912,
+    "rect": [
+      8,
+      8,
+      60,
+      12
+    ]
+  },
+  {
+    "name": "Label10",
+    "index": -1,
+    "parent": 87,
+    "type": 1,
+    "offset": 9671,
+    "caption": "图标：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      8,
+      155,
+      36,
+      12
+    ]
+  },
+  {
+    "name": "Frame",
+    "index": 4,
+    "parent": -1,
+    "type": 0,
+    "offset": 9714,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      152,
+      16,
+      342,
+      374
+    ]
+  },
+  {
+    "name": "List1",
+    "index": -1,
+    "parent": 122,
+    "type": 8,
+    "offset": 9754,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      8,
+      56,
+      201,
+      124
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 11,
+    "parent": 122,
+    "type": 5,
+    "offset": 9782,
+    "caption": "启用TrayStart",
+    "key": "UseTrayStart",
+    "color": -1,
+    "rect": [
+      8,
+      8,
+      137,
+      17
+    ]
+  },
+  {
+    "name": "Label14",
+    "index": -1,
+    "parent": 122,
+    "type": 1,
+    "offset": 9856,
+    "caption": "注：启用 Traystart 后，可以用左键点击音速启动的托盘图标，就菜单的形式，列出选择的类别内容。",
+    "key": "",
+    "color": -1,
+    "rect": [
+      8,
+      200,
+      201,
+      49
+    ]
+  },
+  {
+    "name": "Label4",
+    "index": -1,
+    "parent": 122,
+    "type": 1,
+    "offset": 9981,
+    "caption": "使用以下类别文件：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      8,
+      40,
+      108,
+      12
+    ]
+  },
+  {
+    "name": "Frame",
+    "index": 5,
+    "parent": -1,
+    "type": 0,
+    "offset": 10035,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      152,
+      16,
+      342,
+      379
+    ]
+  },
+  {
+    "name": "cmdChPW2",
+    "index": -1,
+    "parent": 127,
+    "type": 4,
+    "offset": 10075,
+    "caption": "修改口令",
+    "key": "",
+    "color": -1,
+    "rect": [
+      88,
+      272,
+      73,
+      25
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 46,
+    "parent": 127,
+    "type": 5,
+    "offset": 10118,
+    "caption": "自动备份",
+    "key": "AutoBackUp",
+    "color": -1,
+    "rect": [
+      184,
+      176,
+      81,
+      17
+    ]
+  },
+  {
+    "name": "cboMemory",
+    "index": -1,
+    "parent": 127,
+    "type": 7,
+    "offset": 10217,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      248,
+      336,
+      73,
+      20
+    ]
+  },
+  {
+    "name": "cboProClass",
+    "index": -1,
+    "parent": 127,
+    "type": 7,
+    "offset": 10252,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "rect": [
+      80,
+      336,
+      81,
+      20
+    ]
+  },
+  {
+    "name": "cmdSetPW",
+    "index": -1,
+    "parent": 127,
+    "type": 4,
+    "offset": 10289,
+    "caption": "设置口令",
+    "key": "",
+    "color": -1,
+    "rect": [
+      88,
+      232,
+      73,
+      25
+    ]
+  },
+  {
+    "name": "cmdChPW",
+    "index": -1,
+    "parent": 127,
+    "type": 4,
+    "offset": 10334,
+    "caption": "修改口令",
+    "key": "",
+    "color": -1,
+    "rect": [
+      168,
+      232,
+      73,
+      25
+    ]
+  },
+  {
+    "name": "cmdClsPW",
+    "index": -1,
+    "parent": 127,
+    "type": 4,
+    "offset": 10378,
+    "caption": "清除口令",
+    "key": "",
+    "color": -1,
+    "rect": [
+      248,
+      232,
+      73,
+      25
+    ]
+  },
+  {
+    "name": "cmdBackUp",
+    "index": -1,
+    "parent": 127,
+    "type": 4,
+    "offset": 10423,
+    "caption": "数据备份",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      168,
+      73,
+      25
+    ]
+  },
+  {
+    "name": "cmdResume",
+    "index": -1,
+    "parent": 127,
+    "type": 4,
+    "offset": 10467,
+    "caption": "数据恢复",
+    "key": "",
+    "color": -1,
+    "rect": [
+      100,
+      168,
+      73,
+      25
+    ]
+  },
+  {
+    "name": "cmdAddToDeskTop",
+    "index": -1,
+    "parent": 127,
+    "type": 4,
+    "offset": 10511,
+    "caption": "添加到桌面",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      104,
+      113,
+      25
+    ]
+  },
+  {
+    "name": "cmdAddStartMenu",
+    "index": -1,
+    "parent": 127,
+    "type": 4,
+    "offset": 10563,
+    "caption": "添加到开始菜单",
+    "key": "",
+    "color": -1,
+    "rect": [
+      144,
+      104,
+      113,
+      25
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 29,
+    "parent": 127,
+    "type": 5,
+    "offset": 10619,
+    "caption": "发现可升级时安静地升级(不提示)",
+    "key": "UpdateQuiet",
+    "color": -1,
+    "rect": [
+      16,
+      48,
+      209,
+      17
+    ]
+  },
+  {
+    "name": "Ch",
+    "index": 28,
+    "parent": 127,
+    "type": 5,
+    "offset": 10708,
+    "caption": "启动程序时自动检查升级",
+    "key": "CheckInStart",
+    "color": -1,
+    "rect": [
+      16,
+      24,
+      161,
+      17
+    ]
+  },
+  {
+    "name": "Label40",
+    "index": -1,
+    "parent": 127,
+    "type": 1,
+    "offset": 10791,
+    "caption": "锁定验证：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      278,
+      60,
+      12
+    ]
+  },
+  {
+    "name": "Label7",
+    "index": -1,
+    "parent": 127,
+    "type": 1,
+    "offset": 10837,
+    "caption": "登录验证：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      238,
+      60,
+      12
+    ]
+  },
+  {
+    "name": "Label38",
+    "index": -1,
+    "parent": 127,
+    "type": 1,
+    "offset": 10882,
+    "caption": "限制内存：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      184,
+      340,
+      60,
+      12
+    ]
+  },
+  {
+    "name": "Label37",
+    "index": -1,
+    "parent": 127,
+    "type": 1,
+    "offset": 10930,
+    "caption": "优先级：",
+    "key": "",
+    "color": -1,
+    "rect": [
+      16,
+      340,
+      48,
+      12
+    ]
+  },
+  {
+    "name": "Label8",
+    "index": -1,
+    "parent": 127,
+    "type": 1,
+    "offset": 10976,
+    "caption": "[音速启动进程]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      312,
+      92,
+      12
+    ]
+  },
+  {
+    "name": "Label34",
+    "index": -1,
+    "parent": 127,
+    "type": 1,
+    "offset": 11048,
+    "caption": "[验证]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      208,
+      40,
+      12
+    ]
+  },
+  {
+    "name": "Label33",
+    "index": -1,
+    "parent": 127,
+    "type": 1,
+    "offset": 11113,
+    "caption": "[数据备份与恢复]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      144,
+      105,
+      12
+    ]
+  },
+  {
+    "name": "Label32",
+    "index": -1,
+    "parent": 127,
+    "type": 1,
+    "offset": 11188,
+    "caption": "[音速启动的快捷方式]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      80,
+      131,
+      12
+    ]
+  },
+  {
+    "name": "Label31",
+    "index": -1,
+    "parent": 127,
+    "type": 1,
+    "offset": 11267,
+    "caption": "[检查升级]",
+    "key": "",
+    "color": 16711680,
+    "rect": [
+      8,
+      4,
+      66,
+      12
+    ]
+  },
+  {
+    "name": "ImageList1",
+    "index": -1,
+    "parent": -1,
+    "type": 255,
+    "offset": 11337,
+    "caption": "",
+    "key": "",
+    "color": -1,
+    "class": "ComctlLib.ImageList"
+  },
+  {
+    "name": "imgPic",
+    "index": 6,
+    "parent": -1,
+    "type": 24,
+    "offset": 11475,
+    "caption": "",
+    "key": "",
+    "color": -1
+  },
+  {
+    "name": "imgPic",
+    "index": 5,
+    "parent": -1,
+    "type": 24,
+    "offset": 13439,
+    "caption": "",
+    "key": "",
+    "color": -1
+  },
+  {
+    "name": "imgPic",
+    "index": 4,
+    "parent": -1,
+    "type": 24,
+    "offset": 15403,
+    "caption": "",
+    "key": "",
+    "color": -1
+  },
+  {
+    "name": "imgPic",
+    "index": 3,
+    "parent": -1,
+    "type": 24,
+    "offset": 17367,
+    "caption": "",
+    "key": "",
+    "color": -1
+  },
+  {
+    "name": "imgPic",
+    "index": 2,
+    "parent": -1,
+    "type": 24,
+    "offset": 19331,
+    "caption": "",
+    "key": "",
+    "color": -1
+  },
+  {
+    "name": "imgPic",
+    "index": 1,
+    "parent": -1,
+    "type": 24,
+    "offset": 21295,
+    "caption": "",
+    "key": "",
+    "color": -1
+  },
+  {
+    "name": "imgPic",
+    "index": 0,
+    "parent": -1,
+    "type": 24,
+    "offset": 23259,
+    "caption": "",
+    "key": "",
+    "color": -1
+  }
+]
