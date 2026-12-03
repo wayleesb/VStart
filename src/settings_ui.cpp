@@ -91,6 +91,14 @@ public:
   static LRESULT CALLBACK panel(HWND panel, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR,
                                 DWORD_PTR ref) {
     auto self = reinterpret_cast<SettingsWindow*>(ref);
+    if (msg == WM_ERASEBKGND) {
+      // Classic group boxes paint their frame, leaving the interior untouched.
+      // Fill it explicitly so a previously visible page cannot remain underneath.
+      RECT bounds{};
+      GetClientRect(panel, &bounds);
+      FillRect(reinterpret_cast<HDC>(wp), &bounds, GetSysColorBrush(COLOR_3DFACE));
+      return TRUE;
+    }
     if (msg == WM_COMMAND || msg == WM_NOTIFY || msg == WM_HSCROLL || msg == WM_DRAWITEM ||
         msg == WM_CTLCOLORSTATIC || msg == WM_CTLCOLORBTN)
       return SendMessageW(self->window, msg, wp, lp);
@@ -197,6 +205,8 @@ public:
       } else
         continue;
       controls[i] = create(parent, type, s.caption, style, FirstControl + i, x, y, s.width, h, ex);
+      if (s.type == 3)
+        SetWindowSubclass(controls[i], panel, 1, reinterpret_cast<DWORD_PTR>(this));
       if (s.type == 7) {
         SendMessageW(controls[i], CB_SETITEMHEIGHT, static_cast<WPARAM>(-1), s.height - 6);
         SendMessageW(controls[i], CB_SETITEMHEIGHT, 0, 14);
@@ -277,8 +287,14 @@ public:
     SetScrollInfo(get(L"hsAlpha"), SB_CTL, &scroll, TRUE);
   }
   void select_page(int page) {
+    if (page < 0 || page >= 6)
+      return;
     for (int i = 0; i < 6; ++i)
-      ShowWindow(pages[i], i == page ? SW_SHOW : SW_HIDE);
+      if (i != page)
+        ShowWindow(pages[i], SW_HIDE);
+    ShowWindow(pages[page], SW_SHOW);
+    RedrawWindow(pages[page], nullptr, nullptr,
+                   RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN | RDW_UPDATENOW);
   }
   void reload() {
     loading = true;

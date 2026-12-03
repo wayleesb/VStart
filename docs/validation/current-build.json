@@ -5,16 +5,16 @@
   "preserved_data_samples": 9,
   "publish_existing_files_preserved": 17,
   "sha256": {
-    "VStart.exe": "de29ba8166db7896ddede1a4f907e5353006634634b668da05f3395bb611e61a",
-    "UpDate.exe": "345559e99a5c07d6b3c7da19c5a5efb7b62d5350c15e983b099dfba9d08dbb77",
-    "vsRepair.exe": "b7b4ddcba85549165241875aca84cefac7d915ea8896c2770550d094f42d99d5",
-    "vsEnFolder.exe": "4b9803a9f60509550c98af926b42902fbb673277be6de77d4eb58969070ba328",
-    "Plugins/EasyPanel/EasyPanel.exe": "8455f63f60a0cc52214c433aaeec5c37eeb0aed721068e8413a27fef15878ac5",
-    "Plugins/LCDClock/LCDClock.exe": "608ada648707732aab8b22fe14cbbd9ae79a7f05fbc89e852f39aab204df86a9",
-    "Plugins/MyWeather/MyWeather.exe": "03bc7989279784e64e12625a28aa20327c262a87c3929ba2cd2d9fb08e178040",
-    "Plugins/SlideShow/SlideShow.exe": "76875acd00ca31f2c339a2328c06da5cdc7fb476a26f0c6ec17632fe4d101fe4",
-    "Plugins/万年历/万年历.exe": "72941569e30470b445af2c0bbb7d37eed2c82cf7cc0a8f3a13eb43c2c84eeebf",
-    "Plugins/webapp1/webappone.exe": "9dc8e7be0750af4f9171422f6c6b6fc15851e7310225be23787d515d3feca238"
+    "VStart.exe": "f0d1248e86d29ea386dc4eac20079d099574393ba984516923df16671e68665d",
+    "UpDate.exe": "44d6273230d05b003a2839b3d2c54c100b781050243a762d0ff0b08e24e1caf5",
+    "vsRepair.exe": "206417fc8dd9b6e936866e65cb88a094a381c482a9b751e9f9425e6831e35f8d",
+    "vsEnFolder.exe": "c38bcf32325f89007c3bd1892376e9478cf08cce177d1978434b298cfe1d58b0",
+    "Plugins/EasyPanel/EasyPanel.exe": "9dadc9c517f580b035865c628353427d128031284b28ac05e0d68f00a5abac2c",
+    "Plugins/LCDClock/LCDClock.exe": "8735ccf714d9e8dc45872d7b4e26b25d43d70505dbdbf67c646beae8019ab952",
+    "Plugins/MyWeather/MyWeather.exe": "fdef6874c907460fc47c1da03d3617fd7651fc4bc72dd19fc38c6969da3665f1",
+    "Plugins/SlideShow/SlideShow.exe": "b996666afeec0b60926c74ea28fcbb442b902a9a729347a511076bf107264821",
+    "Plugins/万年历/万年历.exe": "10e5ce749966541192da45f8cf04f772390895834181bd02e3513633d6fbc4f8",
+    "Plugins/webapp1/webappone.exe": "d3b74fa58c1fcc0211aecd1428992a3c98aff89efeb35346a366fbcb8616d5f5"
   },
   "skin_menu_rgb_differences": 0,
   "skin_manager_header_sha256": "951d03a2bfb7857c9b35e4181fc469e12c002effd2607109fe61c0df4640ca23",
@@ -184,5 +184,81 @@
       "dist": 17
     },
     "published_color_group_and_combobox_clipping_verified": true
+  },
+  "quick_search_checks": 7,
+  "quick_search": {
+    "ctest_groups": 8,
+    "original_ida_events_checked": [
+      "609720",
+      "5E5130",
+      "5E5280",
+      "60B310",
+      "60B480",
+      "60B580"
+    ],
+    "modes": [
+      "运行",
+      "搜索",
+      "百度",
+      "Google"
+    ],
+    "menu_pixels": [
+      114,
+      97
+    ],
+    "native_mouse_mode_switches_verified": 4,
+    "native_mode_restart_verified": true,
+    "native_restart_mode": "运行",
+    "native_f3_verified": true,
+    "native_local_results_verified": true,
+    "skin_palette_and_original_icons": true,
+    "published_qq2009_menu_verified": true,
+    "network_queries_submitted": false,
+    "original_dynamic_pixel_comparison": false,
+    "publish_data_preserved": {
+      "H:\\VStart\\publish": 17,
+      "H:\\VStart\\dist\\VStart": 17
+    }
+  },
+  "support_window": {
+    "info_only": true,
+    "homepage_write_removed": true,
+    "advertisement_url_removed": true,
+    "advertisement_artwork_removed": true,
+    "author": "雪舞",
+    "contact_email": "784055837@qq.com",
+    "native_author_and_email_verified": true,
+    "native_close_button_verified": true,
+    "homepage_registry_unchanged": true,
+    "packaging_preserved": {
+      "H:\\VStart\\publish": 17,
+      "H:\\VStart\\dist\\VStart": 17
+    }
+  },
+  "miniclock_section_removed": {
+    "original_controls": 158,
+    "application_controls": 153,
+    "application_checkboxes": 55,
+    "download_and_intro_actions_removed": true,
+    "generator_preserves_removal": true,
+    "native_basic_page_verified": true,
+    "native_appearance_page_verified": true,
+    "packaging_preserved": {
+      "H:\\VStart\\publish": 17,
+      "H:\\VStart\\dist\\VStart": 17
+    }
+  },
+  "settings_page_repaint": {
+    "reproduced_before_fix": true,
+    "transition": "TrayStart -> 外观设定",
+    "skin": "QQ2009",
+    "group_background_erased": true,
+    "visible_page_and_children_redrawn": true,
+    "native_after_fix_verified": true,
+    "ctest_groups_passed": 8,
+    "packaging_preserved": {
+      "H:\\VStart\\publish": 17,
+      "H:\\VStart\\dist\\VStart": 17
+    }
   }
 }
