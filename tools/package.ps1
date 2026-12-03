@@ -3,6 +3,11 @@ $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
 $taskOutput = if ($OutputDirectory) { [System.IO.Path]::GetFullPath($OutputDirectory) } else { Join-Path $taskRoot 'dist\VStart' }
 New-Item -ItemType Directory -Path $taskOutput -Force | Out-Null
+# Remove the retired support advertisement from existing release directories.
+$taskRetiredSupport = Join-Path $taskOutput 'About\support.gif'
+if (Test-Path -LiteralPath $taskRetiredSupport -PathType Leaf) {
+    Remove-Item -LiteralPath $taskRetiredSupport -Force
+}
 $taskAssets = Join-Path $taskRoot 'assets'
 foreach ($taskAsset in Get-ChildItem -LiteralPath $taskAssets -Recurse -File) {
     $taskRelative = $taskAsset.FullName.Substring($taskAssets.Length).TrimStart('\')

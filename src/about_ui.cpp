@@ -175,9 +175,8 @@ struct About {
   }
 };
 struct SupportDialog {
-  HWND window{}, check{};
-  HFONT font{}, headline{}, link{};
-  Bitmap picture;
+  HWND window{};
+  HFONT font{}, headline{};
   bool done = false;
   static LRESULT CALLBACK procedure(HWND h, UINT m, WPARAM w, LPARAM l) {
     auto self = reinterpret_cast<SupportDialog*>(GetWindowLongPtrW(h, GWLP_USERDATA));
@@ -188,42 +187,17 @@ struct SupportDialog {
     }
     if (!self)
       return DefWindowProcW(h, m, w, l);
-    if (m == WM_PAINT) {
-      PAINTSTRUCT paint{};
-      auto dc = BeginPaint(h, &paint);
-      self->picture.draw(dc, 8, 80, 190, 64);
-      EndPaint(h, &paint);
-      return 0;
-    }
     if (m == WM_CTLCOLORSTATIC) {
       auto dc = reinterpret_cast<HDC>(w);
       int id = GetDlgCtrlID(reinterpret_cast<HWND>(l));
       SetBkColor(dc, GetSysColor(COLOR_3DFACE));
-      SetTextColor(dc, id == 101 ? RGB(0, 0, 128) : id == 102 ? RGB(0, 0, 255) : 0);
+      SetTextColor(dc, id == 101 ? RGB(0, 0, 128) : RGB(0, 0, 0));
       return reinterpret_cast<LRESULT>(GetSysColorBrush(COLOR_3DFACE));
     }
     if (m == WM_COMMAND) {
       if (LOWORD(w) == IDOK || LOWORD(w) == IDCANCEL)
         self->done = true;
-      else if (LOWORD(w) == 102)
-        ShellExecuteW(h, L"open", L"http://www.2345.co/?ysqd", nullptr, nullptr, SW_SHOWNORMAL);
       return 0;
-    }
-    if (m == WM_SETCURSOR || m == WM_LBUTTONUP) {
-      POINT p{};
-      GetCursorPos(&p);
-      auto child = WindowFromPoint(p);
-      ScreenToClient(h, &p);
-      RECT picture{8, 80, 198, 144};
-      bool link = PtInRect(&picture, p) || GetDlgCtrlID(child) == 102;
-      if (link && m == WM_SETCURSOR) {
-        SetCursor(LoadCursorW(nullptr, IDC_HAND));
-        return TRUE;
-      }
-      if (link && m == WM_LBUTTONUP) {
-        ShellExecuteW(h, L"open", L"http://www.2345.co/?ysqd", nullptr, nullptr, SW_SHOWNORMAL);
-        return 0;
-      }
     }
     if (m == WM_CLOSE) {
       self->done = true;
@@ -306,17 +280,13 @@ AboutAction show_about(HWND owner, const fs::path& root) {
     PostQuitMessage(static_cast<int>(message.wParam));
   return state.action;
 }
-void show_support(HWND owner, const fs::path& root, bool isolated) {
+void show_support(HWND owner) {
   SupportDialog state;
-  state.picture.load(root / L"About/support.gif");
   state.font =
       CreateFontW(-12, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, GB2312_CHARSET, OUT_DEFAULT_PRECIS,
                   CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH, L"宋体");
   state.headline =
       CreateFontW(-20, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE, GB2312_CHARSET, OUT_DEFAULT_PRECIS,
-                  CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH, L"宋体");
-  state.link =
-      CreateFontW(-16, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, GB2312_CHARSET, OUT_DEFAULT_PRECIS,
                   CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH, L"宋体");
   WNDCLASSW wc{};
   wc.lpfnWndProc = SupportDialog::procedure;
@@ -349,15 +319,13 @@ void show_support(HWND owner, const fs::path& root, bool isolated) {
     SendMessageW(child, WM_SETFONT, reinterpret_cast<WPARAM>(font), FALSE);
     return child;
   };
-  control(L"STATIC", L"有您的支持，音速启动将越走越远！", SS_LEFT, 16, 32, 336, 24, 101,
-          state.headline);
-  control(L"STATIC", L"绿色导航让你上网更放心", SS_NOTIFY, 208, 104, 176, 20, 102, state.link);
-  state.check = control(L"BUTTON", L"支持音速启动，推荐设置“网址之家”为IE主页",
-                        BS_AUTOCHECKBOX | WS_TABSTOP, 16, 160, 340, 17, 103, state.font);
-  CheckDlgButton(h, 103, BST_CHECKED);
-  control(L"STATIC", L"(如果有杀毒软件阻止音速启动修改注册表，请点击允许)", SS_LEFT, 32, 184, 330,
-          16, 104, state.font);
-  auto ok = control(L"BUTTON", L"确定", BS_DEFPUSHBUTTON | WS_TABSTOP, 288, 224, 81, 25, IDOK,
+  control(L"STATIC", L"感谢支持音速启动！", SS_LEFT, 20, 24, 346, 28, 101, state.headline);
+  control(L"STATIC", L"感谢您使用和支持音速启动。", SS_LEFT, 20, 68, 346, 18, 102, state.font);
+  control(L"BUTTON", L" 作者信息 ", BS_GROUPBOX, 16, 100, 354, 88, 103, state.font);
+  control(L"STATIC", L"作者：雪舞", SS_LEFT, 32, 124, 322, 18, 104, state.font);
+  control(L"STATIC", L"联系邮箱：784055837@qq.com", SS_LEFT, 32, 152, 322, 18, 105, state.font);
+  control(L"STATIC", L"欢迎反馈使用建议。", SS_LEFT, 20, 204, 260, 18, 106, state.font);
+  auto ok = control(L"BUTTON", L"关闭", BS_DEFPUSHBUTTON | WS_TABSTOP, 288, 224, 81, 25, IDOK,
                     state.font);
   EnableWindow(owner, FALSE);
   ShowWindow(h, SW_SHOWNORMAL);
@@ -370,20 +338,10 @@ void show_support(HWND owner, const fs::path& root, bool isolated) {
       DispatchMessageW(&message);
     }
   }
-  // Original frmWelcome unload handler 0x663D50 applies only a checked selection.
-  // QA instances use the same registry operation in an isolated per-root branch.
-  if (state.done && IsDlgButtonChecked(h, 103) == BST_CHECKED) {
-    auto key = isolated ? L"Software\\VStartReplicaTests\\" + md5(root.wstring()) + L"\\IE\\Main"
-                        : std::wstring(L"Software\\Microsoft\\Internet Explorer\\Main");
-    constexpr wchar_t homepage[] = L"http://www.2345.co/?ysqd";
-    RegSetKeyValueW(HKEY_CURRENT_USER, key.c_str(), L"Start Page", REG_SZ, homepage,
-                    sizeof(homepage));
-  }
   EnableWindow(owner, TRUE);
   DestroyWindow(h);
   DeleteObject(state.font);
   DeleteObject(state.headline);
-  DeleteObject(state.link);
   SetActiveWindow(owner);
   if (status == 0)
     PostQuitMessage(static_cast<int>(message.wParam));

@@ -169,7 +169,7 @@ void Application::main_menu(POINT p) {
     command(CSkins);
     break;
   case MainSupport:
-    show_support(window, model.root, isolated_);
+    show_support(window);
     break;
   case MainAbout:
     command(CAbout);
@@ -403,7 +403,7 @@ void Application::command(int command_id) {
     if (action == AboutAction::Update)
       command(CUpdate);
     else if (action == AboutAction::Support)
-      show_support(window, model.root, isolated_);
+      show_support(window);
   } else if (command_id == CWeather)
     open_plugin(L"MyWeather", model.root, window, isolated_);
   else if (command_id == CClock)

@@ -8,10 +8,14 @@
   "close_button_verified": true,
   "caption_close_verified": true,
   "support_window_verified": true,
-  "support_isolated_registry_verified": true,
   "actual_ie_homepage_unchanged": true,
   "whole_image_pixel_diff_measured": false,
   "replica_author": "雪舞",
   "contact_email": "784055837@qq.com",
-  "author_and_email_visible_verified": true
+  "author_and_email_visible_verified": true,
+  "support_info_only": true,
+  "support_advertisement_removed": true,
+  "support_homepage_write_removed": true,
+  "support_author_and_email_visible_verified": true,
+  "support_close_button_verified": true
 }
