@@ -77,5 +77,6 @@ inline constexpr UINT CheckUpdates = WM_APP + 61;
 inline constexpr UINT StartTasks = WM_APP + 62;
 inline constexpr UINT SubmitSearch = WM_APP + 63;
 inline constexpr UINT OpenSearch = WM_APP + 64;
+inline constexpr UINT ItemStyleChanged = WM_APP + 65;
 } // namespace app_message
 } // namespace vs::ui_detail

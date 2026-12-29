@@ -28,13 +28,17 @@ void Application::context(POINT p) {
     main_menu(p);
     return;
   }
-  if (hi >= 0 && hits_[hi].kind == Item && hits_[hi].index >= 0) {
-    auto [b, i] = visible_items_[hits_[hi].index];
+  // A menu runs a nested message loop. Keep the target, not an index into a
+  // hit list that may be rebuilt by WM_PAINT while the menu is open.
+  const auto target = hits_[hi];
+  const bool on_shortcut = target.kind == Item && target.index >= 0;
+  if (on_shortcut) {
+    auto [b, i] = visible_items_[target.index];
     bar_ = b;
     selected_ = i;
   }
   SkinMenu menu(*skin_, font_);
-  bool on_bar_header = hi >= 0 && hits_[hi].kind == BarHeader;
+  bool on_bar_header = target.kind == BarHeader;
   auto add = [&](int id, const wchar_t* title) {
     COLORREF color = RGB(0, 0, 0);
     if (id == CDelete || id == CDeleteCategory || (id == CDeleteBar && !on_bar_header))
@@ -43,7 +47,7 @@ void Application::context(POINT p) {
       color = RGB(0, 0, 255);
     menu.add(id, title, color, command_available(id));
   };
-  if (selected_item()) {
+  if (on_shortcut && selected_item()) {
     add(CRun, L"打开(&O)");
     add(COpenFolder, L"打开所在文件夹");
     add(CEdit, L"属性(&P)");
@@ -81,13 +85,23 @@ void Application::context(POINT p) {
   add(CRepair, L"修复程序...");
   add(CAbout, L"关于音速启动");
   add(CExit, L"退出(&X)");
+  KillTimer(window, timer_id::HoverSwitch);
   menu_open_ = true;
   active_menu_ = &menu;
   auto result = menu.track(window, p);
   active_menu_ = nullptr;
   menu_open_ = false;
-  if (result)
+  if (result && command_available(result)) {
+    if (target.kind == ClassTab && !select_category(target.index))
+      return;
+    if (on_bar_header && bar_ != target.index && !select_bar(target.index))
+      return;
+    if (target.kind != Item) {
+      selected_ = -1;
+      sync_browser();
+    }
     command(static_cast<int>(result));
+  }
   InvalidateRect(window, nullptr, FALSE);
 }
 
@@ -286,6 +300,8 @@ void Application::command(int command_id) {
         new_bar.title = fields[0].value;
         model.categories[category_].bars.push_back(new_bar);
         bar_ = static_cast<int>(model.categories[category_].bars.size()) - 1;
+        selected_ = -1;
+        scroll_ = 0;
       } else if (bar)
         bar->title = fields[0].value;
       model.categories[category_].dirty = true;
@@ -296,6 +312,9 @@ void Application::command(int command_id) {
                     MB_YESNO | MB_ICONQUESTION) == IDYES) {
       model.categories[category_].bars.erase(model.categories[category_].bars.begin() + bar_);
       bar_ = 0;
+      scroll_ = 0;
+      selected_ = -1;
+      model.config.set(L"LastBar", L"CLass" + std::to_wstring(category_ + 1), 1);
       model.categories[category_].dirty = true;
     }
   } else if (command_id == CNewCategory || command_id == CRenameCategory) {
@@ -308,6 +327,8 @@ void Application::command(int command_id) {
         if (creating) {
           category_ = static_cast<int>(create_category(model, *title));
           bar_ = 0;
+          selected_ = -1;
+          scroll_ = 0;
         } else
           rename_category(model, category_, *title);
       } catch (const std::exception& error) {
@@ -324,6 +345,7 @@ void Application::command(int command_id) {
                     MB_YESNO | MB_ICONQUESTION) == IDYES) {
       remove_category(model, category_);
       category_ = bar_ = 0;
+      scroll_ = 0;
       selected_ = -1;
     }
   } else if (command_id == CCategoryManager)

@@ -6,6 +6,7 @@
 #include <iomanip>
 #include <locale>
 #include <sstream>
+#include <thread>
 
 namespace vs {
 namespace {
@@ -249,9 +250,8 @@ std::wstring adapt_weather_forecast(const std::wstring& json, const WeatherPlace
     result += L"<string>" + xml_escape(field) + L"</string>";
   return result + L"</ArrayOfString>";
 }
-std::pair<WeatherData, std::wstring> fetch_weather(const std::wstring& city,
-                                                   const std::wstring& province,
-                                                   const std::wstring& date, WeatherHttp http) {
+WeatherResult fetch_weather(const std::wstring& city, const std::wstring& province,
+                            const std::wstring& date, WeatherHttp http) {
   WeatherData failed;
   failed.city = city;
   failed.province = province;
@@ -273,5 +273,19 @@ std::pair<WeatherData, std::wstring> fetch_weather(const std::wstring& city,
   } catch (const std::exception&) {
     return {failed, {}};
   }
+}
+
+std::future<WeatherResult> request_weather(std::wstring city, std::wstring province,
+                                           std::wstring date, WeatherHttp http) {
+  // Unlike std::async, dropping this future does not join a blocking WinINet call.
+  // The worker owns its inputs and never touches a window, a file or a UI object.
+  std::packaged_task<WeatherResult()> task([city = std::move(city), province = std::move(province),
+                                            date = std::move(date),
+                                            http = std::move(http)]() mutable {
+    return fetch_weather(city, province, date, std::move(http));
+  });
+  auto result = task.get_future();
+  std::thread(std::move(task)).detach();
+  return result;
 }
 } // namespace vs

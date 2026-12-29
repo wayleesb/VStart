@@ -37,6 +37,10 @@ public:
 
 private:
   std::wstring text_;
+  // Keep the original text for saving comments, ordering and unknown keys.
+  using Index = std::map<std::pair<std::wstring, std::wstring>, std::wstring>;
+  mutable std::optional<Index> index_;
+  Index parse() const;
 };
 
 struct Shortcut {

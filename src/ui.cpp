@@ -1,5 +1,6 @@
 #include "ui.h"
 #include "folder.h"
+#include "settings_catalog.h"
 #include "ui_helpers.h"
 #include "ui_ids.h"
 #include "update.h"
@@ -22,22 +23,33 @@ Application::Application(fs::path root, bool isolated)
     : model(std::move(root)), icons_(model), isolated_(isolated) {
   window_class_ = dde_service(L"VStart.Native", model.root, isolated_);
   weather_image_.load(model.root / L"Icons/wIcon/nothing.png");
-  auto configured_font = [&](const wchar_t* prefix) {
-    auto name = model.config.get(L"Config", std::wstring(prefix) + L"Name", L"宋体");
-    int size =
-        std::clamp(model.config.integer(L"Config", std::wstring(prefix) + L"Size", 9), 6, 72);
-    return CreateFontW(-MulDiv(size, 96, 72), 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
-                       GB2312_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY,
-                       DEFAULT_PITCH, name.c_str());
-  };
-  font_ = configured_font(L"ShortFont");
-  bar_font_ = configured_font(L"BarFont");
-  class_font_ = configured_font(L"ClassFont");
-  command_font_ = configured_font(L"CommandFont");
+  load_fonts();
   bold_ =
       CreateFontW(-12, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE, GB2312_CHARSET, OUT_DEFAULT_PRECIS,
                   CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH, L"宋体");
   load_skin(model.config.get(L"XList", L"Skin", L"默认"));
+}
+
+void Application::load_fonts() {
+  auto replace_font = [&](HFONT& font, const wchar_t* prefix, HWND control = nullptr) {
+    auto name = model.config.get(L"Config", std::wstring(prefix) + L"Name", L"宋体");
+    int size =
+        std::clamp(model.config.integer(L"Config", std::wstring(prefix) + L"Size", 9), 6, 72);
+    auto next = CreateFontW(-MulDiv(size, 96, 72), 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
+                            GB2312_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
+                            DEFAULT_QUALITY, DEFAULT_PITCH, name.c_str());
+    if (!next)
+      return;
+    if (control)
+      SendMessageW(control, WM_SETFONT, reinterpret_cast<WPARAM>(next), TRUE);
+    if (font)
+      DeleteObject(font);
+    font = next;
+  };
+  replace_font(font_, L"ShortFont", search_);
+  replace_font(bar_font_, L"BarFont");
+  replace_font(class_font_, L"ClassFont");
+  replace_font(command_font_, L"CommandFont");
 }
 
 Application::~Application() {
@@ -248,7 +260,7 @@ void Application::layout() {
 
 void Application::sync_browser() {
   auto bar = active_bar();
-  bool visible = bar && !bar->web_url.empty() && query_.empty();
+  bool visible = bar && !bar->web_url.empty();
   if (!visible) {
     if (browser_)
       browser_->position({0, 0, 1, 1}, false);
@@ -307,8 +319,14 @@ void Application::save_position() {
 void Application::on_timer(UINT_PTR timer) {
   if (timer == timer_id::Clock) {
     tick_tasks();
-    RECT top{0, 25, width_, 85};
-    InvalidateRect(window, &top, FALSE);
+    SYSTEMTIME now{};
+    GetLocalTime(&now);
+    if (panel_time_ !=
+        format_panel_time(now, model.config.get(L"Config", L"FormatTime", L"m月d日 week time"))) {
+      int y = skin_->coordinate(L"TimeCapTop", height_, 38);
+      RECT top{0, y, width_, y + 16};
+      InvalidateRect(window, &top, FALSE);
+    }
     if (model.config.flag(L"XList", L"ShowWeather") && weather_.state == WeatherState::Ready &&
         weather_.date != weather_date())
       refresh_weather(true);
@@ -420,6 +438,12 @@ LRESULT Application::handle(UINT message, WPARAM wparam, LPARAM lparam) {
     return 0;
   case app_message::OpenSearch:
     search_dialog();
+    return 0;
+  case app_message::ItemStyleChanged:
+    if (wparam)
+      load_fonts();
+    scroll_ = 0;
+    InvalidateRect(window, nullptr, FALSE);
     return 0;
   case WM_CONTEXTMENU:
     context({GET_X_LPARAM(lparam), GET_Y_LPARAM(lparam)});

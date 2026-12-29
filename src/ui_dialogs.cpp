@@ -188,6 +188,9 @@ void Application::backup(bool restore, HWND dialog_owner) {
     model.backup(model.root / L"BackUp/before-restore.vbak");
     model.restore(*p);
     reload_tasks();
+    load_fonts();
+    refresh_weather();
+    scroll_ = 0;
     category_ = bar_ = 0;
     selected_ = -1;
     load_skin(model.config.get(L"XList", L"Skin", L"默认"));

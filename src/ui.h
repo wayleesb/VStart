@@ -53,7 +53,7 @@ private:
   HFONT font_ = nullptr, bold_ = nullptr;
   HFONT bar_font_ = nullptr, class_font_ = nullptr, command_font_ = nullptr;
   HWND search_ = nullptr, tooltip_ = nullptr;
-  std::wstring query_;
+  std::wstring panel_time_;
   int category_ = 0;
   int bar_ = 0;
   int scroll_ = 0;
@@ -89,6 +89,7 @@ private:
 
   // Window setup and event dispatch.
   void initialize_window();
+  void load_fonts();
   void register_keys();
   void load_skin(const std::wstring& name);
   void layout();
@@ -113,12 +114,13 @@ private:
 
   // Mouse, keyboard and shortcut activation (ui_input.cpp).
   bool handle_key(WPARAM key);
+  bool select_category(int index);
   void on_mouse_move(POINT position, WPARAM key_state);
   void on_mouse_release(POINT position);
   void on_mouse_wheel(int delta);
   void on_hotkey(size_t index);
   void click(int index, bool double_click = false);
-  void select_bar(int index);
+  bool select_bar(int index);
   void execute(const Shortcut& item);
   Bar* active_bar();
   Shortcut* selected_item();

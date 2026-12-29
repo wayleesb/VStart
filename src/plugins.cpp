@@ -7,12 +7,11 @@
 #include <memory>
 #include <richedit.h>
 #include <shellapi.h>
-#include <thread>
 #include <windowsx.h>
 
 namespace vs {
 namespace {
-constexpr UINT WeatherDone = WM_APP + 40;
+constexpr UINT_PTR WeatherTimer = 3;
 std::wstring title_for(std::wstring name) {
   if (name == L"EasyPanel")
     return L"简易收集面板";
@@ -47,7 +46,7 @@ struct PluginWindow {
   bool clock_top = false, clock_seconds = false, isolated = false;
   int clock_alpha = 255;
   bool close_quit = false;
-  std::jthread worker;
+  std::future<WeatherResult> weather_request;
   PluginWindow(fs::path r, std::wstring n)
       : root(std::move(r)), name(std::move(n)),
         config(root / L"Plugins" / (name == L"Calendar" ? L"万年历" : name) / L"Setup.ini") {}
@@ -100,22 +99,34 @@ struct PluginWindow {
           return 0;
         };
         SendMessageW(edit, EM_STREAMIN, SF_RTF, reinterpret_cast<LPARAM>(&stream));
-      } else
-        SetWindowTextW(edit, widen(bytes).c_str());
+        if (stream.dwError)
+          throw std::runtime_error("Cannot read EasyPanel notes");
+      } else if (!SetWindowTextW(edit, widen(bytes).c_str()))
+        throw std::runtime_error("Cannot read EasyPanel notes");
     }
+    SendMessageW(edit, EM_SETMODIFY, FALSE, 0);
   }
   void save_notes() {
+    if (!SendMessageW(edit, EM_GETMODIFY, 0, 0))
+      return;
     std::string bytes;
     EDITSTREAM stream{};
     stream.dwCookie = reinterpret_cast<DWORD_PTR>(&bytes);
     stream.pfnCallback = [](DWORD_PTR cookie, LPBYTE buffer, LONG cb, LONG* written) -> DWORD {
       auto out = reinterpret_cast<std::string*>(cookie);
-      out->append(reinterpret_cast<char*>(buffer), cb);
+      try {
+        out->append(reinterpret_cast<char*>(buffer), cb);
+      } catch (const std::exception&) {
+        return ERROR_NOT_ENOUGH_MEMORY;
+      }
       *written = cb;
       return 0;
     };
     SendMessageW(edit, EM_STREAMOUT, SF_RTF, reinterpret_cast<LPARAM>(&stream));
+    if (stream.dwError || bytes.empty())
+      throw std::runtime_error("Cannot export EasyPanel notes");
     atomic_write(root / L"Plugins/EasyPanel/New.bak", bytes);
+    SendMessageW(edit, EM_SETMODIFY, FALSE, 0);
   }
   void save_clock(const std::wstring& key, const std::wstring& value) {
     save_clock_setting(root, isolated, key, value);
@@ -127,31 +138,36 @@ struct PluginWindow {
       save_clock(L"Top", std::to_wstring(position.top * 15));
     }
   }
+  std::wstring weather_city() const {
+    auto value = trim(control_text(city));
+    return value.empty() ? L"上海" : value;
+  }
   void weather() {
-    if (worker.joinable())
+    if (weather_request.valid())
       return;
-    auto value = control_text(city);
-    if (value.empty())
-      value = L"上海";
-    EnableWindow(GetDlgItem(window, 12), FALSE);
-    HWND target = window;
-    auto templates = root / L"Plugins/MyWeather/Templates";
+    auto value = weather_city();
     Ini main_config(root / L"Files/Config.ini");
     auto province = value == main_config.get(L"XList", L"CityName")
                         ? main_config.get(L"XList", L"ShengName") : L"";
-    worker = std::jthread([target, templates, value, province]() {
-      auto result = std::make_unique<WeatherPage>();
-      try {
-        auto [data, xml] = fetch_weather(value, province, weather_date());
-        *result = weather_page(templates, value, xml);
-      } catch (const std::exception&) {
-        // Missing resources are reported on the UI thread.
-        result->html.clear();
-      }
-      if (IsWindow(target) &&
-          PostMessageW(target, WeatherDone, 0, reinterpret_cast<LPARAM>(result.get())))
-        result.release();
-    });
+    weather_request = request_weather(value, province, weather_date());
+    if (!SetTimer(window, WeatherTimer, 100, nullptr)) {
+      weather_request = {};
+      throw std::runtime_error("Cannot start weather timer");
+    }
+    EnableWindow(GetDlgItem(window, 12), FALSE);
+  }
+  void receive_weather() {
+    if (!weather_request.valid() ||
+        weather_request.wait_for(std::chrono::seconds(0)) != std::future_status::ready)
+      return;
+    KillTimer(window, WeatherTimer);
+    EnableWindow(GetDlgItem(window, 12), TRUE);
+    auto [data, xml] = weather_request.get();
+    if (data.city != weather_city())
+      return;
+    show_weather(weather_page(root / L"Plugins/MyWeather/Templates", data.city, xml));
+    config.set(L"Main", L"City", data.city);
+    config.save();
   }
   void show_weather(const WeatherPage& page) {
     if (page.html.empty())
@@ -192,7 +208,15 @@ struct PluginWindow {
         LoadLibraryW(L"Msftedit.dll");
         edit = control(MSFTEDIT_CLASS, L"", ES_MULTILINE | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP,
                        4, 4, 400, 300, 10);
-        load_notes();
+        if (!edit)
+          throw std::runtime_error("Cannot create EasyPanel editor");
+        try {
+          load_notes();
+        } catch (...) {
+          SendMessageW(edit, EM_SETREADONLY, TRUE, 0);
+          SendMessageW(edit, EM_SETMODIFY, FALSE, 0);
+          throw;
+        }
         SetTimer(window, 2, 10000, nullptr);
       } else if (name == L"MyWeather") {
         control(L"STATIC", L"城市：", 0, 10, 14, 45, 20, 0);
@@ -326,19 +350,10 @@ struct PluginWindow {
         return 0;
       }
       return 0;
-    case WeatherDone: {
-      std::unique_ptr<WeatherPage> result(reinterpret_cast<WeatherPage*>(l));
-      if (worker.joinable())
-        worker.join();
-      worker = std::jthread{};
-      EnableWindow(GetDlgItem(window, 12), TRUE);
-      show_weather(*result);
-      config.set(L"Main", L"City", control_text(city));
-      config.save();
-      return 0;
-    }
     case WM_TIMER:
-      if (w == 2)
+      if (w == WeatherTimer)
+        receive_weather();
+      else if (w == 2)
         save_notes();
       else if (w == 1)
         InvalidateRect(window, nullptr, TRUE);
@@ -388,13 +403,10 @@ struct PluginWindow {
     case WM_DESTROY: {
       if (name == L"LCDClock")
         clock_position();
-      if (worker.joinable())
-        worker.join();
-      MSG pending{};
-      while (PeekMessageW(&pending, window, WeatherDone, WeatherDone, PM_REMOVE))
-        delete reinterpret_cast<WeatherPage*>(pending.lParam);
       weather_browser.reset();
       if (name == L"MyWeather") {
+        KillTimer(window, WeatherTimer);
+        weather_request = {};
         std::error_code error;
         fs::remove(root / L"Plugins/MyWeather/tmp.htm", error);
       }
@@ -412,18 +424,16 @@ struct PluginWindow {
   }
 };
 HWND create_plugin(const std::wstring& n, const fs::path& root, HWND owner, bool quit, int show,
-                   bool inspect = false, bool isolated = false) {
-  static bool registered = false;
-  if (!registered) {
-    WNDCLASSW wc{};
-    wc.hInstance = GetModuleHandleW(nullptr);
-    wc.lpfnWndProc = PluginWindow::proc;
-    wc.lpszClassName = L"VStart.Plugin";
-    wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
-    wc.hbrBackground = GetSysColorBrush(COLOR_3DFACE);
-    RegisterClassW(&wc);
-    registered = true;
-  }
+                   bool inspect = false, bool isolated = false,
+                   const wchar_t* window_class = L"VStart.Plugin") {
+  WNDCLASSW wc{};
+  wc.hInstance = GetModuleHandleW(nullptr);
+  wc.lpfnWndProc = PluginWindow::proc;
+  wc.lpszClassName = window_class;
+  wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
+  wc.hbrBackground = GetSysColorBrush(COLOR_3DFACE);
+  if (!RegisterClassW(&wc) && GetLastError() != ERROR_CLASS_ALREADY_EXISTS)
+    return nullptr;
   auto name = n == L"万年历" ? L"Calendar" : n;
   auto p = new PluginWindow(root, name);
   p->close_quit = quit;
@@ -435,7 +445,7 @@ HWND create_plugin(const std::wstring& n, const fs::path& root, HWND owner, bool
                : name == L"Calendar" ? 270
                                      : 360;
   auto h = CreateWindowExW(
-      inspect ? WS_EX_APPWINDOW : WS_EX_TOOLWINDOW, L"VStart.Plugin", title_for(name).c_str(),
+      inspect ? WS_EX_APPWINDOW : WS_EX_TOOLWINDOW, window_class, title_for(name).c_str(),
       name == L"LCDClock" ? WS_POPUP : WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, width,
       height, owner, nullptr, GetModuleHandleW(nullptr), p);
   if (!h) {
@@ -475,7 +485,26 @@ void open_plugin(const std::wstring& name, const fs::path& root, HWND owner, boo
 }
 int run_plugin(const std::wstring& name, const fs::path& root, int show, bool inspect,
                bool isolated) {
-  auto plugin = create_plugin(name, root, nullptr, true, show, inspect, isolated);
+  std::wstring window_class = L"VStart.Plugin";
+  std::unique_ptr<void, decltype(&CloseHandle)> notes_instance(nullptr, CloseHandle);
+  if (name == L"EasyPanel") {
+    // One writer per portable data directory, including simultaneous launches.
+    window_class = dde_service(L"VStart.EasyPanel", fs::weakly_canonical(root), true);
+    HANDLE instance = CreateMutexW(nullptr, FALSE, window_class.c_str());
+    if (!instance)
+      throw std::runtime_error("Cannot open EasyPanel instance");
+    const bool exists = GetLastError() == ERROR_ALREADY_EXISTS;
+    notes_instance.reset(instance);
+    if (exists) {
+      if (auto existing = FindWindowW(window_class.c_str(), nullptr)) {
+        ShowWindowAsync(existing, SW_RESTORE);
+        SetForegroundWindow(existing);
+      }
+      return 0;
+    }
+  }
+  auto plugin =
+      create_plugin(name, root, nullptr, true, show, inspect, isolated, window_class.c_str());
   if (!plugin)
     return 1;
   MSG m;

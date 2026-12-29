@@ -6,6 +6,7 @@
 #include "startup_lock_ui.h"
 #include "system.h"
 #include "ui_helpers.h"
+#include "ui_ids.h"
 #include <algorithm>
 #include <commctrl.h>
 #include <commdlg.h>
@@ -767,7 +768,6 @@ public:
   int selection = 0;
   std::wstring names[4], sizes[4];
   int widths[5]{}, original[5]{};
-  static constexpr int Defaults[5] = {16, 24, 69, 48, 118};
   static constexpr const wchar_t* FontKeys[4] = {L"ShortFont", L"BarFont", L"ClassFont",
                                                  L"CommandFont"};
   SettingsAuxiliary(SettingsWindow& owner, bool font_mode) : parent(owner), fonts(font_mode) {}
@@ -804,11 +804,7 @@ public:
         DeleteObject(preview_font);
       preview_font = next;
     } else {
-      SetScrollRange(get(L"HS1"), SB_CTL,
-                     selection < 2    ? 16
-                     : selection == 4 ? 48
-                                      : 32,
-                     255, FALSE);
+      SetScrollRange(get(L"HS1"), SB_CTL, minimum_item_width(selection), 255, FALSE);
       SetScrollPos(get(L"HS1"), SB_CTL, widths[selection], TRUE);
       SetWindowTextW(get(L"lbWidth"), std::to_wstring(widths[selection]).c_str());
       InvalidateRect(get(L"List1"), nullptr, TRUE);
@@ -864,33 +860,28 @@ public:
           parent.model.config.set(L"ItemWidth", L"W" + std::to_wstring(i + 1), widths[i]);
       parent.model.config.save();
       done = true;
-      InvalidateRect(GetWindow(parent.window, GW_OWNER), nullptr, FALSE);
+      SendMessageW(GetWindow(parent.window, GW_OWNER), ui_detail::app_message::ItemStyleChanged,
+                   fonts, 0);
     } else if (name == L"cmdDefault" || name == L"cmdReturn") {
       for (int i = 0; i < 5; ++i)
-        widths[i] = name == L"cmdDefault" ? Defaults[i] : original[i];
+        widths[i] = name == L"cmdDefault" ? item_widths[i] : original[i];
       update();
     }
   }
   void draw_preview(const DRAWITEMSTRUCT& item) {
     auto rect = item.rcItem;
     ui_detail::fill_rect(item.hDC, rect, RGB(255, 255, 255));
-    int w = std::max(selection < 2 ? 20 : 36, widths[selection]);
-    bool small_icons = selection < 2, hide = selection == 1 || selection == 3,
-         right = selection == 4;
-    int h = small_icons ? 24 : right ? 40 : hide ? 40 : 60;
+    auto grid = shortcut_grid(selection, widths[selection], rect);
     auto old = SelectObject(item.hDC, parent.font);
     SetBkMode(item.hDC, TRANSPARENT);
     SetTextColor(item.hDC, RGB(0, 0, 0));
     for (int i = 0; i < 12; ++i) {
-      int columns = std::max(1, static_cast<int>((rect.right - rect.left) / w));
-      int x = (i % columns) * w, y = (i / columns) * h;
-      DrawIconEx(item.hDC, x, y, ui_detail::application_icon(small_icons ? 16 : 32),
-                 small_icons ? 16 : 32, small_icons ? 16 : 32, 0, nullptr, DI_NORMAL);
-      if (!hide) {
-        RECT title{x + (small_icons ? 20
-                        : right     ? 36
-                                    : 0),
-                   y + (small_icons || right ? 0 : 32), x + w, y + h};
+      int x = grid.column_x(i), y = i / grid.columns * grid.height;
+      DrawIconEx(item.hDC, x, y, ui_detail::application_icon(grid.icon), grid.icon, grid.icon, 0,
+                 nullptr, DI_NORMAL);
+      if (!grid.hide_title) {
+        RECT title{x + (grid.right_title ? grid.icon + 4 : 0), y + (grid.right_title ? 0 : 32),
+                   x + grid.width, y + grid.height};
         DrawTextW(item.hDC, L"3L工作室", -1, &title, DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS);
       }
     }
@@ -955,11 +946,7 @@ public:
         default:
           return 0;
         }
-        self->widths[self->selection] = std::clamp(value,
-                                                   self->selection < 2    ? 16
-                                                   : self->selection == 4 ? 48
-                                                                          : 32,
-                                                   255);
+        self->widths[self->selection] = std::clamp(value, minimum_item_width(self->selection), 255);
         self->update();
         return 0;
       }
@@ -1046,6 +1033,7 @@ public:
                                        s.y + CaptionHeight, s.width, height, ex);
     }
     if (fonts) {
+      SetWindowTextW(get(L"Label4"), L"注意：修改字体后，单击“确定”立即生效");
       auto dc = GetDC(window);
       LOGFONTW log{};
       log.lfCharSet = DEFAULT_CHARSET;
@@ -1070,7 +1058,9 @@ public:
       SendMessageW(get(L"cboIcon"), CB_SETCURSEL, 0, 0);
       for (int i = 0; i < 5; ++i)
         original[i] = widths[i] =
-            parent.model.config.integer(L"ItemWidth", L"W" + std::to_wstring(i + 1), Defaults[i]);
+            std::clamp(parent.model.config.integer(L"ItemWidth", L"W" + std::to_wstring(i + 1),
+                                                   item_widths[i]),
+                       minimum_item_width(i), 255);
       SetWindowPos(get(L"lbWidth"), nullptr, 128, 98 + CaptionHeight, 28, 12,
                    SWP_NOZORDER | SWP_NOACTIVATE);
     }

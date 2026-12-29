@@ -5,16 +5,16 @@
   "preserved_data_samples": 9,
   "publish_existing_files_preserved": 17,
   "sha256": {
-    "VStart.exe": "f0d1248e86d29ea386dc4eac20079d099574393ba984516923df16671e68665d",
-    "UpDate.exe": "44d6273230d05b003a2839b3d2c54c100b781050243a762d0ff0b08e24e1caf5",
-    "vsRepair.exe": "206417fc8dd9b6e936866e65cb88a094a381c482a9b751e9f9425e6831e35f8d",
-    "vsEnFolder.exe": "c38bcf32325f89007c3bd1892376e9478cf08cce177d1978434b298cfe1d58b0",
-    "Plugins/EasyPanel/EasyPanel.exe": "9dadc9c517f580b035865c628353427d128031284b28ac05e0d68f00a5abac2c",
-    "Plugins/LCDClock/LCDClock.exe": "8735ccf714d9e8dc45872d7b4e26b25d43d70505dbdbf67c646beae8019ab952",
-    "Plugins/MyWeather/MyWeather.exe": "fdef6874c907460fc47c1da03d3617fd7651fc4bc72dd19fc38c6969da3665f1",
-    "Plugins/SlideShow/SlideShow.exe": "b996666afeec0b60926c74ea28fcbb442b902a9a729347a511076bf107264821",
-    "Plugins/万年历/万年历.exe": "10e5ce749966541192da45f8cf04f772390895834181bd02e3513633d6fbc4f8",
-    "Plugins/webapp1/webappone.exe": "d3b74fa58c1fcc0211aecd1428992a3c98aff89efeb35346a366fbcb8616d5f5"
+    "VStart.exe": "d55abf0615543bb7aab8ad4b232a8db21291b446f86be8b0704172773d124952",
+    "UpDate.exe": "e83e2edfe406c9aa81da05a745ba19e453e296aba70df41774b666cb3666be8c",
+    "vsRepair.exe": "7072fdba4de8f1f020657308321645522f25fa6b4c2a9ee0a5b06459133c29fe",
+    "vsEnFolder.exe": "3d8a71b5854e3aeebfa0e2547fb5ae448edc89532808b9084981c71d682a93c2",
+    "Plugins/EasyPanel/EasyPanel.exe": "c48913c2eed0a616103233bdc396b04d0c6b3d98958a39597b5b72f9e830d5cf",
+    "Plugins/LCDClock/LCDClock.exe": "9f6e07fa3d4e69dfea413787b446a364e71fac1e8483c385d157d8206e5ab8c3",
+    "Plugins/MyWeather/MyWeather.exe": "fe248e6d08ee7b9f0f51c0b7c164b2eeb2213ec7446adbb4979113145006ad23",
+    "Plugins/SlideShow/SlideShow.exe": "dc8a1e60ee4afdc092da77f08a32d734775eff283a745f6aeda0e7b49c07bdfa",
+    "Plugins/万年历/万年历.exe": "c09b5237d73b8dd4adaaad52ef0575013b520eda34a0d02a5f6061a4ecdff33f",
+    "Plugins/webapp1/webappone.exe": "94e757f57eb9cf3933f7ec31e8f66a8907b1ae0e62af3e7b486485fa63b05a7e"
   },
   "skin_menu_rgb_differences": 0,
   "skin_manager_header_sha256": "951d03a2bfb7857c9b35e4181fc469e12c002effd2607109fe61c0df4640ca23",
@@ -25,9 +25,11 @@
     ],
     "province_city_link": "天津 / 宝坻",
     "save_cancel_verified": true,
-    "network_status": 500,
     "background_sha256": "0812b779bb585a4c559555750c7c50e8d97f71760d865bf851a5a74b4363d6af",
-    "original_full_dynamic_comparison": false
+    "original_full_dynamic_comparison": false,
+    "legacy_network_status": 500,
+    "provider": "Open-Meteo",
+    "live_shanghai_verified": true
   },
   "about_window": {
     "pixels": [
@@ -259,6 +261,25 @@
     "packaging_preserved": {
       "H:\\VStart\\publish": 17,
       "H:\\VStart\\dist\\VStart": 17
+    }
+  },
+  "panel_optimization": {
+    "ctest_groups_passed": 9,
+    "settings_checks": 8,
+    "weather_checks": 11,
+    "skins_checked": 8,
+    "pixel_baseline": "a37ae82 default large icons",
+    "offscreen_frames": 72,
+    "frames_with_rgb_or_visible_item_mismatches": 0,
+    "navigation_cases": 120,
+    "original_full_dynamic_pixel_comparison": false,
+    "font_dialog_ok_cancel_and_immediate_refresh_verified": true,
+    "isolated_category_and_bar_deletion_verified": true,
+    "easypanel_single_editor_and_save_failure_verified": true,
+    "weather_pending_request_release_verified": true,
+    "packaging_preserved": {
+      "publish": 17,
+      "dist/VStart": 17
     }
   }
 }

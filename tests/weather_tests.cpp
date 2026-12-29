@@ -34,6 +34,27 @@ int wmain(int argc, wchar_t** argv) {
       std::cout << "FAIL " << name << ": " << e.what() << '\n';
     }
   };
+  test("closing a weather view never waits for an unfinished network read", [] {
+    using namespace std::chrono_literals;
+    std::promise<void> entered, release;
+    auto gate = release.get_future().share();
+    auto pending = request_weather(L"朝阳", L"辽宁", L"2026-12-03", [&entered, gate](const auto&) {
+      entered.set_value();
+      gate.wait_for(5s);
+      return std::wstring(L"{}");
+    });
+    entered.get_future().wait();
+    auto closing =
+        std::async(std::launch::async, [request = std::move(pending)]() mutable { request = {}; });
+    auto status = closing.wait_for(1s);
+    release.set_value();
+    closing.get();
+    require(status == std::future_status::ready, "closing blocked on network");
+    auto completed = request_weather(L"朝阳", L"辽宁", L"2026-12-03", [](const auto& url) {
+      return url.find(L"geocoding") != url.npos ? geo : forecast;
+    });
+    require(completed.get().first.state == WeatherState::Ready, "next request failed");
+  });
   test("same-name cities respect selected province and country", [] {
     auto place = parse_weather_place(geo, L"朝阳", L"辽宁");
     require(place && place->latitude == 41.57, "wrong province or prefix match");

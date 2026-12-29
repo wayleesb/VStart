@@ -37,6 +37,7 @@ void Application::recent_settings() {
 
 void Application::refresh_weather(bool force) {
   if (!model.config.flag(L"XList", L"ShowWeather")) {
+    weather_request_ = {};
     if (weather_card_)
       weather_card_->hide();
     return;
@@ -46,11 +47,8 @@ void Application::refresh_weather(bool force) {
       (force || weather_.state != WeatherState::Ready || weather_.source != L"Open-Meteo")) {
     weather_.state = WeatherState::Loading;
     if (!weather_request_.valid()) {
-      auto city = weather_.city, date = weather_date();
-      auto province = model.config.get(L"XList", L"ShengName");
-      weather_request_ = std::async(std::launch::async, [city, province, date] {
-        return fetch_weather(city, province, date);
-      });
+      weather_request_ =
+          request_weather(weather_.city, model.config.get(L"XList", L"ShengName"), weather_date());
     }
   }
   weather_image_ = Bitmap{};

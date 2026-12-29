@@ -123,8 +123,8 @@ Ini::Ini(fs::path p) : path(std::move(p)) {
   if (fs::exists(path))
     text_ = widen(read_bytes(path));
 }
-std::wstring Ini::get(const std::wstring& section, const std::wstring& key,
-                      const std::wstring& fallback) const {
+Ini::Index Ini::parse() const {
+  Index entries;
   std::wstring current;
   for (auto line : split(text_, L'\n')) {
     line = trim(line);
@@ -135,13 +135,23 @@ std::wstring Ini::get(const std::wstring& section, const std::wstring& key,
       continue;
     }
     auto e = line.find(L'=');
-    if (e != line.npos && current == lower(section) && lower(trim(line.substr(0, e))) == lower(key))
-      return trim(line.substr(e + 1));
+    // The original scan returned the first matching key, including an empty value.
+    if (e != line.npos)
+      entries.try_emplace(std::pair{current, lower(trim(line.substr(0, e)))},
+                          trim(line.substr(e + 1)));
   }
-  return fallback;
+  return entries;
+}
+std::wstring Ini::get(const std::wstring& section, const std::wstring& key,
+                      const std::wstring& fallback) const {
+  if (!index_)
+    index_ = parse();
+  auto it = index_->find({lower(section), lower(key)});
+  return it == index_->end() ? fallback : it->second;
 }
 int Ini::integer(const std::wstring& s, const std::wstring& k, int d) const {
-  return number(get(s, k), d);
+  auto value = get(s, k);
+  return value.empty() ? d : number(value, d);
 }
 bool Ini::flag(const std::wstring& s, const std::wstring& k, bool d) const {
   return integer(s, k, d ? -1 : 0) != 0;
@@ -151,6 +161,7 @@ void Ini::set(const std::wstring& s, const std::wstring& k, int v) {
 }
 void Ini::set(const std::wstring& s, const std::wstring& k, const std::wstring& value) {
   std::wstring result, current;
+  const auto section = lower(s), key = lower(k);
   bool foundSection = false, written = false;
   auto lines = split(text_, L'\n');
   // A terminating newline is a delimiter, not an additional empty INI line.
@@ -161,16 +172,16 @@ void Ini::set(const std::wstring& s, const std::wstring& k, const std::wstring& 
       line.pop_back();
     auto t = trim(line);
     if (!t.empty() && t[0] == L'[') {
-      if (current == lower(s) && !written) {
+      if (current == section && !written) {
         result += k + L"=" + value + L"\r\n";
         written = true;
       }
       current = lower(trim(t.substr(1, t.find(L']') - 1)));
-      if (current == lower(s))
+      if (current == section)
         foundSection = true;
     }
     auto e = t.find(L'=');
-    if (current == lower(s) && e != t.npos && lower(trim(t.substr(0, e))) == lower(k)) {
+    if (current == section && e != t.npos && lower(trim(t.substr(0, e))) == key) {
       if (!written)
         result += t.substr(0, e + 1) + value + L"\r\n";
       written = true;
@@ -182,7 +193,8 @@ void Ini::set(const std::wstring& s, const std::wstring& k, const std::wstring& 
       result += L"[" + s + L"]\r\n";
     result += k + L"=" + value + L"\r\n";
   }
-  text_ = result;
+  text_ = std::move(result);
+  index_.reset();
 }
 void Ini::save() const {
   atomic_write(path, narrow(text_));

@@ -28,6 +28,9 @@ int Application::hit(POINT p) const {
 }
 
 void Application::paint(HDC target) {
+  RECT update{};
+  if (GetClipBox(target, &update) == NULLREGION)
+    return;
   // Snapshot identities before rebuilding hit rectangles. Array indexes can
   // change when a category, skin or expanded bar changes.
   auto minimize_state = button_state(Minimize), skin_state = button_state(ChooseSkin),
@@ -42,6 +45,7 @@ void Application::paint(HDC target) {
   HDC dc = CreateCompatibleDC(target);
   auto bm = CreateCompatibleBitmap(target, std::max(1, width_), std::max(1, height_));
   auto old = SelectObject(dc, bm);
+  IntersectClipRect(dc, update.left, update.top, update.right, update.bottom);
   skin_->frame(dc, width_, height_);
   hits_.clear();
   auto btn = [&](const wchar_t* pre, const wchar_t* image, int kind, ButtonState state) {
@@ -57,14 +61,17 @@ void Application::paint(HDC target) {
     skin_->state_bitmap(dc, L"SearchButton", find_state, search_button);
     add_hit(search_button, Find, 1);
   }
-  SYSTEMTIME t;
-  GetLocalTime(&t);
-  auto date = format_panel_time(t, model.config.get(L"Config", L"FormatTime", L"m月d日 week time"));
   int tx = skin_->coordinate(L"TimeCapLeft", width_, 70),
       ty = skin_->coordinate(L"TimeCapTop", height_, 38);
-  text(dc, date, make_rect(tx, ty, width_ - tx - 10, 16),
-       static_cast<COLORREF>(skin_->value(L"TimeCapColor", 7095552)),
-       DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS, skin_->value(L"TimeCapBold") != 0);
+  auto clock = make_rect(tx, ty, width_ - tx - 10, 16);
+  if (RectVisible(dc, &clock)) {
+    SYSTEMTIME t;
+    GetLocalTime(&t);
+    panel_time_ =
+        format_panel_time(t, model.config.get(L"Config", L"FormatTime", L"m月d日 week time"));
+    text(dc, panel_time_, clock, static_cast<COLORREF>(skin_->value(L"TimeCapColor", 7095552)),
+         DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS, skin_->value(L"TimeCapBold") != 0);
+  }
   auto rr = skin_->rect(L"RecentB", width_, height_);
   if (auto icon = skin_->state_icon(L"S", recent_state))
     DrawIconEx(dc, rr.left, rr.top, icon, rect_width(rr), rect_height(rr), 0, nullptr, DI_NORMAL);
@@ -149,7 +156,7 @@ void Application::paint_list(HDC dc, RECT area) {
   int saved = SaveDC(dc);
   IntersectClipRect(dc, area.left, area.top, area.right, area.bottom);
   int y = area.top;
-  bool filtering = !query_.empty();
+  auto grid = shortcut_grid(model.config, area, static_cast<int>(category.bars.size()));
   for (size_t bi = 0; bi < category.bars.size(); ++bi) {
     auto& b = category.bars[bi];
     RECT header{area.left, y, area.right, y + 20};
@@ -179,59 +186,53 @@ void Application::paint_list(HDC dc, RECT area) {
       add_hit(make_rect(header.left, header.top, 20, 20), Find, 0);
     }
     y += 20;
-    if (static_cast<int>(bi) != bar_ && !filtering)
+    if (static_cast<int>(bi) != bar_)
       continue;
-    int count = 0, cols = model.config.flag(L"Config", L"LargeIcon", true)
-                              ? std::max(1, rect_width(area) * 15 / 1040)
-                              : 1;
-    int cell = cols == 1 && !model.config.flag(L"Config", L"LargeIcon", true) ? 24 : 60;
-    int cw = cols == 1 && !model.config.flag(L"Config", L"LargeIcon", true) ? rect_width(area)
-                                                                            : 1040 / 15;
-    std::vector<int> indices;
-    for (size_t ii = 0; ii < b.items.size(); ++ii) {
-      auto& item = b.items[ii];
-      if (filtering &&
-          lower(item.title() + L" " + item.link()).find(lower(query_)) == std::wstring::npos)
-        continue;
-      indices.push_back(static_cast<int>(ii));
-    }
-    int available = area.bottom - y - static_cast<int>(category.bars.size() - bi - 1) * 20;
-    int rows = static_cast<int>((indices.size() + cols - 1) / cols);
-    int content = rows * cell;
-    int box = filtering ? std::max(0, std::min(content, available)) : std::max(0, available);
-    if (indices.empty() && filtering)
-      box = 0;
-    int start_y = y;
+
+    const int box = grid.viewport;
+    const int count = static_cast<int>(b.items.size());
+    scroll_ = std::clamp(scroll_, 0, grid.max_scroll(count));
+    const int first = scroll_ / grid.height * grid.columns;
+    const int end = std::min(count, (scroll_ + box + grid.height - 1) / grid.height * grid.columns);
+    const RECT viewport{area.left, y, area.right, y + box};
     int s2 = SaveDC(dc);
     IntersectClipRect(dc, area.left, y, area.right, y + box);
-    for (auto ii : indices) {
+    for (int ii = first; ii < end; ++ii) {
+      int x = area.left + grid.column_x(ii);
+      int yy = y + ii / grid.columns * grid.height - scroll_;
+      RECT r{x + 1, yy + 1, x + grid.width - 1, yy + grid.height - 1};
+      RECT clipped{};
+      if (IntersectRect(&clipped, &r, &viewport)) {
+        int id = static_cast<int>(visible_items_.size());
+        visible_items_.push_back({bar_, ii});
+        add_hit(clipped, Item, id);
+      }
+      // Hit testing covers the viewport even when only the clock needs painting.
+      RECT cell{x, yy, x + grid.width, yy + grid.height + 1};
+      if (!RectVisible(dc, &cell))
+        continue;
       auto& item = b.items[ii];
-      int x = area.left + (cell == 24 ? 0 : (count % cols) * 1040 / 15),
-          yy = y + (count / cols) * cell - (static_cast<int>(bi) == bar_ ? scroll_ : 0);
-      RECT r{x + 1, yy + 1, x + cw - 1, yy + cell - 1};
-      bool sel = static_cast<int>(bi) == bar_ && ii == selected_;
-      if (sel) {
+      if (ii == selected_) {
         fill_rect(dc, r, RGB(220, 237, 254));
         frame_rect(dc, r, RGB(128, 180, 224));
       }
-      int icon_size = cell == 24 ? 16 : 32;
-      DrawIconEx(dc, x + (cell == 24 ? 4 : (cw - 32) / 2), yy + 4,
-                 icons_.get(item.icon().empty() ? item.link() : item.icon(), icon_size), icon_size,
-                 icon_size, 0, nullptr, DI_NORMAL);
-      RECT caption =
-          cell == 24 ? make_rect(x + 26, yy + 2, cw - 28, 20) : make_rect(x, yy + 39, cw, 22);
-      if (!model.config.flag(L"Config", L"HideTitle"))
-        text(dc, item.title(), caption, item.color(), DT_SINGLELINE | DT_CENTER | DT_END_ELLIPSIS);
-      RECT clipped{};
-      if (IntersectRect(&clipped, &r, &area) && clipped.bottom > start_y &&
-          clipped.top < start_y + box) {
-        clipped.top = std::max(clipped.top, static_cast<LONG>(start_y));
-        clipped.bottom = std::min(clipped.bottom, static_cast<LONG>(start_y + box));
-        int id = static_cast<int>(visible_items_.size());
-        visible_items_.push_back({static_cast<int>(bi), ii});
-        add_hit(clipped, Item, id);
+      const int inset =
+          grid.right_title ? std::min(4, grid.width - grid.icon) : (grid.width - grid.icon) / 2;
+      auto icon = item.icon();
+      DrawIconEx(dc, x + inset, yy + 4, icons_.get(icon.empty() ? item.link() : icon, grid.icon),
+                 grid.icon, grid.icon, 0, nullptr, DI_NORMAL);
+      if (grid.hide_title)
+        continue;
+      if (grid.right_title) {
+        const int offset = grid.icon + 10;
+        if (grid.width > offset + 2)
+          text(dc, item.title(),
+               make_rect(x + offset, yy + 2, grid.width - offset - 2, grid.height - 4),
+               item.color(), DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS);
+      } else {
+        text(dc, item.title(), make_rect(x, yy + 39, grid.width, 22), item.color(),
+             DT_SINGLELINE | DT_CENTER | DT_END_ELLIPSIS);
       }
-      ++count;
     }
     RestoreDC(dc, s2);
     if (!b.web_url.empty() && b.items.empty()) {

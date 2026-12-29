@@ -1,4 +1,5 @@
 #include "category_ui.h"
+#include "settings_catalog.h"
 #include "ui.h"
 #include "ui_helpers.h"
 #include "ui_ids.h"
@@ -12,32 +13,27 @@ bool Application::handle_key(WPARAM key) {
   if (key == VK_LEFT || key == VK_RIGHT || key == VK_UP || key == VK_DOWN || key == VK_HOME ||
       key == VK_END) {
     if (auto bar = active_bar(); bar && !bar->items.empty()) {
-      int columns = model.config.flag(L"Config", L"LargeIcon", true)
-                        ? std::max(1, (width_ - 7) * 15 / 1040)
-                        : 1;
+      auto grid = shortcut_grid(model.config, skin_->rect(L"List", width_, height_),
+                                static_cast<int>(model.categories[category_].bars.size()));
       int next_index = selected_ < 0 ? 0 : selected_;
       if (key == VK_LEFT)
         --next_index;
       if (key == VK_RIGHT)
         ++next_index;
       if (key == VK_UP)
-        next_index -= columns;
+        next_index -= grid.columns;
       if (key == VK_DOWN)
-        next_index += columns;
+        next_index += grid.columns;
       if (key == VK_HOME)
         next_index = 0;
       if (key == VK_END)
         next_index = static_cast<int>(bar->items.size()) - 1;
       selected_ = std::clamp(next_index, 0, static_cast<int>(bar->items.size()) - 1);
-      auto bounds = skin_->rect(L"List", width_, height_);
-      int viewport_height =
-          rect_height(bounds) - static_cast<int>(model.categories[category_].bars.size()) * 20;
-      int row_height = columns == 1 && !model.config.flag(L"Config", L"LargeIcon", true) ? 24 : 60;
-      int item_top = selected_ / columns * row_height;
+      int item_top = selected_ / grid.columns * grid.height;
       if (item_top < scroll_)
         scroll_ = item_top;
-      if (item_top + row_height > scroll_ + viewport_height)
-        scroll_ = std::max(0, item_top + row_height - viewport_height);
+      else if (item_top + grid.height > scroll_ + grid.viewport)
+        scroll_ = item_top + grid.height - std::max(grid.height, grid.viewport);
       InvalidateRect(window, nullptr, FALSE);
     }
     return true;
@@ -79,15 +75,34 @@ bool Application::handle_key(WPARAM key) {
   return false;
 }
 
-void Application::select_bar(int index) {
+bool Application::select_bar(int index) {
   if (category_ < 0 || category_ >= static_cast<int>(model.categories.size()) || index < 0 ||
       index >= static_cast<int>(model.categories[category_].bars.size()))
-    return;
+    return false;
   bar_ = index;
   selected_ = -1;
   scroll_ = 0;
   model.config.set(L"LastBar", L"CLass" + std::to_wstring(category_ + 1), bar_ + 1);
   play_switch_sound(model);
+  return true;
+}
+
+bool Application::select_category(int index) {
+  if (index < 0 || index >= static_cast<int>(model.categories.size()) ||
+      !unlock_category(window, model, index))
+    return false;
+  if (category_ == index)
+    return true;
+  category_ = index;
+  bar_ =
+      std::max(0, model.config.integer(L"LastBar", L"CLass" + std::to_wstring(index + 1), 1) - 1);
+  if (!active_bar())
+    bar_ = 0;
+  scroll_ = 0;
+  selected_ = -1;
+  model.config.set(L"XList", L"LastIndex", category_);
+  select_bar(bar_);
+  return true;
 }
 
 void Application::click(int index, bool double_click) {
@@ -109,19 +124,8 @@ void Application::click(int index, bool double_click) {
   } else if (target.kind == BarHeader) {
     select_bar(target.index);
   } else if (target.kind == ClassTab) {
-    if (!unlock_category(window, model, target.index))
+    if (!select_category(target.index))
       return;
-    if (category_ == target.index)
-      return;
-    category_ = target.index;
-    bar_ = std::max(
-        0, model.config.integer(L"LastBar", L"CLass" + std::to_wstring(category_ + 1), 1) - 1);
-    if (!active_bar())
-      bar_ = 0;
-    scroll_ = 0;
-    selected_ = -1;
-    model.config.set(L"XList", L"LastIndex", category_);
-    select_bar(bar_);
   } else if (target.kind == Minimize) {
     minimize();
   } else if (target.kind == Close) {
@@ -274,15 +278,10 @@ void Application::on_mouse_wheel(int delta) {
     if (next_bar_index != bar_)
       select_bar(next_bar_index);
   } else if (auto bar = active_bar()) {
-    auto bounds = skin_->rect(L"List", width_, height_);
-    bool large_icons = model.config.flag(L"Config", L"LargeIcon", true);
-    int columns = large_icons ? std::max(1, rect_width(bounds) * 15 / 1040) : 1;
-    int viewport = std::max(0, rect_height(bounds) -
-                                   static_cast<int>(model.categories[category_].bars.size()) * 20);
-    int row_height = large_icons ? 60 : 24;
-    int max_scroll = std::max(
-        0, static_cast<int>((bar->items.size() + columns - 1) / columns) * row_height - viewport);
-    scroll_ = std::clamp(scroll_ + (delta < 0 ? 48 : -48), 0, max_scroll);
+    auto grid = shortcut_grid(model.config, skin_->rect(L"List", width_, height_),
+                              static_cast<int>(model.categories[category_].bars.size()));
+    scroll_ = std::clamp(scroll_ + (delta < 0 ? 48 : -48), 0,
+                         grid.max_scroll(static_cast<int>(bar->items.size())));
   }
   sync_browser();
   InvalidateRect(window, nullptr, FALSE);

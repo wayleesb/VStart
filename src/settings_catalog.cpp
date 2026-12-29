@@ -4,6 +4,32 @@
 #include <cwctype>
 
 namespace vs {
+int ShortcutGrid::max_scroll(int count) const {
+  return std::max(0, (count + columns - 1) / columns * height - viewport);
+}
+
+ShortcutGrid shortcut_grid(const Ini& config, RECT list, int bars) {
+  const bool large = config.flag(L"Config", L"LargeIcon", true);
+  const bool hide = config.flag(L"Config", L"HideTitle");
+  const bool right = !hide && (!large || config.flag(L"Config", L"RightTitle"));
+  const int mode = !large ? (hide ? 1 : 0) : hide ? 3 : right ? 4 : 2;
+  const auto key = L"W" + std::to_wstring(mode + 1);
+  return shortcut_grid(mode, config.integer(L"ItemWidth", key, item_widths[mode]), list, bars);
+}
+ShortcutGrid shortcut_grid(int mode, int width, RECT list, int bars) {
+  width = std::clamp(width, minimum_item_width(mode), 255);
+  const bool large = mode >= 2;
+  const bool hide = mode == 1 || mode == 3;
+  const bool right = mode == 0 || mode == 4;
+  const int height = !large ? 24 : (right || hide) ? 40 : 60;
+  // Retain the calibrated 1040-twip pitch: truncating it to 69 px per step
+  // shifts the fourth column one pixel left in the default 312 px skin.
+  const int pitch = mode == 2 && width == item_widths[2] ? 1040 : width * 15;
+  const int columns = std::max(1, static_cast<int>(list.right - list.left) * 15 / pitch);
+  const int viewport = std::max(0, static_cast<int>(list.bottom - list.top) - bars * 20);
+  return {width, height, columns, viewport, large ? 32 : 16, pitch, hide, right};
+}
+
 bool SettingsDraft::checked(const wchar_t* key) const {
   return values.integer(L"Config", key, 0) == 1;
 }
